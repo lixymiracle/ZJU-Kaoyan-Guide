@@ -175,9 +175,8 @@ assert.equal(topIds.length,10)
 assert.equal(new Set(rankedNames.map(item=>item.id)).size,rankedNames.length)
 assert.ok(rankedNames.every(item=>ids.has(item.id)&&item.short))
 assert.ok(picks.items.every(item=>item.reason&&item.name&&item.school))
-const cityFor=id=>programs.find(p=>p.id===id).city
-assert.ok(picks.cities.every(c=>c.note&&topIds.some(id=>cityFor(id).startsWith(c.name))))
-assert.ok(topIds.every(id=>picks.cities.some(c=>cityFor(id).startsWith(c.name))))
+const cityFor=id=>rankedNames.find(p=>p.id===id).campusCity||programs.find(p=>p.id===id).city
+assert.deepEqual(topIds.map(cityFor),['合肥','上海','合肥','杭州','苏州','杭州','上海','杭州','合肥','深圳'])
 assert.equal(picks.goals.length,8)
 for(const goal of picks.goals){
  assert.equal(goal.ids.length,3)
@@ -191,6 +190,9 @@ const rankingTexts=editions.map(html=>{
  assert.ok(html.indexOf('class="opening"')>=0&&html.indexOf('class="opening"')<start&&start<middle&&middle<end)
  assert.deepEqual(Array.from(html.slice(start,middle).matchAll(/data-pick="([^"]+)"/g),m=>m[1]),topIds)
  assert.equal((html.slice(middle,end).match(/<tbody/g)||[]).length,8)
+ const cities=Array.from(html.slice(start,end).matchAll(/class="schoolCity">([^<]+)</g),m=>m[1])
+ assert.deepEqual(cities,[...topIds,...picks.goals.flatMap(g=>g.ids)].map(cityFor))
+ assert.ok(!html.slice(start,end).includes('<button'))
  return html.slice(start,end).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
 })
 assert.equal(new Set(rankingTexts).size,1,'Top 10 and goal advice must agree in all three editions')

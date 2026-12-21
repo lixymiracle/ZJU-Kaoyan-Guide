@@ -1,23 +1,16 @@
 <script setup>
 import {ref,onMounted,onUnmounted,nextTick} from 'vue'
 import {ArrowUpRight,BookOpen,Printer,FileDown,ChevronDown} from 'lucide-vue-next'
-import {byId,year,years,blank,jobs,plan} from './base'
+import {byId,year,years,blank,jobs} from './base'
 import placement from '../data/placement.json'
 import ScorePlot from './ScorePlot.vue'
 import TopTen from './TopTen.vue'
-import picks from '../data/recommendations.json'
-import {rating} from './ratings'
 import Difficulty from './Difficulty.vue'
 import Sjtu from './Sjtu.vue'
 import Schools from './Schools.vue'
 import Industry from './Industry.vue'
 
 const props=defineProps({path:String})
-// Share only the catalogue fields needed for the interactive list in the portable edition.
-const rankProjects=Object.fromEntries([...picks.items,...picks.extra].map(({id})=>{
-  const p=byId(id), {level,provisional}=rating(p)
-  return [id,{city:p.city,exam:p.exam,subject:p.subject,plan:plan(p),level,provisional,source:p.links[0][1]}]
-}))
 const sections=[
  ['start','我的建议'],
  ['top10','院校与专业 Top 10'],
@@ -83,9 +76,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </div>
 
 <div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/sjtu">上交控制 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a></div>
-<div id="topChoices" :data-projects="JSON.stringify(rankProjects)">
-  <TopTen :projects="rankProjects"/>
-</div>
+<TopTen/>
 <Difficulty/>
 
 <section id="note-scores">
