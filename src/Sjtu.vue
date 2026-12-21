@@ -27,7 +27,7 @@ const pct=n=>((n-340)/110*100)+'%'
 
 <template>
 <section id="note-sjtu">
-<h2><span>03</span>上交控制，过了复试线能留本部吗？</h2>
+<h2><span>05</span>上交控制，过了复试线能留本部吗？</h2>
 <p><strong>如果只接受上交控制专硕 01 校本部，我会按五星冲刺准备。</strong>2024 年和 2025 年，本部拟录者的初试中位数分别比共用复试线高 57 分和 40 分。2027 年控制专硕计划 71 人，只有 18 人在 01 本部方向。另有 7 个学硕名额，单独划线。</p>
 <figure class="sjOverview">
  <figcaption>上交控制普通统考，按最终拟录去向分组</figcaption>

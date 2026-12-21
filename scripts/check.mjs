@@ -166,3 +166,31 @@ assert.deepEqual([2024,2025,2026].map(y=>history.get('m-cas-sz-'+y).count),[11,9
 const matrix=editions[0].match(/<section id="note-schools">[\s\S]*?<\/section>/)[0]
 const more=editions[0].match(/<section id="note-industry">[\s\S]*?<\/section>/)[0]
 for (const p of programs)assert.ok((p.industry?more:matrix).includes('#/project/'+p.id+'"'),p.id+' missing in school comparison')
+
+const picks=data('recommendations')
+const topIds=picks.items.map(item=>item.id)
+const rankedNames=[...picks.items,...picks.extra]
+assert.equal(picks.criteria.reduce((sum,[,weight])=>sum+weight,0),100)
+assert.equal(topIds.length,10)
+assert.equal(new Set(rankedNames.map(item=>item.id)).size,rankedNames.length)
+assert.ok(rankedNames.every(item=>ids.has(item.id)&&item.short))
+assert.ok(picks.items.every(item=>item.reason&&item.name&&item.school))
+const cityFor=id=>programs.find(p=>p.id===id).city
+assert.ok(picks.cities.every(c=>c.note&&topIds.some(id=>cityFor(id).startsWith(c.name))))
+assert.ok(topIds.every(id=>picks.cities.some(c=>cityFor(id).startsWith(c.name))))
+assert.equal(picks.goals.length,8)
+for(const goal of picks.goals){
+ assert.equal(goal.ids.length,3)
+ assert.equal(new Set(goal.ids).size,3)
+ assert.ok(goal.name&&goal.why&&goal.ids.every(id=>rankedNames.some(item=>item.id===id)))
+}
+const rankingTexts=editions.map(html=>{
+ const start=html.indexOf('<section id="note-top10"')
+ const middle=html.indexOf('<section id="note-goals"')
+ const end=html.indexOf('<section id="note-difficulty"')
+ assert.ok(html.indexOf('class="opening"')>=0&&html.indexOf('class="opening"')<start&&start<middle&&middle<end)
+ assert.deepEqual(Array.from(html.slice(start,middle).matchAll(/data-pick="([^"]+)"/g),m=>m[1]),topIds)
+ assert.equal((html.slice(middle,end).match(/<tbody/g)||[]).length,8)
+ return html.slice(start,end).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
+})
+assert.equal(new Set(rankingTexts).size,1,'Top 10 and goal advice must agree in all three editions')

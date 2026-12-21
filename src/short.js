@@ -1,6 +1,9 @@
 import {createApp} from 'vue'
 import ScorePlot from './ScorePlot.vue'
-// The article itself is already in the HTML. Only enhance the chart.
+import TopTen from './TopTen.vue'
+// The two interactive views are pre-rendered and remain readable without scripts.
+const ranking=document.getElementById('topChoices')
+createApp(TopTen,{projects:JSON.parse(ranking.dataset.projects),shared:true}).mount(ranking)
 createApp(ScorePlot).mount('#plot')
 const list=document.querySelector('.shortList')
 list.addEventListener('click',e=>{if(e.target.closest('a,button'))list.open=false})

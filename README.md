@@ -4,7 +4,7 @@
 
 **[打开交互网站](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/)**　·　[轻量转发版](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html)　·　[完整报告 PDF](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/guide.pdf)
 
-[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[查看历年招录](site/public/downloads/history.csv)
+[院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
 
 ## 开始阅读
 
@@ -19,9 +19,11 @@
 
 主题、收藏、对比清单和阅读章节保存在当前浏览器中。独立文件和本地网址之间不自动同步。使用浏览器的隐私模式或禁止本地存储会影响保存。复制本机对比链接只适合在相同环境打开。
 
-## 首页难度表
+## 首页推荐与难度表
 
-首页开篇结论下方直接列出 10 个选项，另列清北与中科院 8 个选项，点开可看每项依据。其余 107 个项目折叠在表后。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
+开篇结论之后是综合推荐 Top 10 和八类目标各自的前三。默认不限城市。选择杭州、上海、苏州、合肥或深圳，可将前十中主要在当地培养的项目排在前面，同时查看原名次和目标表的城市标记。实践基地、实习地点和毕业去向需分别核实。转发版同步提供这两节。
+
+难度表另选 10 个重点对比项目，另列清北与中科院 8 个选项，点开可看每项依据。其余 107 个项目折叠在表后。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
 
 3 星相对稳妥有培养安排与个人能力前提，4 星难度较高，5 星冲刺。分档优先考虑竞争、补课量和少量名额的波动，具体规则见首页「这五颗星怎么评」。院校详情和项目对比使用同一份判断。新增评级属于网页及其转发版，完整报告 PDF 和 Markdown 保持十章正文与数据附录。
 
@@ -64,6 +66,7 @@ GitHub Pages 使用 GitHub Actions 构建。每次推送到 `main`，工作流�
 | --- | --- |
 | `content/01.md` 至 `10.md`、`data/chapters.json` | 十章正文、章节顺序及导语 |
 | `data/programs.json` | 以稳定的 id 区分培养项目。history 按入学年记录分数、人数、说明和出处 |
+| `data/recommendations.json`、`src/TopTen.vue` | 综合推荐、主要培养城市、八类目标与排序依据 |
 | `data/difficulty.json`、`src/grade.js`、`src/ratings.js` | 各项判断、分档条件和出处关联，独立于招生事实 |
 | `src/Difficulty.vue`、`src/RatingRows.vue` | 首页评级说明和可展开的项目行，禁用脚本可阅读 |
 | `data/shortlist2026.json` | 五组普通入围样本的匿名分数频数和原始来源。名次为严格高于该分的人数加 1 |

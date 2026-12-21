@@ -1,17 +1,27 @@
 <script setup>
 import {ref,onMounted,onUnmounted,nextTick} from 'vue'
 import {ArrowUpRight,BookOpen,Printer,FileDown,ChevronDown} from 'lucide-vue-next'
-import {byId,year,years,blank,jobs} from './base'
+import {byId,year,years,blank,jobs,plan} from './base'
 import placement from '../data/placement.json'
 import ScorePlot from './ScorePlot.vue'
+import TopTen from './TopTen.vue'
+import picks from '../data/recommendations.json'
+import {rating} from './ratings'
 import Difficulty from './Difficulty.vue'
 import Sjtu from './Sjtu.vue'
 import Schools from './Schools.vue'
 import Industry from './Industry.vue'
 
 const props=defineProps({path:String})
+// Share only the catalogue fields needed for the interactive list in the portable edition.
+const rankProjects=Object.fromEntries([...picks.items,...picks.extra].map(({id})=>{
+  const p=byId(id), {level,provisional}=rating(p)
+  return [id,{city:p.city,exam:p.exam,subject:p.subject,plan:plan(p),level,provisional,source:p.links[0][1]}]
+}))
 const sections=[
  ['start','我的建议'],
+ ['top10','院校与专业 Top 10'],
+ ['goals','按就业目标选校'],
  ['difficulty','报考难度与分档'],
  ['scores','400 分能排在哪儿'],
  ['sjtu','上交控制三年去向'],
@@ -72,11 +82,14 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <p><strong>想继续做汽车研发，</strong>喜欢整车热管理或车辆动力学，可以看浙大能源动力 01 下的车辆所。偏好机构和传动设计，可以看上交机械。喜欢电机驱动和电力电子，再看中科院北京电工所。</p>
 </div>
 
-<div class="sourceLine quickNote"><a href="#/home/sjtu">上交控制 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a></div>
+<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/sjtu">上交控制 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a></div>
+<div id="topChoices" :data-projects="JSON.stringify(rankProjects)">
+  <TopTen :projects="rankProjects"/>
+</div>
 <Difficulty/>
 
 <section id="note-scores">
-<h2><span>02</span>初试 400 分，能排在哪儿？</h2>
+<h2><span>04</span>初试 400 分，能排在哪儿？</h2>
 <p>2026 年浙大控制学院电子信息的复试线是 393 分。考到 400 分，过线 7 分，但在 98 位普通入围考生中，前面还有 <strong>69 人</strong>。换到上交机械 01 的名单里，按初试总分估算，400 分排第 21 名。</p>
 <ScorePlot/>
 <p>上交控制专硕本部入围 52 人，9 人高于 400 分。学硕和专硕虽同考 816，分开排名。各校专业课不同，不能据此断定哪一所更好考。<strong>我会先用目标院校的卷子限时做三次，拿中间那次成绩去看排位。</strong>如果每次都只比复试线高几分，就得想清楚，复试笔试和面试哪一项有把握追回差距。</p>
@@ -88,7 +101,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <Industry/>
 
 <section id="note-mechanical">
-<h2><span>06</span>上交机械名额多，就更容易吗？</h2>
+<h2><span>08</span>上交机械名额多，就更容易吗？</h2>
 <p><strong>只看总名额，我不会把上交当保底。</strong>2026 年报考上交机械 01 的普通考生中，{{total}} 人进入复试，最终 {{dest.all[0]}} 人留在 01。如果不能接受临港班，你真正关心的是其中的 {{dest.main[0]}} 人。</p>
 <figure class="placementFig">
 <figcaption>上交机械 01 的 {{total}} 位入围考生，最后去了哪里？</figcaption>
@@ -103,7 +116,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </section>
 
 <section id="note-control">
-<h2><span>07</span>决定考控制，我会怎么选学校？</h2>
+<h2><span>09</span>决定考控制，我会怎么选学校？</h2>
 <p><strong>我会先比较中科大的两个学院。</strong>两边同考英一、数一和中科大 845，初试能用同一套资料准备。2026 年先研院的复试线低 29 分，2024 年却是信息学院低 15 分。把这两年放在一起看，我更愿意根据复试怎么考、自己擅长什么来选。</p>
 <figure class="controlsFig">
 <figcaption>七个项目的复试线与 2026 年录取统计</figcaption>
@@ -120,7 +133,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 
 
 <section id="note-exam">
-<h2><span>08</span>哪门专业课值得你花一年准备？</h2>
+<h2><span>10</span>哪门专业课值得你花一年准备？</h2>
 <p>我会先看大三下每周能留出多少整块时间。假设有 40 个有效复习周，每周给专业课 10 小时，一共是 <strong>400 小时</strong>。按车辆本科起点估算，这个预算能覆盖上交 813 的两门课。换成 408，按下限算还差约 100 小时。</p>
 <figure class="hoursFig">
 <figcaption>专业课备考时间估算 <small>单位为小时</small></figcaption>
@@ -138,7 +151,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </section>
 
 <section id="note-career">
-<h2><span>09</span>考虑薪资、国企或考公，该怎么选？</h2>
+<h2><span>11</span>考虑薪资、国企或考公，该怎么选？</h2>
 <h3>只为涨薪，我不会急着跨考。</h3>
 <p>看同一家企业。<a href="https://career.sustech.edu.cn/detail/online?id=3604808" target="_blank" rel="noopener">明锐理想 2027 届校招</a>列出的硕士年薪，机械岗为 26–35 万元，电气岗为 28–35 万元，图像算法岗为 32–35 万元。三段报价在 32–35 万元之间有交集。工作城市也有差异，单家企业的报价推不出某个专业的平均起薪。</p>
 <p>拿到两个具体机会再细算。分别写下固定月薪、保证发薪月数、浮动奖金和常驻城市。把没把握拿到的奖金先放一边，再看每年实际能存下多少钱。</p>
@@ -157,7 +170,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </section>
 
 <section id="note-plan">
-<h2><span>10</span>如果是我，接下来会这样安排</h2>
+<h2><span>12</span>如果是我，接下来会这样安排</h2>
 <dl class="nextMonths">
 <dt>大三寒假</dt><dd><strong>拿四周试两个方向。</strong>用同一段车速数据，先做坡道巡航仿真，再写日志分析程序。每周合计留 8–12 小时。若更喜欢热学或机械，就把第二项换成传热或机构题。</dd>
 <dt>2027 年 3 月</dt><dd><strong>选一门主攻的专业课。</strong>看哪一项能脱离答案独立做，又愿意花时间改进。到 6 月底，留下两三个培养地点和课题都能接受的项目。</dd>

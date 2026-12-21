@@ -5,8 +5,8 @@ import {mainRatings,moreRatings,featured,moreCount} from './ratings'
 
 <template>
 <section id="note-difficulty" class="grades">
-<h2><span>01</span>十个选项，哪个更有把握？</h2>
-<p>想考控制，能讲清自己的项目、愿意去基地实践，我会先看<strong>中科大先研院</strong>。机械设计学得扎实，也愿意去临港，我会先看<strong>上交机械 01</strong>。这两项在这份清单中相对稳妥，仍有落选风险。</p>
+<h2><span>03</span>报考难度怎么判断？</h2>
+<p><strong>推荐顺序看适不适合，星级看要承担多大风险。</strong>这里选了十个代表项目对照难度，加入复旦机械电子和中科大计算机。综合推荐里的浙大机械、先研院电子与通信工程，可在下方“再看其余项目”里展开查看。</p>
 <div class="ratingHelp">以浙大 2024 级车辆本科必修课为起点，假设还没系统学过 408。四项各打 1–5 分，越高越难。综合星级衡量备考与招生风险，和推荐顺序分开看。<b>点开任一行看理由和出处。</b></div>
 <RatingRows :rows="mainRatings"/>
 <p class="sourceLine">* 表示资料不全或采用相近样本，分档暂评。上交控制缺 2026 年拟录结果，浙大能源动力 01 按四所共同的初试评估，复旦 803 缺同卷历史。不同试卷的总分不能直接比较。408 一行以中科大计院为例。</p>
