@@ -1,0 +1,58 @@
+import fs from 'node:fs'
+import MarkdownIt from 'markdown-it'
+const md=new MarkdownIt({html:false,linkify:false})
+const read=f=>fs.readFileSync(f,'utf8')
+const list=JSON.parse(read('data/chapters.json'))
+const data=JSON.parse(read('data/programs.json'))
+let appendix='\n\n# 附录 A · 院校项目卡\n\n'
+let whole='# 2028 车辆工程考研择校指南\n\n按入学年整理，资料核对至 2026 年 12 月 21 日。独立研究，供统考决策参考。\n\n'
+function link([name,url]){return '['+name+']('+url+')'}
+function metric(n){return n??'—'}
+const cases=data.map(p=>{
+ const title=p.school+' · '+p.dept+'｜'+p.name
+ let article='## '+title+'\n\n'+p.city+'　/　'+p.code+'　/　英'+(p.en===1?'一':'二')+'数'+(p.math===1?'一':'二')+'　/　'+p.exam+' '+p.subject+'\n\n'
+ article+='**2027 '+(p.countScope||p.scope)+'**　'+(p.quota==null?'待核':p.quota+' 人')+'　　**全程学费**　'+(p.fee==null?'待核':p.fee+' 万元')+'　　**学制**　'+(p.years?p.years+' 年':'待核')+'\n\n'
+ article+=(p.public?'**公共课组合（另考政治）**　'+p.public+'\n\n':'')+'**复试**　'+p.retest+'\n\n'+p.notes+'\n\n'+p.links.map(link).join(' · ')+'\n\n'
+ appendix+=article
+ return {title,html:md.render(article)}
+})
+const chapters=list.map(([title,desc],i)=>{
+ const id=String(i+1).padStart(2,'0')
+ const raw=read('content/'+id+'.md').trim()
+ whole+='\n# '+id+' '+title+'\n\n'+desc+'\n\n'+raw+'\n'
+ const toc=[]
+ let html=md.render(raw).replace(/<h2>(.*?)<\/h2>/g,(_,title)=>{toc.push(title.replace(/<[^>]+>/g,''));return '<h2 id="toc'+(toc.length-1)+'">'+title+'</h2>'}).replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>').replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
+ return {id,title,desc,html,toc,text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
+})
+fs.writeFileSync('src/chapters.json',JSON.stringify(chapters))
+const headers=['编号','院校','培养单位','方向','专业组','地点','专业代码','专业课','科目','英语','数学','2027统考参考人数','性质','名额范围','共享计划标识（相同勿重复加总）','备选类型','公共课其他组合','学制_年','全程学费_万元','复试','说明','出处']
+const a=[headers],b=[['编号','院校','培养单位','方向','年份','复试线','录取或建议录取人数','初试最低分','初试中位分','初试最高分','统计说明','出处']]
+appendix+='\n# 附录 B · 历年招生记录\n\n'
+for(let p of data){
+ a.push([p.id,p.school,p.dept,p.name,p.field,p.city,p.code,p.exam,p.subject,p.en,p.math,p.quota,p.scope,p.countScope||p.scope,p.pool,p.industry?'行业备选':'重点范围',p.public,p.years,p.fee,p.retest,p.notes,p.links.map(([n,l])=>n+' '+l).join(' | ')])
+ if(p.history.length)appendix+='## '+p.school+' · '+p.dept+' '+p.name+'\n\n'
+ for(let r of p.history){
+  b.push([p.id,p.school,p.dept,p.name,r.year,r.line,r.count,r.minimum,r.median,r.maximum,r.info,(r.links||[['来源',r.link]]).map(([n,l])=>n+' '+l).join(' | ')])
+  appendix+='- **'+r.year+'**　复试线 '+metric(r.line)+'，人数 '+metric(r.count)+'，初试最低 / 中位 / 最高为 '+[r.minimum,r.median,r.maximum].map(metric).join(' / ')+'。'+r.info+' '+(r.links||[['出处',r.link]]).filter(x=>x[1]).map(link).join(' · ')+'\n'
+ }
+ if(p.history.length)appendix+='\n'
+}
+const out='site/public/downloads/'
+function csv(name,rows){fs.writeFileSync(out+name+'.csv','\ufeff'+rows.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n'))}
+csv('programs',a);csv('history',b)
+fs.writeFileSync(out+'guide.md',whole+appendix)
+console.log(data.length+' 项目 / '+(b.length-1)+' 条历史记录 / '+chapters.map(x=>x.text.length).join(' '))
+
+
+// 入围按原报方向，拟录按最终去向。后者缺失时保留空单元格。
+const sjtu = JSON.parse(read('data/sjtu.json'))
+const cutoffs = ['最低','下四分位','中位','上四分位','最高']
+const dist = s => [s?.low,s?.q1,s?.med,s?.q3,s?.high]
+const detail = [['入学年','专业','方向号','方向','层级','复试线','政治线','外语线','数学线','专业课线','计划','原报入围','其中缺考','录回原方向','转往其他方向','未拟录含缺考','拟录中从其他方向转入','最终拟录人数',
+ ...cutoffs.map(s=>'拟录初试'+s),'拟录初试≥400人数',...cutoffs.map(s=>'拟录综合'+s),...cutoffs.map(s=>'入围初试'+s),'入围初试≥400人数','说明','原始公告']]
+for (const y of sjtu) for (const r of y.rows) {
+ const note = '普通统考。海南专项按普通线计入联培及异地。入围按原报方向，拟录按最终去向。分位按线性插值。'+(r.admitted?'综合为初试加复试。':'拟录结果待核。')
+ detail.push([y.year,r.program,r.code,r.name,['joint','all'].includes(r.key)?'汇总（勿重复加总）':'方向',r.line,...y.single,r.plan,r.entrants,r.absent,r.retained,r.moved,r.out,r.incoming,r.admitted?.n,
+ ...dist(r.admitted),r.admitted?.ge400,...dist(r.composite),...dist(r.shortlist),r.shortlist?.ge400,note,y.links.map(([n,l])=>n+' '+l).join(' | ')])
+}
+csv('sjtu-control',detail)

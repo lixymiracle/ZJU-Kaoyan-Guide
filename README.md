@@ -1,0 +1,82 @@
+# 考研笔记 · 给浙大车辆同学的考研建议
+
+面向 2028 年入学的全日制统考学生。以浙大车辆工程 2024 级为例，从毕业希望做的工作出发，比较车辆、机械、控制、计算机和电子信息等方向。
+
+**[打开交互网站](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/)**　·　[轻量转发版](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html)　·　[完整报告 PDF](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/guide.pdf)
+
+[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[查看历年招录](site/public/downloads/history.csv)
+
+## 开始阅读
+
+- 网页目录或文末的“保存转发版网页”可下载单文件，也可以在本地构建后直接转发 `preview/advice.html`。轻量版保留首页文章、125 项难度评级和依据、分数排位图、控制项目对照、专业课时间、就业与备考建议，内含上交控制统计 CSV。其他章节和附件在完整版。禁用脚本时仍可阅读正文和 400 分的默认对照。
+
+
+- 本机成品可直接用桌面浏览器打开 `preview/index.html`。单个文件已包含网页、图表、转发版和 11 份下载资料。点击原始来源时需要联网。
+- 完整报告见 [PDF 版](site/public/downloads/guide.pdf) 和 [Markdown 版](site/public/downloads/guide.md)。院校库、历史记录分别见 [项目表](site/public/downloads/programs.csv) 和 [逐年表](site/public/downloads/history.csv)。
+- 源码压缩包省略依赖、站点构建目录和独立 HTML，可按下文重新生成。阅读 PDF 和 Markdown 无需构建。
+
+首页是一篇独立的建议，直接向下读即可。分章阅读提供十章详文。到「院校库」按城市、院校、方向、初试等筛选，点「加入对比」选择 2 至 5 个项目。到「数据图表」查看复试线、拟录人数及上交机械校本部与临港班分布。支持切换图表和数据表。按 ⌘ K 或 Ctrl K 搜索，按 Esc 退出。
+
+主题、收藏、对比清单和阅读章节保存在当前浏览器中。独立文件和本地网址之间不自动同步。使用浏览器的隐私模式或禁止本地存储会影响保存。复制本机对比链接只适合在相同环境打开。
+
+## 首页难度表
+
+首页开篇结论下方直接列出 10 个选项，另列清北与中科院 8 个选项，点开可看每项依据。其余 107 个项目折叠在表后。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
+
+3 星相对稳妥有培养安排与个人能力前提，4 星难度较高，5 星冲刺。分档优先考虑竞争、补课量和少量名额的波动，具体规则见首页「这五颗星怎么评」。院校详情和项目对比使用同一份判断。新增评级属于网页及其转发版，完整报告 PDF 和 Markdown 保持十章正文与数据附录。
+
+## 数据怎么读
+
+资料整理至 2026 年 12 月 21 日。125 个项目含 7 所重点高校、6 所行业备选高校及中国科学院北京、上海和深圳的 11 家院所。中科院按一组展示。专业分类方便检索，具体专业名、授予学位、学费和培养地点应逐项核对。
+
+- 2024 至 2026 为入学年。现有 76 条逐年记录，13 个项目有连续三年复试线。上交控制专硕各方向共用组线，不能按不同的单独划线理解。人数按每条说明区分拟录取、建议录取和其他公示样本。未知保留为空。
+- 2027 参考数据区分统考计划、多方向合计、差额估算和待核。共享录取池不能重复相加。报考时需查 2028 年入学目录和院系说明。
+- 上交机械箱线按最终拟录去向分组。2024 年临港班独列为 04，2025 年起计入 01。年份间还存在试卷变化。复试去向条形图以报考 01 的已核公示样本为分母。
+- 就业薪资使用具体职位和统计样本。杭州省考图按专业匹配计划人数，多个专业可对应同一职位。个人能否报考须结合学历、应届身份、专业目录及职位限制核准。
+- 报告中的判断及复习时长供个人规划使用，原始链接、证据类型及限制见各章和具体项目。本站为独立整理。
+
+## 从源码运行
+
+建议使用 Node.js 20 或 22 和 npm。初次安装需连接 npm 注册表。
+
+```sh
+npm ci
+npm run build
+npm run check
+npm run preview
+```
+
+本地预览用 Python 3 在本机回环地址 [127.0.0.1:4518](http://127.0.0.1:4518/) 提供文件。已有预览进程时直接打开网址即可。开发时用 `npm run dev`。正文或目录改动后再次运行 `npm run prepare-data`，或重新启动开发进程。
+
+- `npm run build` 先从 Markdown 和 JSON 编译正文、合并版原稿及 CSV，再用 VitePress 构建 `site/.vitepress/dist/`，同时生成 `preview/index.html` 与 `preview/advice.html`。转发版也复制到静态网站供直接保存。
+- `npm run check` 核验唯一编号、年份、来源格式、上交样本分位数与人数、章节、导出文件和 HTML 内嵌资料一致性。不会联网逐页复核来源。
+- PDF 已随源文件提供。更新印刷版时需另装 Playwright 和 Chrome，确保本机有中文字体。可运行 `npm install --no-save --package-lock=false playwright`，再运行 `npm run pdf`。也可用环境变量 `PLAYWRIGHT_PATH` 指定已安装模块的入口。先生成 PDF，再执行构建和校验，确保两个网页版本里的下载件同步更新。
+
+## 自动发布
+
+GitHub Pages 使用 GitHub Actions 构建。每次推送到 `main`，工作流会从锁文件安装依赖，编译网页并校验数据。全部通过后才会发布 `site/.vitepress/dist/`。也可以从仓库的 Actions 页面手动运行工作流。
+
+线上构建按 Pages 返回的站点路径加载资源，本地预览默认使用根路径。PDF、试做题及 Excel 附件来自 `site/public/downloads/`，修改这些附件后请将新版文件随源码一并提交。
+
+## 目录与后续扩展
+
+| 位置 | 作用 |
+| --- | --- |
+| `content/01.md` 至 `10.md`、`data/chapters.json` | 十章正文、章节顺序及导语 |
+| `data/programs.json` | 以稳定的 id 区分培养项目。history 按入学年记录分数、人数、说明和出处 |
+| `data/difficulty.json`、`src/grade.js`、`src/ratings.js` | 各项判断、分档条件和出处关联，独立于招生事实 |
+| `src/Difficulty.vue`、`src/RatingRows.vue` | 首页评级说明和可展开的项目行，禁用脚本可阅读 |
+| `data/shortlist2026.json` | 五组普通入围样本的匿名分数频数和原始来源。名次为严格高于该分的人数加 1 |
+| `src/Advice.vue`、`src/ScorePlot.vue` | 首页建议正文和可切换分数的排位图，转发版使用相同数据与组件 |
+| `data/sjtu.json`、`src/Sjtu.vue` | 上交控制原报入围和最终拟录方向分列，生成 [分方向 CSV](site/public/downloads/sjtu-control.csv)。2026 年未核实拟录结果，保留空值 |
+| `src/Industry.vue` | 六所行业备选高校，展示各方向的报考科目和名额说明 |
+| `src/Schools.vue` | 7 所高校与 11 家院所方向对比，按院校库项目编号关联专业课和计划 |
+| `data/placement.json` | 上交机械匿名汇总。dest 顺序为校本部、临港、转 02、未拟录。分布数组顺序为人数、最低、下四分位、中位、上四分位、最高 |
+| `data/jobs.json` | 按专业汇总的职位数、招录人数和综合管理人数 |
+| `data/files.json`、`site/public/downloads/` | 下载清单与附件 |
+| `src/base.js` | 数据访问、检索、格式化及本地偏好 |
+| `src/Guide.vue`、`Figure.vue`、`Admission.vue` | 路由与阅读、通用图表、上交分布 |
+| `site/.vitepress/`、`src/local.js` | 在线版与单文件版共用同一 Vue 应用 |
+| `scripts/` | 编译、印刷、独立打包和校验 |
+
+后续 C 版可使用相同的项目 id 连接个人偏好、试做成绩和权重模型。新增职位检索时需另建保留年度、地区、职位代码、资格条件和来源的明细表。现有汇总数据不支持判定个人资格。个人评分与逐岗检索尚未上线。

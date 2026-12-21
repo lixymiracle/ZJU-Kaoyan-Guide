@@ -1,0 +1,27 @@
+{
+  "name": "zju-kaoyan-guide",
+  "private": true,
+  "version": "0.11.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev site --host 127.0.0.1",
+    "prepare-data": "node scripts/compile.mjs",
+    "prebuild": "npm run prepare-data",
+    "build": "vitepress build site && node scripts/offline.mjs",
+    "preview": "python3 -m http.server 4518 --bind 127.0.0.1 --directory site/.vitepress/dist",
+    "check": "node scripts/check.mjs",
+    "predev": "npm run prepare-data",
+    "pdf": "npm run prepare-data && node scripts/print.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.22",
+    "echarts": "5.6.0",
+    "lucide-vue-next": "0.538.0",
+    "markdown-it": "14.1.1"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "vite": "5.4.21",
+    "@vitejs/plugin-vue": "5.2.4"
+  }
+}

@@ -1,0 +1,1049 @@
+[
+  {
+    "year": 2024,
+    "links": [
+      [
+        "复试方案、计划、名单",
+        "https://www.seiee.sjtu.edu.cn/yjspy_zsgz_sszs/9866.html"
+      ],
+      [
+        "复试结果公示",
+        "https://www.seiee.sjtu.edu.cn/via/yjspy_zsgz_sszs/9913.html"
+      ]
+    ],
+    "rows": [
+      {
+        "key": "ac",
+        "name": "控制学硕",
+        "code": "01",
+        "program": "081100",
+        "plan": 15,
+        "line": 380,
+        "entrants": 18,
+        "shortlist": {
+          "n": 18,
+          "low": 380,
+          "q1": 391.75,
+          "med": 401.5,
+          "q3": 411.5,
+          "high": 446,
+          "ge400": 11
+        },
+        "admitted": {
+          "n": 15,
+          "low": 385,
+          "q1": 395.5,
+          "med": 402,
+          "q3": 415.5,
+          "high": 446,
+          "ge400": 10
+        },
+        "composite": {
+          "n": 15,
+          "low": 531,
+          "q1": 540.5,
+          "med": 555,
+          "q3": 572.5,
+          "high": 600
+        },
+        "absent": 0,
+        "retained": 15,
+        "moved": 0,
+        "out": 3,
+        "incoming": 0
+      },
+      {
+        "key": "c",
+        "name": "专硕本部",
+        "code": "21",
+        "program": "085400",
+        "plan": 24,
+        "line": 352,
+        "entrants": 69,
+        "shortlist": {
+          "n": 69,
+          "low": 352,
+          "q1": 363.0,
+          "med": 380,
+          "q3": 402.0,
+          "high": 431,
+          "ge400": 19
+        },
+        "admitted": {
+          "n": 24,
+          "low": 380,
+          "q1": 401.0,
+          "med": 409.0,
+          "q3": 416.25,
+          "high": 431,
+          "ge400": 18
+        },
+        "composite": {
+          "n": 24,
+          "low": 542,
+          "q1": 546.75,
+          "med": 557.5,
+          "q3": 572.0,
+          "high": 596
+        },
+        "absent": 3,
+        "retained": 24,
+        "moved": 30,
+        "out": 15,
+        "incoming": 0
+      },
+      {
+        "key": "sc",
+        "name": "四川研究院",
+        "code": "22",
+        "program": "085400",
+        "plan": 6,
+        "line": 352,
+        "entrants": 2,
+        "shortlist": {
+          "n": 2,
+          "low": 361,
+          "q1": 361.5,
+          "med": 362.0,
+          "q3": 362.5,
+          "high": 363,
+          "ge400": 0
+        },
+        "admitted": {
+          "n": 6,
+          "low": 361,
+          "q1": 364.25,
+          "med": 376.5,
+          "q3": 387.25,
+          "high": 399,
+          "ge400": 0
+        },
+        "composite": {
+          "n": 6,
+          "low": 494,
+          "q1": 506.25,
+          "med": 533.0,
+          "q3": 539.5,
+          "high": 541
+        },
+        "absent": 0,
+        "retained": 2,
+        "moved": 0,
+        "out": 0,
+        "incoming": 4
+      },
+      {
+        "key": "cet",
+        "name": "中电科联培基地",
+        "code": "23",
+        "program": "085400",
+        "plan": 6,
+        "line": 352,
+        "entrants": 0,
+        "shortlist": null,
+        "admitted": {
+          "n": 6,
+          "low": 359,
+          "q1": 375.5,
+          "med": 381.5,
+          "q3": 393.5,
+          "high": 402,
+          "ge400": 1
+        },
+        "composite": {
+          "n": 6,
+          "low": 509,
+          "q1": 517.75,
+          "med": 528.0,
+          "q3": 534.5,
+          "high": 538
+        },
+        "absent": 0,
+        "retained": 0,
+        "moved": 0,
+        "out": 0,
+        "incoming": 6
+      },
+      {
+        "key": "nb",
+        "name": "宁波研究院",
+        "code": "24",
+        "program": "085400",
+        "plan": 40,
+        "line": 352,
+        "entrants": 25,
+        "shortlist": {
+          "n": 25,
+          "low": 352,
+          "q1": 363.0,
+          "med": 372,
+          "q3": 380.0,
+          "high": 410,
+          "ge400": 4
+        },
+        "admitted": {
+          "n": 40,
+          "low": 352,
+          "q1": 363.75,
+          "med": 373.0,
+          "q3": 380.5,
+          "high": 410,
+          "ge400": 4
+        },
+        "composite": {
+          "n": 40,
+          "low": 483,
+          "q1": 498.0,
+          "med": 506.0,
+          "q3": 519.75,
+          "high": 565
+        },
+        "absent": 0,
+        "retained": 20,
+        "moved": 0,
+        "out": 5,
+        "incoming": 20
+      },
+      {
+        "key": "hn",
+        "name": "海南专项",
+        "code": "25",
+        "program": "085400",
+        "plan": 5,
+        "line": 352,
+        "entrants": 5,
+        "shortlist": {
+          "n": 5,
+          "low": 365,
+          "q1": 374.0,
+          "med": 380,
+          "q3": 384.0,
+          "high": 386,
+          "ge400": 0
+        },
+        "admitted": {
+          "n": 5,
+          "low": 365,
+          "q1": 374.0,
+          "med": 380,
+          "q3": 384.0,
+          "high": 386,
+          "ge400": 0
+        },
+        "composite": {
+          "n": 5,
+          "low": 506,
+          "q1": 516.0,
+          "med": 522,
+          "q3": 523.0,
+          "high": 540
+        },
+        "absent": 0,
+        "retained": 5,
+        "moved": 0,
+        "out": 0,
+        "incoming": 0
+      },
+      {
+        "key": "sz",
+        "name": "苏州智研院",
+        "code": "26",
+        "program": "085400",
+        "plan": 6,
+        "line": 352,
+        "entrants": 6,
+        "shortlist": {
+          "n": 6,
+          "low": 352,
+          "q1": 363.5,
+          "med": 376.0,
+          "q3": 402.0,
+          "high": 407,
+          "ge400": 2
+        },
+        "admitted": {
+          "n": 6,
+          "low": 352,
+          "q1": 363.5,
+          "med": 376.0,
+          "q3": 402.0,
+          "high": 407,
+          "ge400": 2
+        },
+        "composite": {
+          "n": 6,
+          "low": 488,
+          "q1": 494.25,
+          "med": 507.0,
+          "q3": 540.0,
+          "high": 547
+        },
+        "absent": 0,
+        "retained": 6,
+        "moved": 0,
+        "out": 0,
+        "incoming": 0
+      },
+      {
+        "key": "joint",
+        "name": "联培及异地",
+        "code": "22–26",
+        "program": "085400",
+        "plan": 63,
+        "line": 352,
+        "entrants": 38,
+        "shortlist": {
+          "n": 38,
+          "low": 352,
+          "q1": 363.0,
+          "med": 372.5,
+          "q3": 384.0,
+          "high": 410,
+          "ge400": 6
+        },
+        "admitted": {
+          "n": 63,
+          "low": 352,
+          "q1": 364.5,
+          "med": 374,
+          "q3": 384.5,
+          "high": 410,
+          "ge400": 7
+        },
+        "composite": {
+          "n": 63,
+          "low": 483,
+          "q1": 498.5,
+          "med": 513,
+          "q3": 527.0,
+          "high": 565
+        },
+        "absent": 0,
+        "retained": 33,
+        "moved": 0,
+        "out": 5,
+        "incoming": 30
+      },
+      {
+        "key": "all",
+        "name": "专硕合计",
+        "code": "21–26",
+        "program": "085400",
+        "plan": 87,
+        "line": 352,
+        "entrants": 107,
+        "shortlist": {
+          "n": 107,
+          "low": 352,
+          "q1": 363.0,
+          "med": 375,
+          "q3": 398.0,
+          "high": 431,
+          "ge400": 25
+        },
+        "admitted": {
+          "n": 87,
+          "low": 352,
+          "q1": 368.5,
+          "med": 382,
+          "q3": 402.0,
+          "high": 431,
+          "ge400": 25
+        },
+        "composite": {
+          "n": 87,
+          "low": 483,
+          "q1": 504.0,
+          "med": 523,
+          "q3": 547.0,
+          "high": 596
+        },
+        "absent": 3,
+        "retained": 57,
+        "moved": 30,
+        "out": 20,
+        "incoming": 30
+      }
+    ],
+    "single": [
+      50,
+      50,
+      65,
+      65
+    ]
+  },
+  {
+    "year": 2025,
+    "links": [
+      [
+        "复试方案、计划、名单",
+        "https://www.seiee.sjtu.edu.cn/yjspy_zsgz_sszs/11765.html"
+      ],
+      [
+        "复试结果公示",
+        "https://www.seiee.sjtu.edu.cn/via/yjspy_zsgz_sszs/11778.html"
+      ]
+    ],
+    "rows": [
+      {
+        "key": "ac",
+        "name": "控制学硕",
+        "code": "01",
+        "program": "081100",
+        "plan": 19,
+        "line": 372,
+        "entrants": 23,
+        "shortlist": {
+          "n": 23,
+          "low": 372,
+          "q1": 377.0,
+          "med": 383,
+          "q3": 386.0,
+          "high": 410,
+          "ge400": 2
+        },
+        "admitted": {
+          "n": 19,
+          "low": 372,
+          "q1": 380.5,
+          "med": 384,
+          "q3": 390.0,
+          "high": 410,
+          "ge400": 2
+        },
+        "composite": {
+          "n": 19,
+          "low": 513.0,
+          "q1": 521.0,
+          "med": 529.0,
+          "q3": 539.0,
+          "high": 549.0
+        },
+        "absent": 0,
+        "retained": 19,
+        "moved": 0,
+        "out": 4,
+        "incoming": 0
+      },
+      {
+        "key": "c",
+        "name": "专硕本部",
+        "code": "21",
+        "program": "085400",
+        "plan": 24,
+        "line": 348,
+        "entrants": 61,
+        "shortlist": {
+          "n": 61,
+          "low": 348,
+          "q1": 361.0,
+          "med": 377,
+          "q3": 387.0,
+          "high": 420,
+          "ge400": 5
+        },
+        "admitted": {
+          "n": 24,
+          "low": 366,
+          "q1": 380.0,
+          "med": 388.0,
+          "q3": 399.0,
+          "high": 420,
+          "ge400": 5
+        },
+        "composite": {
+          "n": 24,
+          "low": 518.0,
+          "q1": 523.0,
+          "med": 536.0,
+          "q3": 551.0,
+          "high": 585.0
+        },
+        "absent": 1,
+        "retained": 24,
+        "moved": 26,
+        "out": 11,
+        "incoming": 0
+      },
+      {
+        "key": "sc",
+        "name": "四川研究院",
+        "code": "22",
+        "program": "085400",
+        "plan": 8,
+        "line": 348,
+        "entrants": 8,
+        "shortlist": {
+          "n": 8,
+          "low": 350,
+          "q1": 364.5,
+          "med": 386.0,
+          "q3": 395.75,
+          "high": 403,
+          "ge400": 1
+        },
+        "admitted": {
+          "n": 8,
+          "low": 350,
+          "q1": 364.5,
+          "med": 386.0,
+          "q3": 395.75,
+          "high": 403,
+          "ge400": 1
+        },
+        "composite": {
+          "n": 8,
+          "low": 484.0,
+          "q1": 511.5,
+          "med": 532.0,
+          "q3": 553.0,
+          "high": 560.0
+        },
+        "absent": 0,
+        "retained": 8,
+        "moved": 0,
+        "out": 0,
+        "incoming": 0
+      },
+      {
+        "key": "cet",
+        "name": "中电科联培基地",
+        "code": "23",
+        "program": "085400",
+        "plan": "6–9",
+        "line": 348,
+        "entrants": 5,
+        "shortlist": {
+          "n": 5,
+          "low": 352,
+          "q1": 354.0,
+          "med": 359,
+          "q3": 361.0,
+          "high": 399,
+          "ge400": 0
+        },
+        "admitted": {
+          "n": 6,
+          "low": 352,
+          "q1": 355.25,
+          "med": 367.5,
+          "q3": 382.0,
+          "high": 399,
+          "ge400": 0
+        },
+        "composite": {
+          "n": 6,
+          "low": 478.0,
+          "q1": 488.0,
+          "med": 504.0,
+          "q3": 514.0,
+          "high": 550.0
+        },
+        "absent": 0,
+        "retained": 4,
+        "moved": 0,
+        "out": 1,
+        "incoming": 2
+      },
+      {
+        "key": "nb",
+        "name": "宁波研究院",
+        "code": "24",
+        "program": "085400",
+        "plan": 40,
+        "line": 348,
+        "entrants": 35,
+        "shortlist": {
+          "n": 35,
+          "low": 349,
+          "q1": 355.0,
+          "med": 367,
+          "q3": 376.5,
+          "high": 395,
+          "ge400": 0
+        },
+        "admitted": {
+          "n": 40,
+          "low": 349,
+          "q1": 360.0,
+          "med": 369.5,
+          "q3": 380.0,
+          "high": 395,
+          "ge400": 0
+        },
+        "composite": {
+          "n": 40,
+          "low": 472.0,
+          "q1": 497.75,
+          "med": 511.0,
+          "q3": 518.5,
+          "high": 558.0
+        },
+        "absent": 0,
+        "retained": 28,
+        "moved": 0,
+        "out": 7,
+        "incoming": 12
+      },
+      {
+        "key": "hn",
+        "name": "海南专项",
+        "code": "25",
+        "program": "085400",
+        "plan": 5,
+        "line": 348,
+        "entrants": 1,
+        "shortlist": {
+          "n": 1,
+          "low": 378,
+          "q1": 378.0,
+          "med": 378,
+          "q3": 378.0,
+          "high": 378,
+          "ge400": 0
+        },
+        "admitted": {
+          "n": 5,
+          "low": 353,
+          "q1": 353.0,
+          "med": 355,
+          "q3": 363.0,
+          "high": 378,
+          "ge400": 0
+        },
+        "composite": {
+          "n": 5,
+          "low": 486.2,
+          "q1": 487.0,
+          "med": 488.0,
+          "q3": 491.0,
+          "high": 510.0
+        },
+        "absent": 0,
+        "retained": 1,
+        "moved": 0,
+        "out": 0,
+        "incoming": 4
+      },
+      {
+        "key": "sz",
+        "name": "苏州智研院",
+        "code": "26",
+        "program": "085400",
+        "plan": 5,
+        "line": 348,
+        "entrants": 3,
+        "shortlist": {
+          "n": 3,
+          "low": 401,
+          "q1": 403.5,
+          "med": 406,
+          "q3": 407.0,
+          "high": 408,
+          "ge400": 3
+        },
+        "admitted": {
+          "n": 5,
+          "low": 385,
+          "q1": 387.0,
+          "med": 401,
+          "q3": 406.0,
+          "high": 408,
+          "ge400": 3
+        },
+        "composite": {
+          "n": 5,
+          "low": 515.0,
+          "q1": 515.0,
+          "med": 536.0,
+          "q3": 555.0,
+          "high": 568.0
+        },
+        "absent": 0,
+        "retained": 3,
+        "moved": 0,
+        "out": 0,
+        "incoming": 2
+      },
+      {
+        "key": "sat",
+        "name": "卫星工程研究所",
+        "code": "27",
+        "program": "085400",
+        "plan": 4,
+        "line": 348,
+        "entrants": 1,
+        "shortlist": {
+          "n": 1,
+          "low": 378,
+          "q1": 378.0,
+          "med": 378,
+          "q3": 378.0,
+          "high": 378,
+          "ge400": 0
+        },
+        "admitted": {
+          "n": 4,
+          "low": 350,
+          "q1": 361.25,
+          "med": 371.5,
+          "q3": 380.5,
+          "high": 388,
+          "ge400": 0
+        },
+        "composite": {
+          "n": 4,
+          "low": 492.0,
+          "q1": 499.5,
+          "med": 506.5,
+          "q3": 513.0,
+          "high": 519.0
+        },
+        "absent": 0,
+        "retained": 1,
+        "moved": 0,
+        "out": 0,
+        "incoming": 3
+      },
+      {
+        "key": "ah",
+        "name": "安徽高研院",
+        "code": "28",
+        "program": "085400",
+        "plan": 3,
+        "line": 348,
+        "entrants": 0,
+        "shortlist": null,
+        "admitted": {
+          "n": 3,
+          "low": 358,
+          "q1": 359.5,
+          "med": 361,
+          "q3": 363.5,
+          "high": 366,
+          "ge400": 0
+        },
+        "composite": {
+          "n": 3,
+          "low": 489.0,
+          "q1": 489.0,
+          "med": 489.0,
+          "q3": 489.5,
+          "high": 490.0
+        },
+        "absent": 0,
+        "retained": 0,
+        "moved": 0,
+        "out": 0,
+        "incoming": 3
+      },
+      {
+        "key": "joint",
+        "name": "联培及异地",
+        "code": "22–28",
+        "program": "085400",
+        "plan": "71–74",
+        "line": 348,
+        "entrants": 53,
+        "shortlist": {
+          "n": 53,
+          "low": 349,
+          "q1": 356.0,
+          "med": 368,
+          "q3": 382.0,
+          "high": 408,
+          "ge400": 4
+        },
+        "admitted": {
+          "n": 71,
+          "low": 349,
+          "q1": 357.5,
+          "med": 370,
+          "q3": 383.0,
+          "high": 408,
+          "ge400": 4
+        },
+        "composite": {
+          "n": 71,
+          "low": 472.0,
+          "q1": 493.5,
+          "med": 511.0,
+          "q3": 521.5,
+          "high": 568.0
+        },
+        "absent": 0,
+        "retained": 45,
+        "moved": 0,
+        "out": 8,
+        "incoming": 26
+      },
+      {
+        "key": "all",
+        "name": "专硕合计",
+        "code": "21–28",
+        "program": "085400",
+        "plan": "95–98",
+        "line": 348,
+        "entrants": 114,
+        "shortlist": {
+          "n": 114,
+          "low": 348,
+          "q1": 358.0,
+          "med": 373.0,
+          "q3": 386.5,
+          "high": 420,
+          "ge400": 9
+        },
+        "admitted": {
+          "n": 95,
+          "low": 349,
+          "q1": 362.5,
+          "med": 377,
+          "q3": 388.0,
+          "high": 420,
+          "ge400": 9
+        },
+        "composite": {
+          "n": 95,
+          "low": 472.0,
+          "q1": 499.0,
+          "med": 517.0,
+          "q3": 535.5,
+          "high": 585.0
+        },
+        "absent": 1,
+        "retained": 69,
+        "moved": 26,
+        "out": 19,
+        "incoming": 26
+      }
+    ],
+    "single": [
+      50,
+      45,
+      65,
+      65
+    ]
+  },
+  {
+    "year": 2026,
+    "links": [
+      [
+        "复试方案、计划、名单",
+        "https://sais.sjtu.edu.cn/yjs_zsgz/1547.html"
+      ],
+      [
+        "校级公示入口",
+        "https://ga.sjtu.edu.cn/zsgl/xxgs/lqjggs_ss.aspx"
+      ]
+    ],
+    "rows": [
+      {
+        "key": "ac",
+        "name": "控制学硕",
+        "code": "01",
+        "program": "081100",
+        "plan": 10,
+        "line": 373,
+        "entrants": 12,
+        "shortlist": {
+          "n": 12,
+          "low": 373,
+          "q1": 376.0,
+          "med": 384.0,
+          "q3": 387.25,
+          "high": 412,
+          "ge400": 1
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "c",
+        "name": "专硕本部",
+        "code": "01",
+        "program": "085400",
+        "plan": 20,
+        "line": 367,
+        "entrants": 52,
+        "shortlist": {
+          "n": 52,
+          "low": 367,
+          "q1": 379.75,
+          "med": 384.5,
+          "q3": 395.25,
+          "high": 417,
+          "ge400": 10
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "sc",
+        "name": "四川研究院",
+        "code": "02",
+        "program": "085400",
+        "plan": 8,
+        "line": 367,
+        "entrants": 4,
+        "shortlist": {
+          "n": 4,
+          "low": 369,
+          "q1": 379.5,
+          "med": 387.0,
+          "q3": 392.25,
+          "high": 396,
+          "ge400": 0
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "cet",
+        "name": "中电科联培基地",
+        "code": "03",
+        "program": "085400",
+        "plan": 10,
+        "line": 367,
+        "entrants": 6,
+        "shortlist": {
+          "n": 6,
+          "low": 369,
+          "q1": 380.0,
+          "med": 390.0,
+          "q3": 399.25,
+          "high": 424,
+          "ge400": 2
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "nb",
+        "name": "宁波研究院",
+        "code": "04",
+        "program": "085400",
+        "plan": 22,
+        "line": 367,
+        "entrants": 17,
+        "shortlist": {
+          "n": 17,
+          "low": 369,
+          "q1": 376.0,
+          "med": 384,
+          "q3": 393.0,
+          "high": 421,
+          "ge400": 3
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "hn",
+        "name": "海南专项",
+        "code": "05",
+        "program": "085400",
+        "plan": 4,
+        "line": 367,
+        "entrants": 1,
+        "shortlist": {
+          "n": 1,
+          "low": 397,
+          "q1": 397.0,
+          "med": 397,
+          "q3": 397.0,
+          "high": 397,
+          "ge400": 0
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "sz",
+        "name": "苏州智研院",
+        "code": "06",
+        "program": "085400",
+        "plan": 6,
+        "line": 367,
+        "entrants": 5,
+        "shortlist": {
+          "n": 5,
+          "low": 371,
+          "q1": 375.0,
+          "med": 377,
+          "q3": 381.0,
+          "high": 395,
+          "ge400": 0
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "sat",
+        "name": "卫星工程研究所",
+        "code": "07",
+        "program": "085400",
+        "plan": 4,
+        "line": 367,
+        "entrants": 4,
+        "shortlist": {
+          "n": 4,
+          "low": 369,
+          "q1": 370.5,
+          "med": 376.5,
+          "q3": 385.0,
+          "high": 394,
+          "ge400": 0
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "joint",
+        "name": "联培及异地",
+        "code": "02–07",
+        "program": "085400",
+        "plan": 54,
+        "line": 367,
+        "entrants": 37,
+        "shortlist": {
+          "n": 37,
+          "low": 369,
+          "q1": 376.0,
+          "med": 383,
+          "q3": 393.0,
+          "high": 424,
+          "ge400": 5
+        },
+        "admitted": null,
+        "composite": null
+      },
+      {
+        "key": "all",
+        "name": "专硕合计",
+        "code": "01–07",
+        "program": "085400",
+        "plan": 74,
+        "line": 367,
+        "entrants": 89,
+        "shortlist": {
+          "n": 89,
+          "low": 367,
+          "q1": 377.0,
+          "med": 384,
+          "q3": 394.0,
+          "high": 424,
+          "ge400": 15
+        },
+        "admitted": null,
+        "composite": null
+      }
+    ],
+    "single": [
+      50,
+      50,
+      75,
+      75
+    ]
+  }
+]

@@ -1,0 +1,168 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const read=f=>fs.readFileSync(f,'utf8')
+const data=k=>JSON.parse(read('data/'+k+'.json'))
+const isURL=s=>/^https?:\/\//.test(s)&&Boolean(new URL(s).hostname)
+const programs=data('programs'), chapters=data('chapters'), files=data('files')
+const ids=new Set(), history=new Map()
+for(const p of programs){
+ assert.ok(p.id&&!ids.has(p.id),p.id)
+ ids.add(p.id)
+ for(const key of ['school','dept','name','code','exam','field','subject','scope','links'])assert.ok(p[key],p.id+' '+key)
+ assert.ok(p.links.length&&p.links.every(([n,url])=>n&&isURL(url)),p.id+' links')
+ assert.ok(p.quota==null||Number.isInteger(p.quota)&&p.quota>=0,p.id+' quota')
+ for(const r of p.history){
+  const k=p.id+'-'+r.year
+  assert.ok(!history.has(k)&&r.info&&isURL(r.link),k)
+  assert.ok(r.count==null||Number.isInteger(r.count)&&r.count>=0,k+' count')
+  for(const key of ['line','minimum','median','maximum'])assert.ok(r[key]==null||r[key]>=0&&r[key]<=500,k+' '+key)
+  history.set(k,r)
+ }
+}
+for(const row of data('placement')){
+ const r=history.get('m-sjtu-m-'+row.year)
+ assert.equal(row.all[0],r.count)
+ assert.equal(row.all[3],r.median)
+ assert.equal(row.main[0],row.dest[0])
+ if(row.port)assert.equal(row.port[0],row.dest[1])
+ for(const arr of [row.all,row.main,row.port].filter(Boolean))assert.deepEqual(arr.slice(1),arr.slice(1).sort((a,b)=>a-b))
+}
+for(const j of data('jobs'))assert.ok(j.management<=j.people&&j.positions<=j.people,j.name)
+const generated=JSON.parse(read('src/chapters.json'))
+assert.equal(generated.length,chapters.length)
+generated.forEach((c,i)=>{
+ assert.ok(c.title===chapters[i][0]&&c.toc.length&&c.text.length>1000,c.title)
+})
+const base='site/public/downloads/'
+for(const [title,,file] of files)assert.ok(fs.statSync(base+file).size>100,title)
+for(const [file,n] of [['history',history.size],['programs',programs.length]])assert.equal(read(base+file+'.csv').trim().split(/\r?\n/).length,n+1)
+for(const f of [base+'guide.md',base+'history.csv',base+'programs.csv','src/chapters.json','data/programs.json']){
+ assert.doesNotMatch(read(f),/\/Users\/|file:\/\/\/|turn\d+(search|view|open)\d+|sandbox:\/|【\d+†/)
+}
+if(fs.existsSync('preview/index.html')){
+ const h=read('preview/index.html')
+ assert.doesNotMatch(h,/<script src=|<link rel="stylesheet"|\/Users\//)
+ for(const [,,file] of files)assert.ok(h.includes(fs.readFileSync(base+file).toString('base64')),file+' must be embedded')
+}
+console.log('通过校验 · '+programs.length+' 个项目 / '+history.size+' 条历史记录 / '+chapters.length+' 章 / '+files.length+' 份资料')
+
+const cohorts=data('shortlist2026')
+for (const [id,n,median,rank] of [['m-zju-c',98,409.5,70],['m-zju-v',55,404,36],['m-sjtu-m',113,384,21],['m-sjtu-c',52,384.5,10],['m-sjtu-ac',12,384,2]]) {
+ const raw=cohorts.find(g=>g.id===id)
+ const arr=Object.entries(raw.counts).flatMap(([v,c])=>Array(c).fill(Number(v))).sort((a,b)=>a-b)
+ assert.equal(arr.length,n)
+ assert.equal((arr[Math.floor(n/2)]+arr[Math.floor((n-1)/2)])/2,median)
+ assert.equal(arr.filter(x=>x>400).length+1,rank)
+ assert.ok(isURL(raw.link))
+}
+assert.notEqual(history.get('m-zju-v-2026').line,390,'Do not promote the group shortlist minimum to a vehicle cutoff')
+if(fs.existsSync('preview/advice.html')){
+ const brief=read('preview/advice.html')
+ assert.match(brief,/给浙大车辆同学的考研建议/)
+ assert.doesNotMatch(brief,/<script src=|href="#\/|href="\.\/|\/Users\//)
+ assert.equal(brief,read('site/.vitepress/dist/advice.html'))
+ assert.ok(read('preview/index.html').includes(Buffer.from(brief).toString('base64')))
+ console.log('五组名单的样本数、中位数、400 分排位及转发版页面均通过校验')
+}
+
+const {gradeProgram}=await import('../src/grade.js')
+const grades=data('difficulty')
+assert.equal(grades.main.length,10)
+assert.equal(grades.other.length,programs.length-grades.main.length)
+const scored=[...grades.main,...grades.other]
+assert.deepEqual(scored.map(r=>r.id).sort(),[...ids].sort())
+const papers=new Map()
+for(const row of scored){
+ const p=programs.find(x=>x.id===row.id)
+ assert.equal(row.values.length,4)
+ assert.ok(row.values.every(v=>v===null||(Number.isInteger(v)&&v>=1&&v<=5)),row.id)
+ assert.ok(row.reason&&row.label)
+ if(grades.main.includes(row)){
+  for(const key of ['entry','interview','gap','choice','paper'])assert.ok(row[key]?.length>12,row.id+' '+key)
+ }
+ const g=gradeProgram(p,row)
+ if(row.values.includes(null)||row.proxy)assert.ok(g.provisional&&g.level!==3)
+ if(g.level===3)assert.ok(row.condition)
+ const key=p.exam==='408'?'408':p.school+' '+p.exam
+ if(papers.has(key))assert.equal(papers.get(key),row.values[0],key)
+ papers.set(key,row.values[0])
+}
+assert.deepEqual(grades.main.map(g=>gradeProgram(programs.find(p=>p.id===g.id),g).level),[3,3,4,4,4,5,5,5,5,5])
+assert.equal(grades.main.find(g=>g.id==='m-fdu-m').values[1],null)
+const editions=['site/.vitepress/dist/index.html','preview/index.html','preview/advice.html'].map(read)
+const gradePortions=editions.map(h=>h.replaceAll('#/home/','#note-').match(/<section id="note-difficulty"[\s\S]+?<\/section>/)?.[0])
+assert.ok(gradePortions[0]?.includes('跨考成本'))
+assert.equal(new Set(gradePortions).size,1,'Rating sections must be identical across all editions')
+assert.equal((gradePortions[0].match(/class="ratingItem"/g)||[]).length,programs.length)
+for(const g of scored)assert.ok(gradePortions[0].includes('id="rating-'+g.id+'"'),g.id)
+console.log('十项主表、清北及院所八项、其余项目和所有网页版本的评级与依据一致')
+
+assert.equal(new Set(grades.featured).size,8)
+for (const id of grades.featured) assert.ok(grades.other.some(r=>r.id===id))
+const sj=data('sjtu'), ref2027=programs.filter(p=>p.school==='上交' && p.exam==='816')
+assert.equal(ref2027.filter(p=>p.code==='085400').reduce((n,p)=>n+p.quota,0),71)
+assert.deepEqual(sj.map(y=>y.rows[1].entrants),[69,61,52])
+assert.deepEqual(sj.map(y=>y.rows[1].admitted?.med??null),[409,388,null])
+assert.deepEqual(sj.map(y=>y.rows.at(-2).admitted?.n??null),[63,71,null])
+assert.deepEqual(sj.map(y=>y.rows.at(-1).line),[352,348,367])
+for (const y of sj) {
+ const prof=y.rows.slice(1,-2),total=y.rows.at(-1)
+ assert.equal(prof.reduce((sum,r)=>sum+r.entrants,0),total.entrants)
+ if(y.year!==2026)assert.equal(prof.reduce((sum,r)=>sum+r.admitted.n,0),total.admitted.n)
+ for(const r of y.rows) {
+  assert.equal(r.entrants,r.shortlist?.n??0)
+  if(y.year==2026){assert.equal(r.admitted,null);assert.equal(r.composite,null)}
+  else{
+   assert.equal(r.retained+r.incoming,r.admitted.n)
+   assert.equal(r.retained+r.moved+r.out,r.entrants)
+   assert.equal(r.admitted.n,r.composite.n)
+  }
+  for(const d of [r.admitted,r.shortlist,r.composite].filter(Boolean)){
+   const a=[d.low,d.q1,d.med,d.q3,d.high]
+   assert.deepEqual(a,[...a].sort((x,y)=>x-y))
+  }
+  if(['joint','all','ah'].includes(r.key)) continue
+  const id='m-sjtu-'+(['ac','c'].includes(r.key)?r.key:'c-'+r.key)
+  const h=history.get(id+'-'+y.year)
+  assert.deepEqual([h.line,h.count,h.minimum,h.median,h.maximum],[r.line,r.admitted?.n??null,r.admitted?.low??null,r.admitted?.med??null,r.admitted?.high??null])
+ }
+}
+assert.equal(read(base+'sjtu-control.csv').split(/\r?\n/).length,1+sj.reduce((n,y)=>n+y.rows.length,0))
+assert.ok(editions[2].includes(fs.readFileSync(base+'sjtu-control.csv').toString('base64')))
+for(const key of ['sjtu','schools','industry']){
+ const text=editions.map(h=>h.split('<section id="note-'+key+'">')[1]?.split('</section>')[0].replace(/<[^>]*>/g,''))
+ assert.ok(text[0]?.length>400)
+ assert.equal(new Set(text).size,1,key)
+}
+assert.equal(new Set(programs.filter(p=>p.school==='中科院').map(p=>p.dept)).size,11)
+assert.equal(programs.find(p=>p.id==='c-nju-sz-se').quota,24)
+console.log('上交分方向与转入转出、2026 年拟录留空、7 所重点高校、6 所行业备选高校、11 家院所和转发附件校验通过')
+
+for(const h of editions) {
+ assert.match(h,/我建议你先试试控制方向/)
+ assert.doesNotMatch(h,/我建议你先试车辆控制/)
+ for(const label of ['电工所','微小卫星创新院','空间应用中心','力学所','理化所'])assert.ok(h.includes(label),label)
+}
+for(const id of ['m-cas-iee','m-cas-iee-ac']){
+ const p=programs.find(v=>v.id===id)
+ assert.equal(p.exam,'837')
+ assert.equal(p.history.find(x=>x.year===2026).count,null)
+ assert.deepEqual(p.history.map(x=>x.line),[335,351])
+ assert.equal(gradeProgram(p,scored.find(r=>r.id===id)).level,5)
+}
+
+const industry=programs.filter(p=>p.industry)
+assert.equal(new Set(industry.map(p=>p.school)).size,6)
+assert.equal(new Set(programs.filter(p=>!p.industry&&p.school!=='中科院').map(p=>p.school)).size,7)
+assert.equal(industry.length,21)
+for (const [pool,size,n] of [['sjtu-sense',3,24],['sjtu-sense-cet',2,20],['sjtu-sense-sz',2,6],['sjtu-020-085500',2,88]]) {
+ const ps=programs.filter(p=>p.pool===pool)
+ assert.equal(ps.length,size)
+ assert.ok(ps.every(p=>p.scope==='合计'&&p.quota===n))
+}
+for(const y of [2024,2025])assert.equal(history.get('m-nju-'+y).median,null)
+for(const k of ['m-pku-mech','m-pku-amr'])assert.equal(history.get(k+'-2026').line,null)
+assert.deepEqual([2024,2025,2026].map(y=>history.get('m-cas-sz-'+y).count),[11,9,12])
+const matrix=editions[0].match(/<section id="note-schools">[\s\S]*?<\/section>/)[0]
+const more=editions[0].match(/<section id="note-industry">[\s\S]*?<\/section>/)[0]
+for (const p of programs)assert.ok((p.industry?more:matrix).includes('#/project/'+p.id+'"'),p.id+' missing in school comparison')
