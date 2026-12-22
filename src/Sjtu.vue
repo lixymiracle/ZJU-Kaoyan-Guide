@@ -26,8 +26,8 @@ const pct=n=>((n-340)/110*100)+'%'
 </script>
 
 <template>
-<section id="note-sjtu">
-<h2><span>07</span>上交控制，过了复试线能留本部吗？</h2>
+<details id="note-sjtu" class="schoolDeep">
+<summary>上交控制专题 · 本部和联培怎么选？<small>三年去向、分数分布与数据下载</small></summary>
 <p><strong>如果只接受上交控制专硕 01 校本部，我会按五星冲刺准备。</strong>2024 年和 2025 年，本部拟录者的初试中位数分别比共用复试线高 57 分和 40 分。2027 年控制专硕计划 71 人，只有 18 人在 01 本部方向。另有 7 个学硕名额，单独划线。</p>
 <figure class="sjOverview">
  <figcaption>上交控制普通统考，按最终拟录去向分组</figcaption>
@@ -96,9 +96,13 @@ const pct=n=>((n-340)/110*100)+'%'
 </tr></tbody>
 </table>
 <p class="sourceLine"><a href="https://sais.sjtu.edu.cn/yjs_zsgz/1896.html" target="_blank" rel="noopener">2027 分方向计划 ↗</a>　<a href="https://yzb.sjtu.edu.cn/post/3772" target="_blank" rel="noopener">招生目录 ↗</a>　<a href="https://yzb.sjtu.edu.cn/post/3796" target="_blank" rel="noopener">816 书目 ↗</a>　控制专硕限 085400 下的 01–07 和 17，其他智能感知方向另计。2028 年报考以届时公告为准。</p>
-</section>
+</details>
 </template>
 <style>
+.schoolDeep{margin:18px 0;border-block:1px solid var(--rule);scroll-margin-top:85px}
+.schoolDeep>summary{cursor:pointer;color:var(--blue);padding:14px 0;line-height:1.65;font-size:16px;font-weight:600}
+.schoolDeep>summary small{font-size:13px;display:block;font-weight:400;color:var(--muted);margin-left:1.25em}
+.schoolDeep[open]>summary{border-bottom:1px solid var(--line)}
 #note-sjtu table{font-variant-numeric:tabular-nums;letter-spacing:0}
 #note-sjtu th span,#note-sjtu td small{color:var(--muted);font-weight:400;font-size:.9em}
 #note-sjtu .sjOverview th:first-child{width:33%}

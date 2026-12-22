@@ -14,7 +14,7 @@ defineProps({rows:Array,extra:Boolean})
   </div>
   <details v-for="g in rows" :key="g.id" class="ratingItem" :id="'rating-'+g.id" :data-level="g.level">
     <summary>
-      <span class="ratingName">{{g.label}}<small v-if="g.id!=='c-ustc-cs'">{{g.p.exam}}</small></span>
+      <span class="ratingName"><i v-if="g.rank" class="gradeNo">{{g.rank}}</i>{{g.label}}<small v-if="g.id!=='c-ustc-cs'">{{g.p.exam}}</small></span>
       <span v-for="(v,i) in g.values" class="ratingVal" :class="{high:v===5,pending:v==null}" :aria-label="dimensions[i]+' '+(v==null?'待核':v+' 分')">
         <span>{{dimensions[i]}}</span>{{v??'待核'}}
       </span>
@@ -25,7 +25,7 @@ defineProps({rows:Array,extra:Boolean})
     </summary>
     <div class="ratingDetails">
       <div class="ratingMeta">{{g.p.school}} · {{g.p.dept}}　{{g.p.code}} {{g.p.name}}<br>{{g.p.public||exam(g.p)}}{{g.p.public?' · '+g.p.exam:''}} {{g.p.subject}}</div>
-      <dl v-if="!extra">
+      <dl v-if="g.paper">
         <template v-for="(k,i) in ['paper','entry','interview','gap']">
           <dt>{{dimensions[i]}}</dt><dd>{{g[k]}}</dd>
         </template>

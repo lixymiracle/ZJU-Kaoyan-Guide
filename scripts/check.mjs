@@ -95,7 +95,7 @@ assert.ok(gradePortions[0]?.includes('跨考成本'))
 assert.equal(new Set(gradePortions).size,1,'Rating sections must be identical across all editions')
 assert.equal((gradePortions[0].match(/class="ratingItem"/g)||[]).length,programs.length)
 for(const g of scored)assert.ok(gradePortions[0].includes('id="rating-'+g.id+'"'),g.id)
-console.log('十项主表、跨考五项、清北及院所八项、其余项目和所有网页版本的评级与依据一致')
+console.log('Top 10 对应的 11 个方向、五项补充对照、清北及院所八项、其余项目和所有网页版本的评级与依据一致')
 
 assert.equal(new Set(grades.featured).size,8)
 for (const id of grades.featured) assert.ok(grades.other.some(r=>r.id===id))
@@ -129,7 +129,7 @@ for (const y of sj) {
 }
 assert.equal(read(base+'sjtu-control.csv').split(/\r?\n/).length,1+sj.reduce((n,y)=>n+y.rows.length,0))
 assert.ok(editions[2].includes(fs.readFileSync(base+'sjtu-control.csv').toString('base64')))
-for(const key of ['sjtu','schools','industry','soft','chips']){
+for(const key of ['risks','schools','industry','soft','chips','computing']){
  const text=editions.map(h=>h.split('<section id="note-'+key+'"')[1]?.split('</section>')[0].replace(/<[^>]*>/g,''))
  assert.ok(text[0]?.length>400)
  assert.equal(new Set(text).size,1,key)
@@ -205,8 +205,61 @@ assert.equal(gradeProgram(soft[3],scored.find(r=>r.id===soft[3].id)).level,5)
 const report=read(base+'guide.md')
 for(const r of picks.items)assert.ok(report.includes(r.reason),r.id)
 for(const g of picks.goals)assert.ok(report.includes(g.why),g.name)
-for(const key of ['soft','chips']){
+for(const key of ['soft','chips','risks','computing']){
  assert.ok(report.includes(read('content/'+key+'.md').trim()))
  for(const h of editions)assert.ok(h.includes('id="note-'+key+'"'))
 }
 console.log('Top 10、八类目标、北大软微与芯片专题内容同步')
+
+// Every rank and quartile must be reproducible from a complete anonymous series.
+const distReport=JSON.parse(read('src/topHistory.json'))
+assert.deepEqual(distReport.groups.map(g=>g.id),topIds)
+let fullGroups=0
+for(const g of distReport.groups){
+ assert.deepEqual(g.rows.map(r=>r.year),[2024,2025,2026])
+ for(const r of g.rows){
+  assert.ok(r.links.length && r.links.every(([name,url])=>name&&isURL(url)),g.id+' '+r.year)
+  const h=history.get(g.id+'-'+r.year)
+  assert.equal(r.line,h.line)
+  assert.deepEqual(['n','low','med','high'].map(k=>r.admit[k]??null),[h.count,h.minimum,h.median,h.maximum])
+  for(const part of [r.shortlist,r.admit]){
+   if(!part.counts)continue
+   fullGroups++
+   const a=Object.entries(part.counts).flatMap(([x,n])=>{
+    assert.ok(Number.isInteger(n)&&n>0&&+x>=300&&+x<=460&&n<=8,g.id)
+    return Array(n).fill(+x)
+   }).sort((a,b)=>a-b)
+   assert.equal(part.n,a.length)
+   assert.ok(isURL(part.url))
+   assert.equal(part.med,(a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2)
+   assert.deepEqual([part.low,part.high],[a[0],a.at(-1)])
+   for(const [k,q] of [['q1',1],['q3',3]]){
+    const i=(a.length-1)*q
+    assert.equal(part[k],(a[Math.floor(i/4)]*(4-i%4)+a[Math.ceil(i/4)]*(i%4))/4)
+   }
+  }
+ }
+ if(g.target!=null){
+  const r=g.rows[2],d=r.admit.counts?r.admit:r.shortlist
+  assert.ok(d.counts&&g.target%5===0&&g.target>=d.q3&&g.target<d.q3+5)
+ }
+}
+assert.equal(fullGroups,26)
+assert.equal(distReport.mixed[1].admit.n,327)
+assert.equal(distReport.mixed[1].admit.med,376)
+assert.equal(history.get('m-zju-me-2026').line,null)
+assert.equal(history.get('c-zju-ic-02-2026').line,null)
+const scoresCSV=fs.readFileSync(base+'top10-history.csv')
+assert.equal(scoresCSV.toString().split(/\r?\n/).length,34)
+assert.ok(editions[2].includes(scoresCSV.toString('base64')))
+assert.doesNotMatch(report,/\{\{rank400\}\}/)
+for(const h of editions){
+ const article=h.match(/<article class="letter"[\s\S]*?<\/article>/)[0]
+ assert.equal((article.match(/<section id="note-/g)||[]).length,15)
+ assert.match(article,/<details id="note-sjtu" class="schoolDeep">/)
+ assert.ok(article.indexOf('id="note-risks"')<article.indexOf('id="note-sjtu"')&&article.indexOf('id="note-sjtu"')<article.indexOf('id="note-schools"'))
+ assert.deepEqual(Array.from(article.matchAll(/id="history-([^"]+)"/g),m=>m[1]),topIds)
+ const plot=article.match(/<figure class="scorePlot">[\s\S]*?<\/figure>/)[0]
+ assert.deepEqual(Array.from(plot.matchAll(/data-group="([^"]+)"/g),m=>m[1]),distReport.groups.filter(g=>g.rows[2].shortlist.counts).map(g=>g.id))
+}
+console.log('15 节目录、默认折叠专题、Top 10 三年记录和 '+fullGroups+' 组完整入围或录取分布校验通过')

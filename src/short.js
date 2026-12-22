@@ -18,3 +18,12 @@ function reflectSection(){
 }
 window.addEventListener('scroll',reflectSection,{passive:true})
 reflectSection()
+function revealTopic(){
+ if(location.hash==='#note-sjtu'){
+  const el=document.getElementById('note-sjtu')
+  el.open=true
+  el.scrollIntoView()
+ }
+}
+window.addEventListener('hashchange',revealTopic)
+revealTopic()

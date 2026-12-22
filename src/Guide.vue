@@ -35,7 +35,7 @@ const pairs=[['学校与学院',p=>schoolNames[p.school]+' · '+p.dept],['培养
 const compared=[pairs[0],['综合难度',ratingText],...dimensions.map((d,i)=>[i===0||i===2?d+'难度':d,p=>{const n=rating(p).values[i];return n==null?'待核':n+' / 5'}]),['评级依据',p=>rating(p).reason],...pairs.slice(1)]
 const charted=computed(()=>track.value.map(byId).filter(Boolean))
 const trackable=programs.filter(p=>p.history.some(x=>x.line||x.count))
-const recentDefaults=['m-zju-c','m-sjtu-c','m-ustc-iat','m-ustc-ist','m-nju']
+const recentDefaults=['m-ustc-iat','m-sjtu-m','m-ustc-ist','m-zju-c','m-nju']
 track.value=[...recentDefaults]
 let timer
 function windowScroll(){window.scrollTo({top:0,behavior:'smooth'})}
@@ -73,7 +73,7 @@ function sync(){
     detailEl.open=true
     detailEl.scrollIntoView({block:'start'})
   }
-  else if(el)el.scrollIntoView({block:'start'})
+  else if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'})}
   else window.scrollTo(0,0)
   scroll()
  })
@@ -146,7 +146,7 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 <a class="link" href="#/library">去院校库筛选 <ArrowRight/></a></div>
 <div v-if="basket.length<2" class="empty card"><GitCompareArrows/><h2>{{basket.length?'再选一个项目':'先选两个想比较的项目'}}</h2>
 <p v-if="basket.length">{{title(selected[0])}} <button class="link" @click="toggle(selected[0])">移除</button></p>
-<p v-else>也可以从浙大、上交、中科大和南大的五个控制项目开始。</p><button class="btn primary" @click="preset">载入五项示例</button></div>
+<p v-else>也可以先比较中科大两院控制、上交机械、浙大控制与南大控制。</p><button class="btn primary" @click="preset">载入五项示例</button></div>
 <template v-else>
 <div class="card scroll compare"><table><thead><tr><th>比较项</th><th v-for="p in selected"><div><a :href="'#/project/'+p.id">{{p.school}} · {{p.dept}} · {{p.name}}</a><button @click="toggle(p)" aria-label="移除项目"><X :size="15"/></button></div></th></tr></thead><tbody><tr v-for="[key,fn] in compared"><th>{{key}}</th><td v-for="p in selected">{{fn(p)}}</td></tr></tbody></table></div>
 <p class="hint"><Info/>共享计划只计一次。录取人数含建议录取或第三方样本，统计范围见各项目。按车辆必修课起点估计，5 分最难。暂评含待核项。点击列头查看院系资料。<a class="link" href="#/home/difficulty">评级说明</a></p>
@@ -154,12 +154,12 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 </template></div>
 
 <div v-if="route==='data'" class="wrap inner">
-<div class="headline"><div><h1>数据图表</h1><p>分开查看历史录取、最新招生计划与就业岗位样本。</p></div><button class="btn compact" @click="detail=true"><Info/>统计口径</button></div>
+<div class="headline"><div><h1>数据图表</h1><p>分开查看历史录取、最新招生计划与就业岗位样本。<a href="#/home/scores" class="link">Top 10 三年分数与排位 →</a></p></div><button class="btn compact" @click="detail=true"><Info/>统计口径</button></div>
 <div class="card chartChoose"><div class="row"><h3>选择趋势图项目 · {{track.length}} / 5</h3><button class="link" @click="track=[...recentDefaults]">恢复默认</button></div>
 <div class="chipRow"><button v-for="p in trackable" :class="{chosen:track.includes(p.id)}" @click="toggle(p,'track')">{{p.school}} {{p.dept.replace('学院','')}} {{p.name}}</button></div></div>
 <div class="grid2"><Figure type="trend" :items="charted" :theme="night"/><Figure type="plan" full :theme="night"/></div>
 <div class="card pdata"><div class="row"><h3>逐年数据与出处</h3><a class="link" href="./downloads/history.csv" download><Download/>下载 CSV</a></div><div class="scroll"><table><thead><tr><th v-for="h in ['院校 · 方向','年份','复试线','录取统计人数','初试最低','初试中位','初试最高','范围说明']">{{h}}</th></tr></thead><tbody><template v-for="p in charted"><tr v-for="r in p.history"><td><a :href="'#/project/'+p.id">{{p.school}} {{p.dept}}<br>{{p.name}}</a></td><td>{{r.year}}</td><td v-for="k in ['line','count','minimum','median','maximum']">{{blank(r[k])}}</td><td class="wide">{{r.info}} <a v-for="[label,url] in (r.links||[['来源',r.link]])" :key="url" :href="url" target="_blank" rel="noopener"> {{label}} ↗ </a></td></tr></template></tbody></table></div></div>
-<div class="sectionTitle"><h2>上交控制的拟录去向</h2><a href="#/home/sjtu">查看三年分方向比较 <ArrowRight/></a></div>
+<div class="sectionTitle"><h2>上交控制 · 历年去向专题</h2><a href="#/home/sjtu">查看三年分方向比较 <ArrowRight/></a></div>
 <p class="hint">学硕单列，专硕本部与联培共用复试线。2026 年只核到入围与计划。<a class="link" href="./downloads/sjtu-control.csv" download>下载分方向数据</a></p>
 <Admission/>
 <div class="sectionTitle"><h2>毕业专业与考公机会</h2><a href="#/report/08">查看第八章 <ArrowRight/></a></div>

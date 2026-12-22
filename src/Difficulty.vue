@@ -1,19 +1,21 @@
 <script setup>
 import RatingRows from './RatingRows.vue'
-import {mainRatings,moreRatings,crossRatings,featured,moreCount} from './ratings'
+import {mainRatings,moreRatings,comparison,featured,moreCount} from './ratings'
 </script>
 
 <template>
 <section id="note-difficulty" class="grades">
 <h2><span>03</span>报考难度怎么判断？</h2>
-<p><strong>推荐顺序看适不适合，星级看要承担多大风险。</strong>这张主表保留原来的十个代表项目，方便对照同类考试。北大软微四个统考方向与浙大集电先进制造单列在主表后。浙大机械等项目可以在后面的分组里展开。</p>
+<p><strong>推荐顺序看适不适合，星级看要承担多大风险。</strong>下表按 Top 10 排列。第 4 名的北大软微软件工程、人工智能同组排名，分两行列出各自的准备重点。</p>
 <div class="ratingHelp">以浙大 2024 级车辆本科必修课为起点，假设还没系统学过 408。四项各打 1–5 分，越高越难。综合星级衡量备考与招生风险，和推荐顺序分开看。<b>点开任一行看理由和出处。</b></div>
 <RatingRows :rows="mainRatings"/>
-<p class="sourceLine">* 表示资料不全或采用相近样本，分档暂评。上交控制缺 2026 年拟录结果，浙大能源动力 01 按四所共同的初试评估，复旦 803 缺同卷历史。不同试卷的总分不能直接比较。408 一行以中科大计院为例。</p>
-<p class="gradeRule"><strong>我把最难补救的环节放在前面。</strong>浙大能源动力 01 的传热学最容易接上，但如果只愿去车辆所，我会从 4 星调到 5 星。上交机械若只接受本部，就从 3 星调到 4 星。已经系统学过 408 四科、能限时编程，计算机也可以往前排。</p>
-<h3>从车辆转向北大软微或浙大集电</h3>
-<p>软件与人工智能分两行说明，共用一条组线。金融科技改学经济学、选岗范围也变了，按 4–5 星估计，表内取上限。其余集成电路项目见下方分组。</p>
-<RatingRows :rows="crossRatings" extra/>
+<p class="sourceLine">* 表示资料不全或参考相近样本。北大软微金融科技按 4–5 星估计，跨考要补微观和宏观经济学，表中按上限准备。浙大集电的制造方向已换专业课，旧卷分数仅供了解往年竞争。</p>
+<p><strong>先研院与上交机械的 3 星都有前提。</strong>先研院适合能讲清建模、实现和验证过程，愿意去基地实践的同学。报上交机械 01 还要考虑临港班。只接受校本部，我会按 4 星准备。</p>
+<details class="ratingMore">
+  <summary>其他五个常见选择<span>车辆、上交控制、清深、复旦与中科大计算机</span></summary>
+  <p class="sourceLine">能源动力 01 评的是四所共用的初试，若只接受车辆所，按 5 星准备。上交控制缺 2026 年分方向拟录结果，复旦 803 缺同卷历史。</p>
+  <RatingRows :rows="comparison"/>
+</details>
 <h3>清北和中科院，哪些值得冲？</h3>
 <p>想做电机驱动，先试北京电工所的 837 电路原理。北大先进制造与机器人学院的机械专硕考 408，清华控制与智能考 827 电路原理。想继续用自控基础，先比较北京自动化所和深圳先进院的 857。上海技物所的精密传感与自动控制方向考 859 信号与系统。</p>
 <RatingRows :rows="featured" extra/>

@@ -56,6 +56,7 @@ const article=shell.match(/<main>[\s\S]+?<\/main>/)[0]
  .replace(/<div class="noteLinks">[\s\S]*?<\/div>/,'<div class="noteLinks"><button data-print>打印或另存为 PDF</button></div>')
  .replace('<button>打印这篇建议</button>','<button data-print>打印这篇建议</button>')
  .replace(/　<a class="shortDownload"[^>]+>[^<]+<\/a>/,'')
+ .replace('./downloads/top10-history.csv','data:text/csv;charset=utf-8;base64,'+bundle['top10-history.csv'][1])
  .replace('./downloads/sjtu-control.csv','data:text/csv;charset=utf-8;base64,'+bundle['sjtu-control.csv'][1])
  .replaceAll('#/home/','#note-')
  .replace(/<p class="sourceLine"><a href="#\/report\/[\s\S]*?<\/p>/g,'')
@@ -65,7 +66,7 @@ const article=shell.match(/<main>[\s\S]+?<\/main>/)[0]
  .replace(/<figure class="scorePlot">[\s\S]*?<\/figure>/,m=>'<div id="plot">'+m+'</div>')
 if(article.includes('href="#/')||article.includes('./downloads/')||!article.includes('id="plot"'))throw Error('Portable article contains unresolved references')
 const portable='<!doctype html><html lang="zh-CN" class="is-reading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给浙大车辆同学的考研建议</title><link rel="icon" href="'+logo+'"><style>'+css+
-  '.noteRail{top:40px}.letter section{scroll-margin-top:26px}.noteEnd a{display:inline-block} @media(max-width:660px){.adviceLayout{padding-top:21px}}</style><noscript><style>button[data-print],.tryScores button[aria-pressed=false]{display:none}</style></noscript></head><body>'+article+'<script>'+enhance+'</script></body></html>'
+  '.noteRail{top:40px}.letter section{scroll-margin-top:26px}.noteEnd a{display:inline-block} @media(max-width:660px){.adviceLayout{padding-top:21px}}</style><noscript><style>button[data-print],.plotFilter,.plotExtras,.tryScores{display:none}</style></noscript></head><body>'+article+'<script>'+enhance+'</script></body></html>'
 for(const folder of ['preview',out]) fs.writeFileSync(folder+'/advice.html',portable)
 console.log('Portable HTML:',Math.ceil(Buffer.byteLength(portable)/1024),'KiB')
 

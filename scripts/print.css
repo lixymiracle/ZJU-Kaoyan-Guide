@@ -32,3 +32,5 @@ table{width:100%;font-size:13px;line-height:1.6;border-collapse:collapse;margin:
 .allPicks:before{content:'院校与专业 Top 10';font-weight:650;font-size:21px;color:#0e2e54}
 .opener{font-size:14.5px;line-height:1.58}.opener blockquote{margin:10px 0}.opener li{margin-bottom:3px}.opener h2{margin:14px 0 8px}.opener p{margin:7px 0}
 .dataSummary .bars span{width:232px;font-size:12.5px;white-space:nowrap}
+table:has(th:nth-child(5):last-child){font-size:12.5px;line-height:1.5}
+table:has(th:nth-child(5):last-child) :is(th,td){padding:6px}

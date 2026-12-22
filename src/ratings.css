@@ -101,3 +101,4 @@
  .ratingItem .ratingDetails{font-size:12px}
  .ratingMore:not([open]),.ratingMethod:not([open]){display:none}
 }
+.gradeNo{font:italic 15px Georgia,serif;margin-right:.6em;color:var(--blue)}

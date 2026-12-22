@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {buildHistory,csvRows,reportTables,ranksAt400,method,goals} from './history.mjs'
 import MarkdownIt from 'markdown-it'
 const md=new MarkdownIt({html:false,linkify:false})
 const read=f=>fs.readFileSync(f,'utf8')
@@ -17,12 +18,14 @@ const cases=data.map(p=>{
  return {title,html:md.render(article)}
 })
 // Compile each edition from the same ordered choices, topic text and project records.
-const topics=[['soft','北大软微，四个统考方向怎么选？'],['chips','跨考微电子与集成电路，就业认可度如何？']].map(([key,title])=>{
+const topics=[['soft','北大软微，四个统考方向怎么选？'],['chips','跨考微电子与集成电路，就业认可度如何？'],['risks','招生名额和复试线，哪些地方容易误判？'],['computing','计算机与电子信息，怎么选专业课和工作？']].map(([key,title])=>{
  const raw=read('content/'+key+'.md').trim()
  const html=md.render(raw).replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
  return {key,title,raw,html}
 })
 const picks=JSON.parse(read('data/recommendations.json'))
+const history=buildHistory(picks,data,JSON.parse(read('data/score-samples.json')))
+fs.writeFileSync('src/topHistory.json',JSON.stringify({...history,method,goals}))
 const names=new Map([...picks.items,...picks.extra].map(p=>[p.id,p.short]))
 const rankedNote=[
  '## 院校与专业 Top 10 的排序依据','',
@@ -45,12 +48,14 @@ const chapters=list.map(([title,desc],i)=>{
  const id=String(i+1).padStart(2,'0')
  let raw=read('content/'+id+'.md').trim()
  if(id==='01')raw=raw.replace('## 一页结论',rankedNote+'\n\n## 一页结论')
- if(id==='04')raw+='\n\n'+topics.map(t=>'## '+t.title+'\n\n'+t.raw).join('\n\n')
+ const special=topics.filter(t=>({soft:'04',chips:'04',risks:'05',computing:'03'})[t.key]===id)
+ if(id==='05')raw=reportTables(history)+'\n\n'+raw.replace('{{rank400}}',ranksAt400(history))
+ if(special.length)raw+='\n\n'+special.map(t=>'## '+t.title+'\n\n'+t.raw).join('\n\n')
  if(id==='09')raw=goalsNote+'\n\n'+raw
  whole+='\n# '+id+' '+title+'\n\n'+desc+'\n\n'+raw+'\n'
  const toc=[]
  let html=md.render(raw).replace(/<h2>(.*?)<\/h2>/g,(_,title)=>{toc.push(title.replace(/<[^>]+>/g,''));return '<h2 id="toc'+(toc.length-1)+'">'+title+'</h2>'}).replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>').replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
- return {id,title,desc,html,toc,...(id==='04'?{topics:topics.map(({key,title,html})=>({key,title,html}))}:{}),text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
+ return {id,title,desc,html,toc,...(special.length?{topics:special.map(({key,title,html})=>({key,title,html}))}:{}),text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
 })
 fs.writeFileSync('src/chapters.json',JSON.stringify(chapters))
 const headers=['编号','院校','培养单位','方向','专业组','地点','专业代码','专业课','科目','英语','数学','2027统考参考人数','性质','名额范围','共享计划标识（相同勿重复加总）','备选类型','公共课其他组合','学制_年','全程学费_万元','复试','说明','出处']
@@ -67,7 +72,7 @@ for(let p of data){
 }
 const out='site/public/downloads/'
 function csv(name,rows){fs.writeFileSync(out+name+'.csv','\ufeff'+rows.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n'))}
-csv('programs',a);csv('history',b)
+csv('programs',a);csv('history',b);csv('top10-history',csvRows(history))
 fs.writeFileSync(out+'guide.md',whole+appendix)
 console.log(data.length+' 项目 / '+(b.length-1)+' 条历史记录 / '+chapters.map(x=>x.text.length).join(' '))
 

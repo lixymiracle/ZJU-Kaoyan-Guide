@@ -4,14 +4,14 @@
 
 **[打开交互网站](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/)**　·　[轻量转发版](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html)　·　[完整报告 PDF](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/guide.pdf)
 
-[院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[北大软微](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/soft)　·　[跨考芯片与就业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/chips)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
+[院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[北大软微](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/soft)　·　[跨考芯片与就业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/chips)　·　[三年分数与目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/scores)　·　[报考风险](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/risks)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
 
 ## 开始阅读
 
-- 网页目录或文末的“保存转发版网页”可下载单文件，也可以在本地构建后直接转发 `preview/advice.html`。轻量版保留首页文章、140 项难度评级和依据、分数排位图、控制项目对照、专业课时间、就业与备考建议，内含上交控制统计 CSV。其他章节和附件在完整版。禁用脚本时仍可阅读正文和 400 分的默认对照。
+- 网页目录或文末的“保存转发版网页”可下载单文件，也可以在本地构建后直接转发 `preview/advice.html`。轻量版保留首页文章、140 项难度评级和依据、分数排位图、控制项目对照、专业课时间、就业与备考建议，内含 Top 10 历年成绩和上交控制分方向统计两份 CSV。其他章节和附件在完整版。禁用脚本时仍可阅读正文和 400 分的默认对照。
 
 
-- 本机成品可直接用桌面浏览器打开 `preview/index.html`。单个文件已包含网页、图表、转发版和 11 份下载资料。点击原始来源时需要联网。
+- 本机成品可直接用桌面浏览器打开 `preview/index.html`。单个文件已包含网页、图表、转发版和 12 份下载资料。点击原始来源时需要联网。
 - 完整报告见 [PDF 版](site/public/downloads/guide.pdf) 和 [Markdown 版](site/public/downloads/guide.md)。院校库、历史记录分别见 [项目表](site/public/downloads/programs.csv) 和 [逐年表](site/public/downloads/history.csv)。
 - 源码压缩包省略依赖、站点构建目录和独立 HTML，可按下文重新生成。阅读 PDF 和 Markdown 无需构建。
 
@@ -23,15 +23,21 @@
 
 开篇结论之后是综合推荐 Top 10 和八类目标各自的前三。学校旁标注学校或对应校区所在城市，城市不参与排序。第 4 名合并北大软微统一排名的 01 和 02 方向，详情和评级分别列出。转发版、PDF 与 Markdown 同步提供推荐与专题。
 
-难度表另选 10 个重点对比项目，另列北大软微与浙大集电 5 个方向、清北与中科院 8 个选项，点开可看每项依据。其余 117 个项目折叠在表后。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
+难度表与 Top 10 同序，北大软微 01、02 分行，另有 5 项补充对照、8 项清北和中科院方向及其余 116 项。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
 
 3 星相对稳妥有培养安排与个人能力前提，4 星难度较高，5 星冲刺。分档优先考虑竞争、补课量和少量名额的波动，具体规则见首页「这五颗星怎么评」。院校详情和项目对比使用同一份判断。新增评级属于网页及其转发版，完整报告 PDF 和 Markdown 保持十章正文与数据附录。
+
+## 怎样查看近三年分数
+
+首页第 06 节逐项展开 2024–2026 年的入围与录取人数、初试分布和出处。图中可切换年份、名单以及 380 至 420 分五档模拟分数。只有能还原全组匿名频数的样本才显示排位。另可下载 [三年分数 CSV](site/public/downloads/top10-history.csv)。北大软微的专业合计数单独列出，未拆给各方向。
+
+第 07 节用七个例子解释报考风险，原有的[上交控制专题](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/sjtu)默认折叠。第 10 至 12 节分别对比机械与智能制造、控制与自动化、计算机与电子信息。
 
 ## 数据怎么读
 
 资料整理至 2026 年 12 月 22 日。140 个项目含 7 所重点高校、6 所行业备选高校及中国科学院北京、上海和深圳的 12 家院所。中科院按一组展示。专业分类方便检索，具体专业名、授予学位、学费和培养地点应逐项核对。
 
-- 2024 至 2026 为入学年。现有 102 条逐年记录，17 个项目有连续三年复试线。上交控制专硕各方向共用组线，不能按不同的单独划线理解。北大软微历年组线据第三方转录，408 分组有变化。人数按每条说明区分拟录取、建议录取和其他公示样本。未知保留为空。
+- 2024 至 2026 为入学年。现有 107 条逐年记录，17 个项目有连续三年复试线。上交控制专硕各方向共用组线，不能按不同的单独划线理解。北大软微历年组线据第三方转录，408 分组有变化。人数按每条说明区分拟录取、建议录取和其他公示样本。未知保留为空。
 - 2027 参考数据区分统考计划、多方向合计、差额估算和待核。共享录取池不能重复相加。报考时需查 2028 年入学目录和院系说明。
 - 上交机械箱线按最终拟录去向分组。2024 年临港班独列为 04，2025 年起计入 01。年份间还存在试卷变化。复试去向条形图以报考 01 的已核公示样本为分母。
 - 就业薪资使用具体职位和统计样本。杭州省考图按专业匹配计划人数，多个专业可对应同一职位。个人能否报考须结合学历、应届身份、专业目录及职位限制核准。
@@ -69,6 +75,8 @@ GitHub Pages 使用 GitHub Actions 构建。每次推送到 `main`，工作流�
 | `data/recommendations.json`、`src/TopTen.vue` | 综合推荐、学校所在城市、八类目标与排序依据 |
 | `data/difficulty.json`、`src/grade.js`、`src/ratings.js` | 各项判断、分档条件和出处关联，独立于招生事实 |
 | `src/Difficulty.vue`、`src/RatingRows.vue` | 首页评级说明和可展开的项目行，禁用脚本可阅读 |
+| `data/score-samples.json`、`scripts/history.mjs`、`src/TopHistory.vue` | 按推荐顺序汇总历年成绩、线性插值四分位数、生成模拟目标与 CSV |
+| `content/risks.md`、`content/computing.md` | 首页、转发版和报告共用的报考风险及计算机与电子信息专题 |
 | `data/shortlist2026.json` | 五组普通入围样本的匿名分数频数和原始来源。名次为严格高于该分的人数加 1 |
 | `src/Advice.vue`、`src/ScorePlot.vue` | 首页建议正文和可切换分数的排位图，转发版使用相同数据与组件 |
 | `data/sjtu.json`、`src/Sjtu.vue` | 上交控制原报入围和最终拟录方向分列，生成 [分方向 CSV](site/public/downloads/sjtu-control.csv)。2026 年未核实拟录结果，保留空值 |

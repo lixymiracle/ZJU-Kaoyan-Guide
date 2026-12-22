@@ -22,6 +22,7 @@ const projects={
 .letter .focusTopic table:first-of-type td:last-child{color:var(--ink);font-weight:400}
 .letter .focusTopic table:first-of-type th:first-child{width:25%}
 .letter .focusTopic table:first-of-type th:nth-child(2){width:15%}
+.letter :is(#note-risks,#note-computing) table:first-of-type th:nth-child(2){width:35%}
 .letter #note-soft table th:nth-child(3){width:21%}
 .letter #note-chips table:last-of-type th:first-child{width:30%}
 .letter .focusTopic .sourceLine a{display:inline-block;margin:2px 16px 2px 0}
@@ -32,6 +33,7 @@ const projects={
  .letter .focusTopic table:first-of-type tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
  .letter .focusTopic table:first-of-type td{display:block;border:0;padding:0}
  .letter .focusTopic table:first-of-type td:nth-child(2){color:var(--blue);font-size:13px}
+ .letter :is(#note-risks,#note-computing) table:first-of-type tr{grid-template-columns:1fr}
  .letter #note-soft table td:nth-child(2)::before{content:"2027 参考 "}
  .letter #note-chips table:first-of-type td:nth-child(2)::before{content:"转入难度 "}
  .letter .focusTopic table:first-of-type td:nth-child(n+3){grid-column:1/-1}
