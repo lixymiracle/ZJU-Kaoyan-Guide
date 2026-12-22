@@ -32,6 +32,12 @@ for(const ch of c){
  // Keep the ten choices together on a single page.
  const ranking=ch.id==='01'&&tmp.querySelector('.scroll')
  if(ranking){ranking.classList.add('allPicks');box.classList.add('opener')}
+ if(ch.id==='04'){
+   // Keep the software admissions and quartile tables together on a page.
+   for(const t of tmp.querySelectorAll('table')){
+     if(['入学年','软院电子信息','2026 普通统考'].includes(t.querySelector('th')?.textContent))t.classList.add('softwareStats')
+   }
+ }
  const items=[...tmp.children]
  for(let j=0;j<items.length;j++){
     if(ch.id==='10' && items[j].matches('h2') && /^(Python 入门|上坡定速巡航|七个 GitHub|进阶选读|Top 10 各自|已会编程)/.test(items[j].textContent)){
@@ -82,7 +88,7 @@ dataPage.classList.add("dataSummary");dataPage.id=newhome('数据');ids[ids.leng
 dataPage.innerHTML=banner('附录 A','复试线与岗位样本','入学年口径。各校考试科目和划线方法不一，跨校时不按分数线高低给难度排序。')
 const sample=d.filter(p=>p.id!=="c-pku-ss-ai"&&!p.id.startsWith("m-sjtu-c-")&&p.history.filter(h=>h.line!=null).length===3)
 const table=(keys,rows)=>'<table><thead><tr>'+keys.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x.map(v=>'<td>'+(v??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
-dataPage.innerHTML+='<h2>三年复试线 / 分</h2>'+table(['项目','2024','2025','2026'],sample.map(p=>[p.id.startsWith('c-pku-ss-')?'北大软微 · '+(p.id==='c-pku-ss-se'?'软件与 AI 所在组':p.name.slice(3)):p.id==='m-sjtu-c'?'上交 · 控制专硕共用线':p.id==='m-sjtu-ac'?'上交 · 控制学硕':p.school+' · '+p.dept+(p.id==='m-thu-sz'?' 机械 01':p.id==='m-sjtu-m'?' 机械 01':''),...[2024,2025,2026].map(y=>p.history.find(h=>h.year===y)?.line)]))+'<h2>杭州省考匹配人数 / 人</h2><div class="key">2027 届应届硕士及以上　　深蓝为综合管理，浅蓝为其余类别</div>'+jobs.slice(0,10).map(j=>'<div class="bars"><span>'+j.name+'</span><i style="width:'+j.people*4.1+'px"><b style="width:'+j.management*4.1+'px"></b></i><strong>'+j.management+' / '+j.people+'</strong></div>').join('')+'<p class="small">按专业名称及所属类别匹配，含男女分岗、参公和警察职位。专业间有重合。北大软微复试线据第三方转录，历年分组变化见附录 C。</p>'
+dataPage.innerHTML+='<h2>三年复试线 / 分</h2>'+table(['项目','2024','2025','2026'],sample.map(p=>[p.id==='c-zju-se'?'浙大软院 · 软件工程（2025 改考）':p.id.startsWith('c-pku-ss-')?'北大软微 · '+(p.id==='c-pku-ss-se'?'软件与 AI 所在组':p.name.slice(3)):p.id==='m-sjtu-c'?'上交 · 控制专硕共用线':p.id==='m-sjtu-ac'?'上交 · 控制学硕':p.school+' · '+p.dept+(p.id==='m-thu-sz'?' 机械 01':p.id==='m-sjtu-m'?' 机械 01':''),...[2024,2025,2026].map(y=>p.history.find(h=>h.year===y)?.line)]))+'<h2>杭州省考匹配人数 / 人</h2><div class="key">2027 届应届硕士及以上　　深蓝为综合管理，浅蓝为其余类别</div>'+jobs.slice(0,10).map(j=>'<div class="bars"><span>'+j.name+'</span><i style="width:'+j.people*4.1+'px"><b style="width:'+j.management*4.1+'px"></b></i><strong>'+j.management+' / '+j.people+'</strong></div>').join('')+'<p class="small">按专业名称及所属类别匹配，含男女分岗、参公和警察职位。专业间有重合。北大软微复试线据第三方转录，历年分组变化见附录 C。</p>'
 const links=arr=>arr.map(([n,u])=>'<a href="'+u.replaceAll('&','&amp;')+'">'+n+' ↗</a>').join('　')
 for(let i=0;i<d.length;i+=2){
  let box=sheet('附录 B','院校项目卡')

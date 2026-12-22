@@ -25,7 +25,8 @@ table{width:100%;font-size:13px;line-height:1.6;border-collapse:collapse;margin:
 .attrs{font-size:14px;color:#61738c}.numbers{display:flex;background:#eff5fd;padding:9px 20px;margin:15px 0;font-size:13px;color:#55728b}.numbers div{width:34%}.numbers strong{display:block;font-size:19px}.entry p{line-height:1.72;font-size:14.5px}.links,.record p{font-size:13px;line-height:1.75;overflow-wrap:anywhere}.record table{margin:9px 0}.record p{margin:5px 0}.record{padding:0 0 8px;border-bottom:1px solid #cbd9ee}
 .bars{display:flex;align-items:center;gap:14px;height:34px;font-size:13px}.bars span{width:200px}.bars i,.bars i b{display:block;height:13px;border-radius:2px;background:#c1d6f6}.bars i b{background:#2f70dd}.bars strong{margin-left:auto}.key{padding-bottom:10px}
 
-.dataSummary td,.dataSummary th{padding:3px 9px}.dataSummary .bars{height:25px}.dataSummary h2{margin:14px 0 8px}
+.softwareStats :is(th,td){padding-block:3px}
+.dataSummary td,.dataSummary th{padding:2px 9px}.dataSummary .bars{height:25px}.dataSummary h2{margin:14px 0 8px}
 .entry.compact{padding:17px 21px}.entry.compact p,.entry.compact .links{font-size:13px;line-height:1.55;margin:6px 0}.entry.compact .numbers{margin:9px 0}
 .scroll:has(table th:nth-child(3):last-child) th:nth-child(2){width:31%}
 .allPicks td,.allPicks th{padding:6px 9px;line-height:1.5}

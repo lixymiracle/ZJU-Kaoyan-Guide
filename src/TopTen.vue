@@ -17,7 +17,7 @@ const number=n=>String(n).padStart(2,'0')
 <template>
 <section id="note-top10" class="topTen">
   <h2><span>01</span>最推荐的院校与专业 Top 10</h2>
-  <p><strong>优先看毕业待遇、录取风险和学校认可度，兼顾银行总行与央企总部。</strong>如果没有明确的行业偏好，前三项能延续车辆本科的优势。想做银行科技，也愿意系统补计算机，先看第 4 名。</p>
+  <p><strong>优先看毕业待遇、录取风险和学校认可度，兼顾银行总行与央企总部。</strong>如果没有明确的行业偏好，前三项能延续车辆本科的优势。愿意系统补 408，想兼顾汽车软件和银行科技，先看第 4、5 名。</p>
   <div class="rankCriteria">
     <div class="weightLine" aria-label="综合推荐的五项权重">
       <span v-for="[name,value] in picks.criteria" :key="name">{{name}} <b>{{value}}%</b></span>
@@ -30,7 +30,8 @@ const number=n=>String(n).padStart(2,'0')
           <dt>{{name}} {{value}}%</dt><dd>{{why}}。</dd>
         </template>
       </dl>
-      <p>例如，中科大两个学院的控制专硕初试同卷。项目表达强、愿意去基地，我把先研院排在前面。信息学院复试要上机，擅长编程的人可以反过来选。学校之间缺少同口径的录取率和起薪数据，所以不列看似精确的综合分。</p>
+      <p>浙大软院排在前三之后，主要考虑跨考要补四门课，还要练上机。我把它排在北大软微之前，看重软件方向单列的名额、初试权重和现有项目的衔接。更在意学校平台，可把北大软微前移。</p>
+      <p>中科大两个学院的控制专硕初试同卷。项目表达强、愿意去基地，我把先研院排在前面。信息学院复试要上机，擅长编程的人可以反过来选。学校之间缺少同口径的录取率和起薪数据，所以不列看似精确的综合分。</p>
     </details>
   </div>
 
@@ -51,11 +52,11 @@ const number=n=>String(n).padStart(2,'0')
           <b>{{r.plan}}</b><small>{{r.scope}}</small>
           <span class="rankRisk" :data-level="r.level">难度 {{r.range||r.level}} 星{{r.provisional?'*':''}}</span>
         </td>
-        <td class="reason">{{r.reason}}<a class="studyLink" :href="'#/python/route/'+r.id" :aria-label="r.short+'的对应学习路线'">对应学习路线 <span aria-hidden="true">→</span></a></td>
+        <td class="reason">{{r.reason}}<a v-if="r.id==='c-zju-se'" class="seDetails" href="#/home/zjusoft">三年招录与复试机制 ↓</a><a class="studyLink" :href="'#/python/route/'+r.id" :aria-label="r.short+'的对应学习路线'">对应学习路线 <span aria-hidden="true">→</span></a></td>
       </tr>
     </tbody>
   </table>
-  <p class="sourceLine">* 表示难度暂评。第 7 名按 4–5 星估计，难度表按 5 星准备。人数为 2027 年计划或差额，合计数不能当成单个方向名额。2028 年报考前请复核当年目录。浙大和中科大的 845 各自命题，中科大这两个学院的控制专硕同卷。</p>
+  <p class="sourceLine">* 表示难度暂评。第 4 名浙大软院和第 8 名金融科技视基础按 4–5 星估计，未系统补课按 5 星准备。人数为 2027 年计划或差额，合计数不能当成单个方向名额。2028 年报考前请复核当年目录。浙大和中科大的 845 各自命题，中科大这两个学院的控制专硕同卷。</p>
   <p class="sourceLine">培养安排可查 <a href="https://iat.ustc.edu.cn/iat/pyms.html" target="_blank" rel="noopener">先研院培养模式 ↗</a>　<a href="https://iat.ustc.edu.cn/iat/2027sjjd2027sjjd/20260610/7964.html" target="_blank" rel="noopener">实践基地 ↗</a>　<a href="https://me.sjtu.edu.cn/YanJS/mainnotice/7636.html" target="_blank" rel="noopener">上交临港班住宿说明 ↗</a></p>
 </section>
 
@@ -77,6 +78,7 @@ const number=n=>String(n).padStart(2,'0')
 </template>
 
 <style>
+.letter .seDetails{display:block;width:fit-content;margin-top:5px;color:var(--blue);font-size:13px;font-weight:600}
 .letter .topTen,.letter .goalPicks{letter-spacing:0}
 .letter .rankCriteria{margin:17px 0 21px;border-block:1px solid var(--rule);padding:12px 0 8px}
 .weightLine{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:7px 12px;font-size:14px;line-height:1.6}

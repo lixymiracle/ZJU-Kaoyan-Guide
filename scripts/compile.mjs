@@ -19,7 +19,7 @@ const cases=data.map(p=>{
  return {title,html:md.render(article)}
 })
 // Compile each edition from the same ordered choices, topic text and project records.
-const topics=[['soft','北大软微，四个统考方向怎么选？'],['chips','跨考微电子与集成电路，就业认可度如何？'],['risks','招生名额和复试线，哪些地方容易误判？'],['computing','计算机与电子信息，怎么选专业课和工作？']].map(([key,title])=>{
+const topics=[['zjusoft','浙大软件学院，跨考软件工程有多难？'],['soft','北大软微，四个统考方向怎么选？'],['chips','跨考微电子与集成电路，就业认可度如何？'],['risks','招生名额和复试线，哪些地方容易误判？'],['computing','计算机与电子信息，怎么选专业课和工作？']].map(([key,title])=>{
  const raw=read('content/'+key+'.md').trim()
  const html=md.render(raw).replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
  return {key,title,raw,html}
@@ -38,7 +38,7 @@ const rankedNote=[
    const label=t.school+'（'+(t.campusCity||p.city)+'）'+t.name+(t.paired?' / '+t.pairedName:'')
    return '| '+(i+1)+' | '+label+' · '+p.exam+' | '+t.reason+' |'
  }), '',
- '第 4 名按北大软微 01、02 统一排名组列一项。第 7 名金融科技按 4–5 星评估，复习按 5 星准备。第 9、10 名分别偏向制造和芯片设计，详见第四章。'
+ '第 4 名浙大软院只计软件工程。第 5 名北大软微 01、02 统一排名，合为一项。第 4、8 名按 4–5 星评估，未系统补课先按 5 星准备。偏向芯片设计可另看北大软微 03，详见第四章。'
 ].join('\n')
 const goalsNote=[
  '## 八个目标下的前三项推荐','',
@@ -49,7 +49,7 @@ const chapters=list.map(([title,desc],i)=>{
  const id=String(i+1).padStart(2,'0')
  let raw=read('content/'+id+'.md').trim()
  if(id==='01')raw=raw.replace('## 一页结论',rankedNote+'\n\n## 一页结论')
- const special=topics.filter(t=>({soft:'04',chips:'04',risks:'05',computing:'03'})[t.key]===id)
+ const special=topics.filter(t=>({zjusoft:'04',soft:'04',chips:'04',risks:'05',computing:'03'})[t.key]===id)
  if(id==='05')raw=reportTables(history)+'\n\n'+raw.replace('{{rank400}}',ranksAt400(history))
  if(special.length)raw+='\n\n'+special.map(t=>'## '+t.title+'\n\n'+t.raw).join('\n\n')
  if(id==='09')raw=goalsNote+'\n\n'+raw

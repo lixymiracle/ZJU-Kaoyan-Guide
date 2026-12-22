@@ -53,7 +53,7 @@ onUnmounted(()=>{clearTimeout(reset);window.removeEventListener('scroll',reflect
   <p>把考研陪练安装到电脑后，在 Codex 里和它对话。这个网页提供下载和示例，不收集你的成绩或作答。</p>
   <div class="aiDownload">
    <a :href="archive||'./downloads/'+coach.name+'.zip'" :download="coach.name+'.zip'"><Download :size="17"/>下载考研陪练 Skill</a>
-   <small>ZIP · 约 35 KB</small>
+   <small>ZIP · 约 37 KB</small>
    <a class="aiSource" href="https://github.com/lixymiracle/ZJU-Kaoyan-Guide/tree/main/skills/kaoyan-coach" target="_blank" rel="noopener">查看包内文件 ↗</a>
   </div>
   <p class="sourceLine">包内有 4 份 Python 练习、Top 10 路线、2024–2026 年招生表和一份空白学习记录模板。练习与 Python 试学页相同，无需重复下载。{{portable?'转发版已内嵌 ZIP，离线可保存。':''}}</p>

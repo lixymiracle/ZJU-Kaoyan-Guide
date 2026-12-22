@@ -29,7 +29,7 @@ function row(id,y,records,frequencies){
    for(const [n,u] of (r.links||[[r.source||'原文',r.url||r.link]]))if(u&&!refs.has(u))refs.set(u,n)
  }
  const notes=[...new Set([h?.info,s?.note,a?.note].filter((v,i)=>v&&(!i||!h?.info?.includes(v))))]
- const label=id==='m-ustc-iat'&&y>=2025?'建议录取':id==='m-ustc-ist'&&y<2026?'匹配拟录':id==='m-zju-c'||id==='c-pku-ss-all'||(id==='m-nju'&&y<2026)||admit.thirdParty?'录取统计':'拟录取'
+ const label=id==='c-zju-se'?'软件拟录':id==='m-ustc-iat'&&y>=2025?'建议录取':id==='m-ustc-ist'&&y<2026?'匹配拟录':id==='m-zju-c'||id==='c-pku-ss-all'||(id==='m-nju'&&y<2026)||admit.thirdParty?'录取统计':'拟录取'
  if(id==='m-ustc-iat'||id==='m-ustc-ist'){
    const subjectLine=h?.info.match(/^单科线[^。]*。/)?.[0]||''
    if(s?.counts)notes.splice(0,notes.length,subjectLine+(a?.note||'')+(y===2025&&id==='m-ustc-iat'?'复试原表 29 人，剔除同一专项 1 人。':''))
@@ -49,7 +49,7 @@ export function buildHistory(picks,programs,samples){
    const eligible=id!=='c-zju-ic-02' && (useAdmit||s.counts)
    const target=eligible?roundGoal((useAdmit?a:s).q3):null
    const basis=target==null?(id==='c-zju-ic-02'?'改卷分组':'分布待核'):useAdmit?'录取':'入围'
-   const title=({'m-ustc-iat':'中科大先研院控制','m-ustc-ist':'中科大信息学院控制','c-pku-ss-se':'北大软微 408 组','m-sjtu-m':'上交机械 01','m-nju':'南大控制','c-zju-ic-02':'浙大集电制造','c-pku-ss-ic':'北大软微集电'})[id]||short
+   const title=({'c-zju-se':'浙大软院软件','m-ustc-iat':'中科大先研院控制','m-ustc-ist':'中科大信息学院控制','c-pku-ss-se':'北大软微 408 组','m-sjtu-m':'上交机械 01','m-nju':'南大控制','c-zju-ic-02':'浙大集电制造','c-pku-ss-ic':'北大软微集电'})[id]||short
    return {id,rank:i+1,short,title,rows,target,basis}
  })
  const mixed=years.map(y=>row('c-pku-ss-all',y,[],map))
@@ -63,7 +63,7 @@ export function ranksAt400({groups}){
    const r=g.rows[2].shortlist
    if(!r.counts)continue
    const higher=Object.entries(r.counts).reduce((sum,[x,n])=>sum+(Number(x)>400?n:0),0)
-   const name=g.id==='c-zju-ic-02'?'浙大微纳与制造合组':g.title
+   const name=r.group||(g.id==='c-zju-ic-02'?'浙大微纳与制造合组':g.title)
    table.push('| ['+name+']('+r.url+') | '+r.n+' | '+r.med+' | '+higher+' | '+(r.counts[400]||0)+' | '+(r.counts[400]?'':'约')+'第 '+(higher+1)+' |')
  }
  return table.join('\n')
@@ -75,7 +75,7 @@ export function reportTables({groups,mixed}){
    const r=g.rows[2]
    md.push('| '+g.rank+'　'+g.title+' | '+g.rows.map(r=>String(r.lineLabel).replace(" / ","/")).join(" · ")+' | '+join([r.shortlist.n,r.admit.n])+' | '+show(r.admit.med)+' | '+(g.target?g.target+' · ':'')+g.basis+' |')
  }
- md.push('','浙大集电 2026 年为微纳和制造合组。北大软微 408 历年含其他方向。先研院 2025、2026 年用学院建议录取，信息学院前两年按原报方向匹配学校公示。浙大机械与控制的录取数据、南大前两年的录取数据据第三方统计。','',
+ md.push('','浙大软院 2025、2026 年入围列为软件与 AI 合组，录取列只列软件工程的第三方统计。两列不能相除。2024 年软件工程考 878。浙大集电 2026 年为微纳和制造合组。北大软微 408 历年含其他方向。先研院 2025、2026 年用学院建议录取，信息学院前两年按原报方向匹配学校公示。浙大机械与控制的录取数据、南大前两年的录取数据据第三方统计。','',
  '### 逐年分布怎么看','',
  '每组分数依次为最低、下四分位、中位、上四分位、最高。分数中间的一半位于下四分位与上四分位之间。入围与拟录分别计算，不能相减推算复试淘汰分数。表中只列有分布或人数的年份。各年复试线和其他出处见附录。','',
  '| 方向 | 年 | 入围 / 录取人数 | 入围分布 | 录取分布 |','|---|---|---|---|---|')
@@ -85,7 +85,7 @@ export function reportTables({groups,mixed}){
    const link=r.shortlist.url||r.admit.url
    md.push('| '+(link?'['+name+']('+link+')':name)+' | '+r.year+' | '+join([r.shortlist.n,r.admit.n])+' | '+(r.shortlist.n?distribution(r.shortlist):'—')+' | '+(r.admit.n?distribution(r.admit):'—')+' |')
  }
- md.push('','上交机械 2024 年用 809，临港单列。后两年用 813，01 含临港。南大前两年按原学院总成绩减复试成绩还原入围者初试分，2026 年看苏州新学院。浙大集电 2025 年为制造单列，2026 年合组，2027 年改考 842。','',
+ md.push('','浙大软院 2025 年入围只取 A 线，软件录取统计只列 97 人，另有 3 人标为专项。2026 年软件方向统计未核实专项范围。分数范围与来源见第四章。上交机械 2024 年用 809，临港单列。后两年用 813，01 含临港。南大前两年按原学院总成绩减复试成绩还原入围者初试分，2026 年看苏州新学院。浙大集电 2025 年为制造单列，2026 年合组，2027 年改考 842。','',
  '### 北大软微的合计数不能拆到三个考试组','',
  '下表是第三方对学院电子信息的汇总，2024 年混合范围存疑，专项处理也有差异。不能据此判断 408、金融科技或集成电路各自的竞争强度。','',
  '| 入学年与来源 | 入围 / 录取人数 | 录取最低 / 最高 | 统计说明 |','|---|---|---|---|')

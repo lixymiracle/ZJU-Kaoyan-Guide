@@ -2720,7 +2720,7 @@
     "scope": "计划",
     "fee": 8,
     "years": null,
-    "retest": "专业基础、英语听说、科研与实践。机考安排看复试细则",
+    "retest": "2026 年普通统考初试占 65%、面试占 22.75%、上机占 12.25%。机考缺考或复试总分低于 60 分不合格。",
     "notes": "计算机技术统考94名，另有网安21名。学院按电子信息大类划线参加复试、录取。想做车载边缘计算，可以关注软硬件系统和智能计算项目。",
     "links": [
       [
@@ -2730,6 +2730,18 @@
       [
         "分院表转载",
         "https://sc.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+      ],
+      [
+        "2025 复试方案",
+        "http://www.cs.zju.edu.cn/csen/2025/0318/c27010a3028127/page.htm"
+      ],
+      [
+        "2026 复试方案",
+        "http://www.cs.zju.edu.cn/csen/2026/0318/c27010a3141869/page.htm"
+      ],
+      [
+        "2027 专业调整",
+        "http://www.cs.zju.edu.cn/csen/2026/0615/c27010a3178920/page.htm"
       ]
     ],
     "history": []
@@ -2749,20 +2761,143 @@
     "quota": 103,
     "scope": "计划",
     "fee": 8,
-    "years": null,
-    "retest": "面试加上机，考英语、专业知识及实践",
-    "notes": "与本院人工智能合计179人，软件工程占103人，另列的强军单考未计入。培养地在宁波。适合想做车载软件开发、测试工具或平台工程的同学。",
+    "years": 3,
+    "retest": "2026 年初试占 70%、面试占 24%、上机占 6%。机考 3 小时，可用 C、C++ 或 Java，缺考或复试总分不足 60 分不合格。",
+    "notes": "2027 年软件工程统考计划 103 人，另列强军单考 1 人。人工智能另有 76 人。项目制培养，宁波提供校内住宿。2025 年起由 878 改考 408，和人工智能同线。2026 年按综合成绩排序，结合志愿依次录取。",
     "links": [
+      [
+        "2027 软件学院简章",
+        "http://www.cst.zju.edu.cn/2026/1010/c92756a3212586/page.htm"
+      ],
       [
         "校统考目录",
         "https://yjsy.zju.edu.cn/open/zsss/ZsssTksList?zsnf=2027"
       ],
       [
-        "分院表转载",
-        "https://sc.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+        "2026 复试方案",
+        "http://www.cst.zju.edu.cn/2026/0317/c92757a3141657/page.htm"
+      ],
+      [
+        "2026 机考说明",
+        "http://www.cst.zju.edu.cn/2026/0317/c92757a3141662/page.htm"
+      ],
+      [
+        "改考通知",
+        "http://www.cst.zju.edu.cn/2024/0119/c92757a2861193/page.htm"
       ]
     ],
-    "history": []
+    "history": [
+      {
+        "year": 2024,
+        "line": 320,
+        "count": 83,
+        "minimum": 321,
+        "median": null,
+        "maximum": 425,
+        "info": "软件工程考 878，按方向排序，单科 55/55/80/80。计划 83 人。N诺统计入围、拟录各 83 人，初试均分约 371。无完整名单，四分位和中位待核。",
+        "link": "http://www.cst.zju.edu.cn/2024/0318/c92757a2891730/page.htm",
+        "links": [
+          [
+            "软院复试方案",
+            "http://www.cst.zju.edu.cn/2024/0318/c92757a2891730/page.htm"
+          ],
+          [
+            "N诺方向统计",
+            "https://noobdream.com/schoolinfo/18/"
+          ],
+          [
+            "浙大报录比",
+            "http://www.grs.zju.edu.cn/yjszs/2024/1015/c28490a2974956/page.htm"
+          ],
+          [
+            "2024 招录转录",
+            "https://www.sohu.com/a/774490495_121744804"
+          ]
+        ]
+      },
+      {
+        "year": 2025,
+        "line": 351,
+        "count": 97,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "改考 408，软件工程计划 100 人。与 AI 同线，单科 50/50/75/75。入围为两方向 A 线 220 人，剔除仅限海南的 B 类 13 人及退役士兵 2 人。N诺列软件 97 人另加专项 3 人，海洋 8 人另列。此处只记 97，未核实这 97 人单独的分布。",
+        "link": "http://www.cst.zju.edu.cn/2025/0318/c92757a3028245/page.htm",
+        "links": [
+          [
+            "软院复试方案",
+            "http://www.cst.zju.edu.cn/2025/0318/c92757a3028245/page.htm"
+          ],
+          [
+            "N诺方向统计",
+            "https://noobdream.com/schoolinfo/18/"
+          ],
+          [
+            "浙大报录比",
+            "http://www.grs.zju.edu.cn/yjszs/2025/1010/c28490a3089545/page.htm"
+          ],
+          [
+            "软院复试名单",
+            "http://www.cst.zju.edu.cn/_upload/article/files/a9/7e/edaf0a7a48778a02835097106ebd/9c607a42-875d-40aa-a4cb-840de13c17ae.pdf"
+          ],
+          [
+            "码砖合组统计",
+            "https://www.codebrick.tech/school/zhejiang/"
+          ],
+          [
+            "计院复试方案",
+            "http://www.cs.zju.edu.cn/csen/2025/0318/c27010a3028127/page.htm"
+          ],
+          [
+            "408 改考",
+            "http://www.cst.zju.edu.cn/2024/0119/c92757a2861193/page.htm"
+          ]
+        ]
+      },
+      {
+        "year": 2026,
+        "line": 373,
+        "count": 134,
+        "minimum": 373,
+        "median": null,
+        "maximum": 423,
+        "info": "软件工程计划 125 人。与 AI 同线，单科 50/50/75/75。入围为两方向 276 人，已剔除退役士兵 1 人。N诺统计软件方向拟录 134 人，均分约 392，专项剔除情况待核。入围与拟录范围不同，不能相除。",
+        "link": "http://www.cst.zju.edu.cn/2026/0317/c92757a3141657/page.htm",
+        "links": [
+          [
+            "软院复试方案",
+            "http://www.cst.zju.edu.cn/2026/0317/c92757a3141657/page.htm"
+          ],
+          [
+            "N诺方向统计",
+            "https://noobdream.com/schoolinfo/18/"
+          ],
+          [
+            "浙大报录比",
+            "http://www.grs.zju.edu.cn/yjszs/2026/0929/c28490a3210172/page.htm"
+          ],
+          [
+            "软院复试名单",
+            "http://www.cst.zju.edu.cn/_upload/article/files/ef/04/8c1033d7471d86c4503e5f1b51a0/dfba36e1-47e6-4db7-9fda-4389f8c02073.pdf"
+          ],
+          [
+            "码砖合组统计",
+            "https://www.codebrick.tech/school/zhejiang/"
+          ],
+          [
+            "计院复试方案",
+            "http://www.cs.zju.edu.cn/csen/2026/0318/c27010a3141869/page.htm"
+          ],
+          [
+            "上机说明",
+            "http://www.cst.zju.edu.cn/2026/0317/c92757a3141662/page.htm"
+          ]
+        ]
+      }
+    ],
+    "aliases": "浙大软件 浙软 浙大软院 浙江大学软件学院 浙大软件工程 宁波 软工",
+    "bridge": "从车辆日志检索、故障复现和自动化测试入手。展示如何处理重复记录、定位丢帧、验证查询结果，再解释索引对耗时和内存的影响。"
   },
   {
     "id": "c-zju-ai",
@@ -2779,20 +2914,33 @@
     "quota": 76,
     "scope": "计划",
     "fee": 8,
-    "years": null,
-    "retest": "面试加上机，考英语、专业知识及实践",
-    "notes": "本方向统考76人，另有推免93人。与同院软件工程初试相同，培养地均在宁波。已有图像、时序数据或模型部署项目，再优先考虑这个方向。",
+    "years": 3,
+    "retest": "2026 年初试占 70%、面试占 24%、上机占 6%。机考 3 小时，可用 C、C++ 或 Java，缺考或复试总分不足 60 分不合格。",
+    "notes": "2027 年统考计划 76 人，含校企融合专项 7 人和海洋中心专项 1 人。与软件工程同在宁波培养。2026 年两方向共用 373 分复试线，初试同卷，按综合成绩结合志愿录取。",
     "links": [
+      [
+        "2027 软件学院简章",
+        "http://www.cst.zju.edu.cn/2026/1010/c92756a3212586/page.htm"
+      ],
       [
         "校统考目录",
         "https://yjsy.zju.edu.cn/open/zsss/ZsssTksList?zsnf=2027"
       ],
       [
-        "分院表转载",
-        "https://sc.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+        "2026 复试方案",
+        "http://www.cst.zju.edu.cn/2026/0317/c92757a3141657/page.htm"
+      ],
+      [
+        "2026 机考说明",
+        "http://www.cst.zju.edu.cn/2026/0317/c92757a3141662/page.htm"
+      ],
+      [
+        "改考通知",
+        "http://www.cst.zju.edu.cn/2024/0119/c92757a2861193/page.htm"
       ]
     ],
-    "history": []
+    "history": [],
+    "aliases": "浙大软件 浙软 浙大软院 浙江大学软件学院 人工智能 宁波"
   },
   {
     "id": "c-zju-pi",

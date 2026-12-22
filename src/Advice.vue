@@ -18,7 +18,7 @@ const sections=[
  ['top10','院校与专业 Top 10'],
  ['goals','按就业目标选校'],
  ['difficulty','报考难度与分档'],
- ['soft','北大软微怎么选'],
+ ['soft','浙大软院与北大软微'],
  ['chips','跨考芯片与就业'],
  ['scores','三年成绩与目标分'],
  ['risks','名额和复试线的风险'],
@@ -77,11 +77,11 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <h1>给浙大车辆同学的考研建议</h1>
 <div class="opening">
 <p><strong>我建议你先试试控制方向，再拿上交机械做比较。</strong>还没认定某个行业，希望硕士毕业后直接工作，可以先看中科大先研院控制、上交机械 01 和中科大信息学院控制。三项都能用到车辆本科基础，也可以避开传热学。</p>
-<p><strong>想保留银行总行和央企总部的机会，先看岗位要求。</strong>银行系统开发优先比较北大软微软件工程和人工智能。喜欢分析企业、评估风险再看金融科技。央企技术管理有时看重本硕专业的关联。</p>
+<p><strong>想保留银行总行和央企总部的机会，先看岗位要求。</strong>想开发车载软件或银行系统，先比较<a href="#/home/zjusoft">浙大软院软件工程</a>和北大软微软件与 AI。喜欢分析企业、评估风险再看金融科技。央企技术管理有时看重本硕专业的关联。</p>
 <p><strong>想做车规芯片，先分清要用芯片还是设计芯片。</strong>车载控制器开发可以从车辆和控制切入。要设计数字电路，得在找实习前拿出自己写过、验证过的硬件模块。</p>
 </div>
 
-<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/soft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a>　<a href="#/python">Python 试学 →</a>　<a href="#/ai">AI 学习助手 →</a></div>
+<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/zjusoft">浙大软院 ↓</a>　<a href="#/home/pkusoft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a>　<a href="#/python">Python 试学 →</a>　<a href="#/ai">AI 学习助手 →</a></div>
 <TopTen/>
 <Difficulty/>
 <Focus/>
@@ -97,7 +97,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 
 <section id="note-mechanical">
 <h2><span>10</span>机械与智能制造，怎么选学校和课题？</h2>
-<p><strong>先比较第 2 名上交机械 01 和第 6 名浙大机械 00。</strong>如果你喜欢机构与传动设计，想做机器人关节、精密平台和自动化设备，这两个方向都能用上本科课程设计。先各做一份 813 和 832 的限时题，比较画图与计算丢分。</p>
+<p><strong>先比较第 2 名上交机械 01 和第 7 名浙大机械 00。</strong>如果你喜欢机构与传动设计，想做机器人关节、精密平台和自动化设备，这两个方向都能用上本科课程设计。先各做一份 813 和 832 的限时题，比较画图与计算丢分。</p>
 <h3>上交机械 01，能否接受临港班？</h3>
 <p><strong>只看总名额，我不会把上交当保底。</strong>2026 年报考上交机械 01 的普通考生中，{{total}} 人进入复试，最终 {{dest.all[0]}} 人留在 01。如果不能接受临港班，你真正关心的是其中的 {{dest.main[0]}} 人。</p>
 <figure class="placementFig">
@@ -109,7 +109,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <p>2027 年上交机动学院机械专硕（085500）的 <strong>88 人是全专业合计</strong>。目录里有 01 校本部与临港班、<a href="#/project/m-sjtu-m-base">02 联培基地</a>和 03 工业工程与管理。前两项考 813，03 考 801。另有<a href="#/project/m-sjtu-me-ac">机械工程学硕 01</a>也考 813，统考计划 15 人，单独报名。</p>
 <p>2026 年两组拟录学生的初试中位分，校本部是 <strong>{{dest.main[3]}} 分</strong>，临港班是 <strong>{{dest.port[3]}} 分</strong>。按 2027 年目录，报名时两者都选 01。中位分不能当分班线，复试表现和个人意愿也会影响去向。若只想留本部，报名前就要问清当年分班规则、导师选择和后续住宿。</p>
 <h3>浙大机械 00，怎样确认能做机器人或装备？</h3>
-<p><a href="#/project/m-zju-me">浙大机械</a>的 106 人是 2027 年目录转录中机械工程、智能制造技术、机器人工程三个领域合计。想做机器人，先看目标组近两年硕士课题，核实方向分配、能动手的设备和企业项目。想做晶圆量测，再比较第 9 名<a href="#/project/c-zju-ic-02">浙大集电先进制造</a>，确认导师做装备还是器件。</p>
+<p><a href="#/project/m-zju-me">浙大机械</a>的 106 人是 2027 年目录转录中机械工程、智能制造技术、机器人工程三个领域合计。想做机器人，先看目标组近两年硕士课题，核实方向分配、能动手的设备和企业项目。想做晶圆量测，再比较第 10 名<a href="#/project/c-zju-ic-02">浙大集电先进制造</a>，确认导师做装备还是器件。</p>
 <p>如果更擅长机械设计，可以比较<a href="#/project/m-ustc-me">中科大机械 821</a>。若已有控制基础、想做运动控制，<a href="#/project/m-thu-sz">清华深圳机械 01</a>考 822。浙大车辆所对应的能源动力 01 考传热学，按本案例偏好只作备查。</p>
 <p class="sourceLine"><a href="#/report/04">第 4 章　校本部、临港班和联培基地的培养差别 <ArrowUpRight/></a></p>
 </section>
@@ -134,7 +134,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <section id="note-computing" class="focusTopic">
 <h2><span>12</span>{{topic('computing').title}}</h2>
 <div v-html="topic('computing').html"></div>
-<p class="sourceLine"><a href="#/project/c-pku-ss-se">北大软微 01 ↗</a><a href="#/project/c-pku-ss-ai">北大软微 02 ↗</a><a href="#/project/c-zju-cs">浙大计算机 ↗</a><a href="#/project/c-ustc-cs">中科大计算机 ↗</a><a href="#/project/c-zju-ee">浙大信电 ↗</a></p>
+<p class="sourceLine"><a href="#/home/zjusoft">浙大软院复试与成绩 ↑</a><a href="#/project/c-pku-ss-se">北大软微 01 ↗</a><a href="#/project/c-pku-ss-ai">北大软微 02 ↗</a><a href="#/project/c-zju-cs">浙大计算机 ↗</a><a href="#/project/c-ustc-cs">中科大计算机 ↗</a><a href="#/project/c-zju-ee">浙大信电 ↗</a></p>
 </section>
 
 <section id="note-exam">

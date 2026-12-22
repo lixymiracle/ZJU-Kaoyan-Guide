@@ -14,7 +14,7 @@ const samples=computed(()=>{
    const r=g.rows.find(r=>r.year===year.value),d=r[stage.value]
    if(!d.counts)continue
    const combined=g.id==='c-zju-ic-02'&&year.value===2026
-   const name=combined?'浙大微纳与制造合组':g.title
+   const name=d.group||(combined?'浙大微纳与制造合组':g.title)
    rows.push({id:g.id,label:name,counts:d.counts,group:stage.value==='admit'?r.label:'入围',link:d.url})
  }
  if(canAdd.value&&extra.value)rows.push(...more)
@@ -23,7 +23,9 @@ const samples=computed(()=>{
    const i=Math.floor(values.length/2),total=values.length
    const median=(values[i].n+values[Math.floor((total-1)/2)].n)/2
    const higher=values.filter(d=>d.n>selected.value).length,same=g.counts[selected.value]||0
-   return {...g,values,higher,same,total,median,below:higher===total,above:!higher&&!same}
+   // Scale tall stacks so every tied score stays visible, including 16-way ties.
+   const pitch=Math.min(7,51/Math.max(1,Math.max(...Object.values(g.counts))-1))
+   return {...g,values,higher,same,total,median,pitch,radius:Math.min(2.35,pitch*.43),below:higher===total,above:!higher&&!same}
  })
 })
 const ticks=[300,340,380,420,460]
@@ -50,7 +52,7 @@ const xp=n=>(n-300)*3.4+13
           <line v-for="n in ticks" :key="n" :x1="xp(n)" :x2="xp(n)" y1="0" y2="60" stroke="var(--note-axis)" stroke-width="1.2" stroke-dasharray="3 4"/>
           <line x1="13" x2="557" y1="60" y2="60" stroke="var(--note-axis)" stroke-width="1"/>
           <line :x1="xp(selected)" :x2="xp(selected)" y1="0" y2="60" stroke="var(--copper)" stroke-width="1.6" opacity=".74"/>
-          <circle v-for="d in g.values" :key="d.n+'-'+d.j" :cx="xp(d.n)" :cy="55-d.j*7" r="2.35" :fill="d.n>selected?'var(--dot)':d.n===selected?'var(--copper)':'var(--low)'">
+          <circle v-for="d in g.values" :key="d.n+'-'+d.j" :cx="xp(d.n)" :cy="55-d.j*g.pitch" :r="g.radius" :fill="d.n>selected?'var(--dot)':d.n===selected?'var(--copper)':'var(--low)'">
             <title>{{d.n}} 分 · {{g.counts[d.n]}} 人</title>
           </circle>
         </svg>
@@ -65,7 +67,7 @@ const xp=n=>(n-300)*3.4+13
     <div class="plotRow axisRow"><div class="graphRow"><span v-for="n in ticks" :key="n" :style="{left:xp(n)/5.7+'%'}">{{n}}</span></div></div>
   </div>
   <label class="plotExtras" v-if="canAdd"><input type="checkbox" v-model="extra">另看浙大能源与上交控制学硕、本部专硕</label>
-  <p class="sourceLine">只展示有完整分数频数的组。排位按高于所选分数的人数加 1，同分并列。{{stage==='admit'?'此处仅看已录取或建议录取者的初试成绩，不能当作复试排名。':'此处仅看入围初试成绩，不能推算录取概率。'}}{{year===2025?'浙大机械入围含 A、B 两类，南大为原学院。':year===2024?'上交机械当年临港另列，南大为原学院。':stage==='shortlist'?'浙大集电为微纳与制造合组。':'先研院为学院建议录取。'}}</p>
+  <p class="sourceLine">只展示有完整分数频数的组。排位按高于所选分数的人数加 1，同分并列。{{stage==='admit'?'此处仅看已录取或建议录取者的初试成绩，不能当作复试排名。':'此处仅看入围初试成绩，不能推算录取概率。'}}{{stage==='shortlist'&&year>2024?'浙大软院含软件工程与人工智能，2025 年只取 A 线，2026 年已剔除退役士兵。':''}}{{year===2025?'浙大机械入围含 A、B 两类，南大为原学院。':year===2024?'上交机械当年临港另列，南大为原学院。':stage==='shortlist'?'浙大集电为微纳与制造合组。':'先研院为学院建议录取。'}}</p>
   <p class="sourceLine">名单来源　<a v-for="g in samples" :key="g.id" :href="g.link" target="_blank" rel="noopener">{{g.label}} ↗</a></p>
 </figure>
 </template>

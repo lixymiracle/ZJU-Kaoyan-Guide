@@ -147,7 +147,8 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 <p>{{rating(project).reason}} {{rating(project).choice||''}}</p><a class="link" :href="'#/home/difficulty/'+project.id">核对分档条件与依据 <ArrowRight :size="14"/></a>
 <p v-if="project.public">公共课组合（另考政治）　{{project.public}}</p><h3>复试与培养</h3><p>{{project.retest}}</p><p>{{project.notes}}</p>
 <template v-if="project.bridge"><h3>从车辆本科起步</h3><p>{{project.bridge}}</p></template>
-<p v-if="project.id.startsWith('c-pku-ss-')"><a href="#/home/soft" class="link">查看北大软微四个统考方向 →</a></p>
+<p v-if="['c-zju-se','c-zju-ai','c-zju-cs'].includes(project.id)"><a href="#/home/zjusoft" class="link">浙大软院与计院的分数、名额和机考权重 →</a></p>
+<p v-if="project.id.startsWith('c-pku-ss-')"><a href="#/home/pkusoft" class="link">查看北大软微四个统考方向 →</a></p>
 <p v-if="project.field==='集成电路'"><a href="#/home/chips" class="link">查看芯片岗位的专业要求和试学方案 →</a></p>
 <h3>历史招录记录</h3>
 <div class="scroll" v-if="project.history.length"><table><thead><tr><th v-for="h in ['入学年','复试线','录取统计人数','初试最低','初试中位','初试最高','统计说明']">{{h}}</th></tr></thead><tbody><tr v-for="r in [...project.history].sort((a,b)=>b.year-a.year)"><td>{{r.year}}</td><td v-for="k in ['line','count','minimum','median','maximum']">{{blank(r[k])}}</td><td class="wide">{{r.info}} <a v-for="[label,url] in (r.links||[['来源',r.link]])" :key="url" :href="url" target="_blank" rel="noopener"> {{label}} ↗ </a></td></tr></tbody></table></div>

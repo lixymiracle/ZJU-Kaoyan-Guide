@@ -6,10 +6,10 @@ import {mainRatings,moreRatings,comparison,featured,moreCount} from './ratings'
 <template>
 <section id="note-difficulty" class="grades">
 <h2><span>03</span>报考难度怎么判断？</h2>
-<p><strong>推荐顺序看适不适合，星级看要承担多大风险。</strong>下表按 Top 10 排列。第 4 名的北大软微软件工程、人工智能同组排名，分两行列出各自的准备重点。</p>
+<p><strong>推荐顺序看适不适合，星级看要承担多大风险。</strong>下表按 Top 10 排列。第 4 名只评浙大软院软件工程。第 5 名北大软微的软件工程与人工智能统一排名，分两行看准备重点。</p>
 <div class="ratingHelp">以浙大 2024 级车辆本科必修课为起点，假设还没系统学过 408。四项各打 1–5 分，越高越难。综合星级衡量备考与招生风险，和推荐顺序分开看。<b>点开任一行看理由和出处。</b></div>
 <RatingRows :rows="mainRatings"/>
-<p class="sourceLine">* 表示资料不全或参考相近样本。北大软微金融科技按 4–5 星估计，跨考要补微观和宏观经济学，表中按上限准备。浙大集电的制造方向已换专业课，旧卷分数仅供了解往年竞争。</p>
+<p class="sourceLine">* 表示资料不全或参考相近样本。浙大软院按未系统学过 408 评 5 星。四科基础扎实、能独立限时编程时，可按 4 星准备。北大软微金融科技按 4–5 星估计，跨考要补微观和宏观经济学，表中按上限准备。浙大集电的制造方向已换专业课，旧卷分数仅供了解往年竞争。</p>
 <p><strong>先研院与上交机械的 3 星都有前提。</strong>先研院适合能讲清建模、实现和验证过程，愿意去基地实践的同学。报上交机械 01 还要考虑临港班。只接受校本部，我会按 4 星准备。</p>
 <details class="ratingMore">
   <summary>其他五个常见选择<span>车辆、上交控制、清深、复旦与中科大计算机</span></summary>

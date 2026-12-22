@@ -176,7 +176,7 @@ assert.equal(new Set(rankedNames.map(item=>item.id)).size,rankedNames.length)
 assert.ok(rankedNames.every(item=>ids.has(item.id)&&item.short))
 assert.ok(picks.items.every(item=>item.reason&&item.name&&item.school))
 const cityFor=id=>rankedNames.find(p=>p.id===id).campusCity||programs.find(p=>p.id===id).city
-assert.deepEqual(topIds.map(cityFor),['合肥','上海','合肥','北京','杭州','杭州','北京','苏州','杭州','北京'])
+assert.deepEqual(topIds.map(cityFor),['合肥','上海','合肥','宁波','北京','杭州','杭州','北京','苏州','杭州'])
 assert.equal(picks.goals.length,8)
 for(const goal of picks.goals){
  assert.equal(goal.ids.length,3)
@@ -199,13 +199,17 @@ assert.equal(new Set(rankingTexts).size,1,'Top 10 and goal advice must agree in 
 
 const soft=programs.filter(p=>p.id.startsWith('c-pku-ss-'))
 assert.deepEqual(soft.map(p=>[p.exam,p.math,p.quota]),[['408',1,81],['408',1,135],['803',1,50],['831',2,62]])
-assert.equal(picks.items[3].paired,soft[1].id)
+assert.equal(picks.items[3].id,'c-zju-se')
+assert.equal(picks.items[4].paired,soft[1].id)
+assert.equal(picks.items[7].id,'c-pku-ss-fin')
+assert.equal(picks.items[9].id,'c-zju-ic-02')
+assert.ok(picks.extra.some(e=>e.id==='c-pku-ss-ic'))
 assert.equal(soft[0].quota+soft[1].quota,216)
 assert.equal(gradeProgram(soft[3],scored.find(r=>r.id===soft[3].id)).level,5)
 const report=read(base+'guide.md')
 for(const r of picks.items)assert.ok(report.includes(r.reason),r.id)
 for(const g of picks.goals)assert.ok(report.includes(g.why),g.name)
-for(const key of ['soft','chips','risks','computing']){
+for(const key of ['soft','chips','risks','computing','zjusoft']){
  assert.ok(report.includes(read('content/'+key+'.md').trim()))
  for(const h of editions)assert.ok(h.includes('id="note-'+key+'"'))
 }
@@ -226,7 +230,7 @@ for(const g of distReport.groups){
    if(!part.counts)continue
    fullGroups++
    const a=Object.entries(part.counts).flatMap(([x,n])=>{
-    assert.ok(Number.isInteger(n)&&n>0&&+x>=300&&+x<=460&&n<=8,g.id)
+    assert.ok(Number.isInteger(n)&&n>0&&+x>=300&&+x<=460,g.id)
     return Array(n).fill(+x)
    }).sort((a,b)=>a-b)
    assert.equal(part.n,a.length)
@@ -244,7 +248,35 @@ for(const g of distReport.groups){
   assert.ok(d.counts&&g.target%5===0&&g.target>=d.q3&&g.target<d.q3+5)
  }
 }
-assert.equal(fullGroups,26)
+assert.equal(fullGroups,28)
+const se=distReport.groups.find(g=>g.id==='c-zju-se')
+assert.equal(se.basis,'入围')
+assert.equal(se.target,405)
+const seBands=[0,0,0,0]
+for(const [n,c] of Object.entries(se.rows[2].shortlist.counts))seBands[n<380?0:n<390?1:n<400?2:3]+=c
+assert.deepEqual(seBands,[52,72,69,83])
+assert.equal(se.rows[2].shortlist.counts[400],3)
+assert.deepEqual(se.rows.map(r=>r.line),[320,351,373])
+assert.deepEqual(se.rows.map(r=>r.admit.n),[83,97,134])
+assert.ok(se.rows.every(r=>r.admit.med==null&&!r.admit.counts))
+assert.ok(!se.rows[0].shortlist.counts)
+const softGrade=scored.find(g=>g.id==='c-zju-se')
+assert.deepEqual(softGrade.values,[5,4,4,5])
+for(const [y,n,lo,q1,med,q3,hi,rank,ties,math,cs] of [
+ [2025,220,351,358,367,381,428,13,16,121,113],
+ [2026,276,373,382,391,402,435,81,13,136,114]
+]){
+ const d=se.rows.find(r=>r.year===y).shortlist
+ assert.deepEqual([d.n,d.low,d.q1,d.med,d.q3,d.high],[n,lo,q1,med,q3,hi])
+ assert.equal(Object.entries(d.counts).filter(([x])=>+x>400).reduce((a,[,k])=>a+k,1),rank)
+ assert.equal(Math.max(...Object.values(d.counts)),ties)
+ assert.deepEqual([d.subjectMedians['数学一'],d.subjectMedians['408']],[math,cs])
+}
+for(const h of editions){
+ const topic=h.split('id="note-zjusoft"')[1].split('id="note-pkusoft"')[0]
+ for(const fact of ['103 人','878','351','373','276','134','6%','12.25%','8.6 分','18.8 分','机考缺考','C++'])assert.ok(topic.includes(fact),fact)
+ assert.ok(h.includes('id="rating-c-pku-ss-ic"'))
+}
 assert.equal(distReport.mixed[1].admit.n,327)
 assert.equal(distReport.mixed[1].admit.med,376)
 assert.equal(history.get('m-zju-me-2026').line,null)

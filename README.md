@@ -4,7 +4,7 @@
 
 **[打开交互网站](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/)**　·　[轻量转发版](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html)　·　[完整报告 PDF](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/guide.pdf)
 
-[院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[北大软微](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/soft)　·　[跨考芯片与就业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/chips)　·　[三年分数与目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/scores)　·　[报考风险](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/risks)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
+[院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[浙大软院](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/zjusoft)　·　[北大软微](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/pkusoft)　·　[跨考芯片与就业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/chips)　·　[三年分数与目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/scores)　·　[报考风险](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/risks)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
 
 ## 开始阅读
 
@@ -21,7 +21,7 @@
 
 ## 首页推荐与难度表
 
-开篇结论之后是综合推荐 Top 10 和八类目标各自的前三。学校旁标注学校或对应校区所在城市，城市不参与排序。第 4 名合并北大软微统一排名的 01 和 02 方向，详情和评级分别列出。转发版、PDF 与 Markdown 同步提供推荐与专题。
+开篇结论之后是综合推荐 Top 10 和八类目标各自的前三。学校旁标注学校或对应校区所在城市，城市不参与排序。第 4 名为浙大软院软件工程。第 5 名合并北大软微统一排名的 01 和 02 方向，详情和评级分别列出。转发版、PDF 与 Markdown 同步提供推荐与专题。
 
 难度表与 Top 10 同序，北大软微 01、02 分行，另有 5 项补充对照、8 项清北和中科院方向及其余 116 项。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
 
@@ -46,15 +46,17 @@
 
 ## 怎样查看近三年分数
 
+[首页第 04 节](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/zjusoft)对照浙大软院和计院的复试线、报录比和机考权重。2024 年软件工程考 878，2025 年起考 408。2025 年 A 线 220 人和 2026 年 276 人均为软件工程与人工智能合组的入围样本。软件方向拟录数按第三方单列，无法直接计算录取率。
+
 首页第 06 节逐项展开 2024–2026 年的入围与录取人数、初试分布和出处。图中可切换年份、名单以及 380 至 420 分五档模拟分数。只有能还原全组匿名频数的样本才显示排位。另可下载 [三年分数 CSV](site/public/downloads/top10-history.csv)。北大软微的专业合计数单独列出，未拆给各方向。
 
-第 07 节用七个例子解释报考风险，原有的[上交控制专题](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/sjtu)默认折叠。第 10 至 12 节分别对比机械与智能制造、控制与自动化、计算机与电子信息。
+第 07 节用八个例子解释报考风险，原有的[上交控制专题](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/sjtu)默认折叠。第 10 至 12 节分别对比机械与智能制造、控制与自动化、计算机与电子信息。
 
 ## 数据怎么读
 
 资料整理至 2026 年 12 月 22 日。140 个项目含 7 所重点高校、6 所行业备选高校及中国科学院北京、上海和深圳的 12 家院所。中科院按一组展示。专业分类方便检索，具体专业名、授予学位、学费和培养地点应逐项核对。
 
-- 2024 至 2026 为入学年。现有 107 条逐年记录，17 个项目有连续三年复试线。上交控制专硕各方向共用组线，不能按不同的单独划线理解。北大软微历年组线据第三方转录，408 分组有变化。人数按每条说明区分拟录取、建议录取和其他公示样本。未知保留为空。
+- 2024 至 2026 为入学年。现有 110 条逐年记录，18 个项目有连续三年复试线。上交控制专硕各方向共用组线，不能按不同的单独划线理解。北大软微历年组线据第三方转录，408 分组有变化。人数按每条说明区分拟录取、建议录取和其他公示样本。未知保留为空。
 - 2027 参考数据区分统考计划、多方向合计、差额估算和待核。共享录取池不能重复相加。报考时需查 2028 年入学目录和院系说明。
 - 上交机械箱线按最终拟录去向分组。2024 年临港班独列为 04，2025 年起计入 01。年份间还存在试卷变化。复试去向条形图以报考 01 的已核公示样本为分母。
 - 就业薪资使用具体职位和统计样本。杭州省考图按专业匹配计划人数，多个专业可对应同一职位。个人能否报考须结合学历、应届身份、专业目录及职位限制核准。

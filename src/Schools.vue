@@ -15,7 +15,7 @@ const rows = [
     groups: [
       [option('m-zju-v', '能源动力 01'), option('m-zju-me', '机械学院机械')],
       [option('m-zju-c', '控制学院专硕'), option('m-zju-pi-ctrl', '工程师学院控制')],
-      [option('c-zju-ic-02','集电先进制造'), option('c-zju-ee', '信电学院电子信息'), option('c-zju-cs', '计算机技术')]
+      [option('c-zju-se','软院软件工程'), option('c-zju-ic-02','集电先进制造'), option('c-zju-ee', '信电学院电子信息'), option('c-zju-cs', '计算机技术')]
     ],
     tip: '能源动力 01 由四个研究所共享。只想进车辆所，先查分组名额。选工程师学院要核实驻企地点。'
   },
