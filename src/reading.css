@@ -13,11 +13,11 @@ html.dark{
 }
 .is-reading body{background:var(--page)}
 .header{background:var(--top)}
-.headerInner{height:58px;gap:clamp(24px,3.5vw,48px)}
+.headerInner{height:58px;gap:clamp(20px,2.3vw,32px)}
 .is-reading .headerInner,.is-reading footer .wrap{max-width:1056px}
 .header .brand{font:700 19px var(--serif);letter-spacing:.06em;gap:9px}
 .header .brand svg{color:var(--blue)}
-.header nav{font-size:14px;color:var(--muted);gap:clamp(16px,2.1vw,31px)}
+.header nav{font-size:14px;color:var(--muted);gap:clamp(14px,1.65vw,24px)}
 .header nav a.active:after{height:2px;border-radius:0}
 .header nav a span{background:var(--blue);color:var(--paper)}
 .header .tools{gap:15px;color:var(--muted)}
@@ -132,14 +132,20 @@ footer{background:var(--page)}
 
 @media(max-width:1120px){
  .adviceLayout{gap:4.5%;grid-template-columns:minmax(0,1fr) 182px}
- .headerInner{gap:30px}
+ .headerInner{gap:21px}
  .header .search kbd{display:none}
  .plotRow{grid-template-columns:147px 1fr 110px}
 }
-@media(min-width:801px) and (max-width:900px){
- .header .headerInner{gap:17px}
- .header nav{gap:15px}
+@media(min-width:801px) and (max-width:1050px){
+ .header .headerInner{gap:16px;width:94%}
+ .header nav{gap:14px}
  .header .brand{letter-spacing:0}
+ .header .tools{gap:10px}
+}
+@media(min-width:801px) and (max-width:870px){
+ .header .headerInner{gap:13px}
+ .header nav{gap:11px;font-size:13px}
+ .header .brand{font-size:17px;gap:6px}
 }
 @media(max-width:990px){
  .is-reading .toTop{display:none}

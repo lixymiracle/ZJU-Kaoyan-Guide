@@ -1,0 +1,4 @@
+interface:
+  display_name: "考研陪练 · 从浙大车辆出发"
+  short_description: "用每周可用时间、专业课错题和四份 Python 练习逐步选择适合的考研方向"
+  default_prompt: "用 $kaoyan-coach 帮我安排一周的考研复习，并用一次限时试做比较机械和控制。"

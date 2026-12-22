@@ -29,7 +29,7 @@ const sections=[
  ['computing','计算机与电子信息'],
  ['exam','专业课与时间成本'],
  ['career','薪资、国企与考公'],
- ['python','Python 与方向试学'],
+ ['python','Python 与 AI 陪练'],
  ['plan','接下来怎么准备']
 ]
 const active=ref('start'), list=ref(null)
@@ -81,7 +81,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <p><strong>想做车规芯片，先分清要用芯片还是设计芯片。</strong>车载控制器开发可以从车辆和控制切入。要设计数字电路，得在找实习前拿出自己写过、验证过的硬件模块。</p>
 </div>
 
-<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/soft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a>　<a href="#/python">Python 试学 →</a></div>
+<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/soft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a>　<a href="#/python">Python 试学 →</a>　<a href="#/ai">AI 学习助手 →</a></div>
 <TopTen/>
 <Difficulty/>
 <Focus/>
@@ -178,9 +178,10 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </section>
 
 <section id="note-python">
-<h2><span>15</span>用 Python 试试感兴趣的方向</h2>
+<h2><span>15</span>用 Python 试方向，用 AI 陪练复盘</h2>
 <p>零基础先做车辆行驶日志。想在机械和控制之间选一个，就各用一小时试试机械臂和上坡巡航，看看自己更愿意继续改杆长，还是调车速。</p>
 <div class="pyEntry"><a href="#/python">进入 Python 试学 →</a><a href="#/python/routes">查看 Top 10 学习路线</a><a href="./downloads/python-starter.zip" download="python-starter.zip">下载练习包 ↓</a></div>
+<div id="note-ai" class="aiEntry"><a href="#/ai">AI 学习助手 · 考研陪练 →</a>　带上你的时间表或一道错题，试着排下周计划、找出第一处错误。</div>
 </section>
 
 <section id="note-plan">

@@ -1,7 +1,7 @@
 {
   "name": "zju-kaoyan-guide",
   "private": true,
-  "version": "0.16.0",
+  "version": "0.17.0",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev site --host 127.0.0.1",
@@ -9,7 +9,8 @@
     "prebuild": "npm run prepare-data",
     "build": "vitepress build site && node scripts/offline.mjs",
     "preview": "python3 -m http.server 4518 --bind 127.0.0.1 --directory site/.vitepress/dist",
-    "check": "node scripts/check.mjs",
+    "package-coach": "python3 scripts/coach_package.py --pack",
+    "check": "node scripts/check.mjs && python3 scripts/coach_package.py",
     "predev": "npm run prepare-data",
     "pdf": "npm run prepare-data && node scripts/print.mjs"
   },

@@ -11,7 +11,7 @@
 - 网页目录或文末的“保存转发版网页”可下载单文件，也可以在本地构建后直接转发 `preview/advice.html`。轻量版保留首页文章、140 项难度评级和依据、分数排位图、控制项目对照、专业课时间、就业与备考建议，内含 Top 10 历年成绩和上交控制分方向统计两份 CSV、4 份 Python 练习和练习包。其他章节和附件在完整版。禁用脚本时仍可阅读正文和 400 分的默认对照。
 
 
-- 本机成品可直接用桌面浏览器打开 `preview/index.html`。单个文件已包含网页、图表、转发版和 17 份下载资料。点击原始来源时需要联网。
+- 本机成品可直接用桌面浏览器打开 `preview/index.html`。单个文件已包含网页、图表、转发版和 18 份下载资料。点击原始来源时需要联网。
 - 完整报告见 [PDF 版](site/public/downloads/guide.pdf) 和 [Markdown 版](site/public/downloads/guide.md)。院校库、历史记录分别见 [项目表](site/public/downloads/programs.csv) 和 [逐年表](site/public/downloads/history.csv)。
 - 源码压缩包省略依赖、站点构建目录和独立 HTML，可按下文重新生成。阅读 PDF 和 Markdown 无需构建。
 
@@ -26,6 +26,13 @@
 难度表与 Top 10 同序，北大软微 01、02 分行，另有 5 项补充对照、8 项清北和中科院方向及其余 116 项。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
 
 3 星相对稳妥有培养安排与个人能力前提，4 星难度较高，5 星冲刺。分档优先考虑竞争、补课量和少量名额的波动，具体规则见首页「这五颗星怎么评」。院校详情和项目对比使用同一份判断。新增评级属于网页及其转发版，完整报告 PDF 和 Markdown 保持十章正文与数据附录。
+
+## AI 学习助手
+
+- 打开 [AI 学习助手](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/ai)，[下载考研陪练 Skill](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/kaoyan-coach.zip)，按 [安装教程](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/ai/install) 把含 `SKILL.md` 的整个 `kaoyan-coach` 文件夹放入当前用户的 `.agents/skills`。
+- 从 [六个示例](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/ai/examples) 中选一个，改成自己的时间、试题或学习进度，发到 Codex 里。可用它安排一周、比较方向、订正错题、练习 Python、分析模考成绩和复盘。记录模板请先复制到自己的学习目录，个人作答和成绩请勿提交到公开仓库。
+- [转发版第 15 节](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html#note-ai) 自带教程、示例和完整 ZIP。离线可阅读和保存，使用陪练需另行打开 Codex。
+- 维护 [Skill 源文件](skills/kaoyan-coach/SKILL.md) 时，同步核对四份练习与三年招生表。运行 `npm run package-coach` 只打包指定的十个文件，再构建并执行 `npm run check` 核对文件内容。
 
 ## Python 试学
 

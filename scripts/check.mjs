@@ -300,7 +300,7 @@ for(const f of study.fields.slice(1)){
  }
 }
 for(const [i,html] of editions.entries()){
- const part=html.match(/<section id="note-python"[\s\S]*?<\/section>/)[0]
+ const part=html.match(/<section id="note-python"[\s\S]*?<\/section>/)[0].split('<div id="note-ai"')[0]
  const forward=i===2
  assert.ok(html.indexOf('id="note-python"')<html.indexOf('id="note-plan"'))
  const top=html.match(/<section id="note-top10"[\s\S]*?<\/section>/)[0]
@@ -328,3 +328,27 @@ for(const [i,html] of editions.entries()){
  for(const [,,task] of Object.values(study.routes))assert.ok(part.includes(task))
 }
 console.log('Python 试学 · 独立导航、6 个筛选方向、7 个 GitHub 项目、4 份原创练习、10 条学习路线和离线下载校验通过')
+
+const coach=data('coach')
+const skillZip=coach.name+'.zip'
+assert.equal(files.filter(r=>r[2]===skillZip).length,1)
+assert.equal(coach.examples.length,6)
+assert.equal(new Set(coach.examples.map(e=>e.title)).size,6)
+for(const html of editions.slice(0,2)){
+ const nav=html.match(/<nav[^>]*>[\s\S]*?<\/nav>/)[0]
+ assert.match(nav,/href="#\/python"[^>]*>Python 试学[\s\S]*?href="#\/ai"[^>]*>AI 学习助手/)
+ const entry=html.match(/<div id="note-ai" class="aiEntry">[\s\S]*?<\/div>/)[0]
+ assert.ok(entry.includes('href="#/ai"')&&entry.includes(coach.title))
+}
+const aiBlock=editions[2].split('<div id="note-ai">')[1].split('</section>')[0]
+assert.match(aiBlock,/<details class="aiFold" id="ai-fold">/)
+assert.ok(aiBlock.includes('download="'+skillZip+'"')&&aiBlock.includes(fs.readFileSync(base+skillZip).toString('base64')))
+assert.equal(aiBlock.match(/class="aiInstall"/g)?.length,3)
+assert.ok(aiBlock.includes('~/.agents/skills/'+coach.name+'/SKILL.md'))
+assert.ok(aiBlock.includes('%USERPROFILE%\\.agents\\skills\\'+coach.name+'\\SKILL.md'))
+assert.equal(aiBlock.match(/class="aiExample"/g)?.length,coach.examples.length)
+for(const {title,guide,prompt} of coach.examples){
+ assert.ok(guide&&title&&prompt.startsWith('$'+coach.name+' '))
+ for(const text of [title,guide,prompt])assert.ok(aiBlock.includes(text),title)
+}
+console.log('AI 学习助手 · 导航、三种系统的安装说明、六个示例与转发版内嵌下载校验通过')

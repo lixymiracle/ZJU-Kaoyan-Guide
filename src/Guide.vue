@@ -6,6 +6,8 @@ import Figure from './Figure.vue'
 import Admission from './Admission.vue'
 import Advice from './Advice.vue'
 import PythonStudy from './PythonStudy.vue'
+import AiCoach from './AiCoach.vue'
+import coach from '../data/coach.json'
 import cruise from './cruise.png'
 import './styles.css'
 import './reading.css'
@@ -14,10 +16,15 @@ import {rating,ratingText,dimensions} from './ratings'
 const route=ref('home'),path=ref(''),night=ref(false),menu=ref(false),searching=ref(false),q=ref(''),query=ref(''),searchInput=ref(),detail=ref(false),notice=ref(''),mobileNav=ref(false),top=ref(false),toc=ref(0)
 const basket=ref([]),track=ref([]),fav=ref([]),bookOnly=ref(false),sort=ref('默认顺序'),showFilters=ref(false)
 const selected=computed(()=>basket.value.map(byId).filter(Boolean)), project=computed(()=>byId(path.value)), current=computed(()=>chapters.find(x=>x.id===path.value)||chapters[0])
-const nav=[['home','择校建议'],['report','分章阅读'],['library','院校库'],['compare','项目对比'],['data','数据图表'],['python','Python 试学']]
+const nav=[['home','择校建议'],['report','分章阅读'],['library','院校库'],['compare','项目对比'],['data','数据图表'],['python','Python 试学'],['ai','AI 学习助手']]
 const schoolCount=industry=>new Set(programs.filter(p=>p.school!=='中科院'&&!!p.industry===industry).map(p=>p.school)).size
 const casCounts=['北京','上海','深圳'].map(city=>city+' '+new Set(programs.filter(p=>p.school==='中科院'&&p.city.startsWith(city)).map(p=>p.dept)).size+' 家').join('、')
 const sources=computed(()=>[...new Map(programs.flatMap(p=>p.links.map(l=>[l[1],{name:p.school+' · '+l[0],url:l[1]}]))).values()])
+const coachKeywords=['ai学习助手',coach.title,coach.name,'codex skill','安装教程','错题复盘','周计划','使用示例']
+const coachMatch=computed(()=>{
+ const key=query.value.trim().toLowerCase().replace(/\s+/g,'')
+ return key.length>1&&coachKeywords.some(s=>s.replace(/\s+/g,'').includes(key))
+})
 const searchList=computed(()=>{let s=query.value.trim().toLowerCase();return {projects:programs.filter(p=>match(p,s)),chapters:chapters.filter(x=>(x.title+x.text).toLowerCase().includes(s))}})
 const filterDefs=[['school','院校'],['field','方向'],['exam','专业课'],['city','城市'],['public','公共课'],['cost','全程学费'],['seat','参考人数'],['test','复试'],['joint','培养']]
 const sets=Object.fromEntries(filterDefs.map(([k])=>[k,[...new Set(programs.map(p=>p[k]))].filter(Boolean)]))
@@ -42,7 +49,7 @@ track.value=[...recentDefaults]
 let timer
 function windowScroll(){window.scrollTo({top:0,behavior:'smooth'})}
 function snippet(ch){let i=ch.text.toLowerCase().indexOf(query.value.trim().toLowerCase());return i<0?ch.desc:'…'+ch.text.slice(Math.max(i-22,0),i+45)+'…'}
-function enterResult(){let a=searchList.value;if(a.projects[0]||a.chapters[0]){location.hash=a.projects[0]?'/project/'+a.projects[0].id:'/report/'+a.chapters[0].id;close()}}
+function enterResult(){if(coachMatch.value){location.hash='/ai';close();return}let a=searchList.value;if(a.projects[0]||a.chapters[0]){location.hash=a.projects[0]?'/project/'+a.projects[0].id:'/report/'+a.chapters[0].id;close()}}
 function toast(s){notice.value=s;clearTimeout(timer);timer=setTimeout(()=>notice.value='',2350)}
 function toggle(p,kind='compare'){
  const list=kind==='fav'?fav:kind==='track'?track:basket
@@ -63,7 +70,7 @@ function sync(){
  if(route.value==='project'&&!project.value)route.value='library'
  if(route.value==='library'&&p){reset();filters.value.field=decodeURIComponent(p)}
  if(route.value==='compare'&&p){let a=[...new Set(p.split(',').filter(byId))].slice(0,5);if(a.length){basket.value=a;save('compare',a);history.replaceState(null,'','#/compare')}}
- document.documentElement.classList.toggle('is-reading',['home','report','python'].includes(route.value))
+ document.documentElement.classList.toggle('is-reading',['home','report','python','ai'].includes(route.value))
  if(route.value==='report')save('last',current.value.id)
  document.title=(route.value==='report'?current.value.title:route.value==='project'?title(project.value):route.value==='home'?'给浙大车辆同学的考研建议':nav.find(v=>v[0]===r)?.[1]||'资料下载')+' · 考研笔记'
  nextTick(()=>{
@@ -74,7 +81,8 @@ function sync(){
     pick.querySelector('.studyLink')?.focus({preventScroll:true})
     return
   }
-  const el=route.value==='home'&&path.value?document.getElementById('note-'+path.value):null
+  const prefix=route.value==='ai'?'ai-':route.value==='home'?'note-':''
+  const el=prefix&&path.value?document.getElementById(prefix+path.value):null
   const detailEl=route.value==='home'&&p==='difficulty'&&which?document.getElementById('rating-'+which):null
   if(detailEl){
     const parent=detailEl.closest('.ratingMore')
@@ -99,13 +107,14 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 <header class="header">
  <div class="wrap headerInner">
   <a class="brand" href="#/home" @click="close();if(route==='home')windowScroll()"><BookOpen :size="21"/>考研笔记</a>
-  <nav id="guide-nav" :class="{menu}" aria-label="网站导航"><a v-for="[key,t] in nav" :href="key==='report'?'#/report/01':'#/'+key" :class="{active:route===key||key==='library'&&route==='project'}" :aria-current="route===key?'page':undefined" @click="close();if(['home','python'].includes(key)&&route===key)windowScroll()">{{t}} <span v-if="key==='compare'&&basket.length">{{basket.length}}</span></a><a class="mobile" href="#/files" @click="close">资料下载</a></nav>
+  <nav id="guide-nav" :class="{menu}" aria-label="网站导航"><a v-for="[key,t] in nav" :href="key==='report'?'#/report/01':'#/'+key" :class="{active:route===key||key==='library'&&route==='project'}" :aria-current="route===key?'page':undefined" @click="close();if(['home','python','ai'].includes(key)&&route===key)windowScroll()">{{t}} <span v-if="key==='compare'&&basket.length">{{basket.length}}</span></a><a class="mobile" href="#/files" @click="close">资料下载</a></nav>
   <div class="tools"><button class="search" @click="search" aria-label="全站搜索"><Search :size="17"/><span>搜索</span><kbd>⌘ K</kbd></button><button class="icon" @click="night=!night" :title="night?'切换浅色':'切换深色'" aria-label="切换主题"><Sun v-if="night"/><Moon v-else/></button><i></i><a href="#/files" class="down" aria-label="资料下载" :class="{here:route==='files'}"><Download :size="17"/>资料下载</a><button class="icon mobile" @click="menu=!menu" aria-label="导航菜单" :aria-expanded="menu" aria-controls="guide-nav"><X v-if="menu"/><Menu v-else/></button></div>
  </div>
 </header>
 <main>
 <Advice v-if="route==='home'" :path="path"/>
 <PythonStudy v-if="route==='python'" :cruise="cruise"/>
+<AiCoach v-if="route==='ai'"/>
 
 
 <div v-if="route==='library'" class="wrap inner">
@@ -199,10 +208,10 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 <button class="toTop icon" v-if="top&&!(['library','project'].includes(route)&&basket.length)" @click="windowScroll" aria-label="回到顶部"><ArrowUp/></button>
 <div class="overlay" v-if="searching||detail" @click.self="close">
 <section class="modal card" role="dialog" aria-modal="true" v-if="searching"><div class="sBox"><Search/><input aria-label="全站搜索" ref="searchInput" v-model="query" placeholder="搜项目、代码或报告内容" @keydown.enter="enterResult"><button @click="close"><X/></button></div>
-<div class="matches"><b>院校项目 · {{searchList.projects.length}}</b>
+<div class="matches"><a v-if="coachMatch" href="#/ai" @click="close"><BookOpen/><div>AI 学习助手 · 考研陪练<small>下载 Skill、安装教程与使用示例</small></div></a><b>院校项目 · {{searchList.projects.length}}</b>
 <a v-for="p in searchList.projects.slice(0,query?50:4)" :href="'#/project/'+p.id" @click="close"><School/><span>{{title(p)}}</span><small>{{p.exam}}</small></a>
 <b>报告章节 · {{searchList.chapters.length}}</b><a v-for="ch in searchList.chapters" :href="'#/report/'+ch.id" @click="close"><BookOpen/><div>{{ch.id}} &nbsp;{{ch.title}}<small v-if="query.trim()">{{snippet(ch)}}</small></div></a>
-<p v-if="!searchList.projects.length&&!searchList.chapters.length">没有找到相关内容，试试“控制”或“408”。</p></div></section>
+<p v-if="!coachMatch&&!searchList.projects.length&&!searchList.chapters.length">没有找到相关内容，试试“控制”或“408”。</p></div></section>
 <section class="modal card info" role="dialog" v-else><div class="row"><h2>统计口径</h2><button @click="close"><X/></button></div><p>按入学年整理。2024–2026 年记录为历史样本，2027 年为计划参考，2028 年以届时招生目录为准。</p>
 <p>院校库共 {{programs.length}} 项报考选择，覆盖 {{schoolCount(false)}} 所重点高校、{{schoolCount(true)}} 所行业备选高校。中科院按一组展示，收录{{casCounts}}院所。</p>
 <p><b>统考计划</b> 指明确列出的名额。合计可能涵盖多个方向或基地。差额估算按总计划减推免人数或扣除异地代招，可能包含专项。多个方向共用的计划不可重复加总。行业备选中的含推免总计划、基本计划和往年复试计划只在文字中列出。</p>
