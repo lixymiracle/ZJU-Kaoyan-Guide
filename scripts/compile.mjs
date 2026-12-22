@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import {buildHistory,csvRows,reportTables,ranksAt400,method,goals} from './history.mjs'
+import {pythonStudy,plotUrl} from './pythonStudy.mjs'
 import MarkdownIt from 'markdown-it'
 const md=new MarkdownIt({html:false,linkify:false})
 const read=f=>fs.readFileSync(f,'utf8')
@@ -52,9 +53,12 @@ const chapters=list.map(([title,desc],i)=>{
  if(id==='05')raw=reportTables(history)+'\n\n'+raw.replace('{{rank400}}',ranksAt400(history))
  if(special.length)raw+='\n\n'+special.map(t=>'## '+t.title+'\n\n'+t.raw).join('\n\n')
  if(id==='09')raw=goalsNote+'\n\n'+raw
+ if(id==='10')raw=raw.replace('{{python-study}}',()=>pythonStudy(picks))
  whole+='\n# '+id+' '+title+'\n\n'+desc+'\n\n'+raw+'\n'
  const toc=[]
- let html=md.render(raw).replace(/<h2>(.*?)<\/h2>/g,(_,title)=>{toc.push(title.replace(/<[^>]+>/g,''));return '<h2 id="toc'+(toc.length-1)+'">'+title+'</h2>'}).replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>').replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
+ let html=md.render(raw)
+ if(id==='10')html=html.replace(plotUrl,'data:image/png;base64,'+fs.readFileSync('src/cruise.png').toString('base64'))
+ html=html.replace(/<h2>(.*?)<\/h2>/g,(_,title)=>{toc.push(title.replace(/<[^>]+>/g,''));return '<h2 id="toc'+(toc.length-1)+'">'+title+'</h2>'}).replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>').replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
  return {id,title,desc,html,toc,...(special.length?{topics:special.map(({key,title,html})=>({key,title,html}))}:{}),text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
 })
 fs.writeFileSync('src/chapters.json',JSON.stringify(chapters))

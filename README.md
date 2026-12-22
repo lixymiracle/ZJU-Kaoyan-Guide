@@ -8,10 +8,10 @@
 
 ## 开始阅读
 
-- 网页目录或文末的“保存转发版网页”可下载单文件，也可以在本地构建后直接转发 `preview/advice.html`。轻量版保留首页文章、140 项难度评级和依据、分数排位图、控制项目对照、专业课时间、就业与备考建议，内含 Top 10 历年成绩和上交控制分方向统计两份 CSV。其他章节和附件在完整版。禁用脚本时仍可阅读正文和 400 分的默认对照。
+- 网页目录或文末的“保存转发版网页”可下载单文件，也可以在本地构建后直接转发 `preview/advice.html`。轻量版保留首页文章、140 项难度评级和依据、分数排位图、控制项目对照、专业课时间、就业与备考建议，内含 Top 10 历年成绩和上交控制分方向统计两份 CSV、4 份 Python 练习和练习包。其他章节和附件在完整版。禁用脚本时仍可阅读正文和 400 分的默认对照。
 
 
-- 本机成品可直接用桌面浏览器打开 `preview/index.html`。单个文件已包含网页、图表、转发版和 12 份下载资料。点击原始来源时需要联网。
+- 本机成品可直接用桌面浏览器打开 `preview/index.html`。单个文件已包含网页、图表、转发版和 17 份下载资料。点击原始来源时需要联网。
 - 完整报告见 [PDF 版](site/public/downloads/guide.pdf) 和 [Markdown 版](site/public/downloads/guide.md)。院校库、历史记录分别见 [项目表](site/public/downloads/programs.csv) 和 [逐年表](site/public/downloads/history.csv)。
 - 源码压缩包省略依赖、站点构建目录和独立 HTML，可按下文重新生成。阅读 PDF 和 Markdown 无需构建。
 
@@ -26,6 +26,14 @@
 难度表与 Top 10 同序，北大软微 01、02 分行，另有 5 项补充对照、8 项清北和中科院方向及其余 116 项。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
 
 3 星相对稳妥有培养安排与个人能力前提，4 星难度较高，5 星冲刺。分档优先考虑竞争、补课量和少量名额的波动，具体规则见首页「这五颗星怎么评」。院校详情和项目对比使用同一份判断。新增评级属于网页及其转发版，完整报告 PDF 和 Markdown 保持十章正文与数据附录。
+
+## Python 试学
+
+[首页第 15 节](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/python)　·　[下载四份练习与数据](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/python-starter.zip)　·　[转发版对应章节](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html#note-python)
+
+- 零基础先做 [01 车辆行驶日志](site/public/downloads/01_vehicle_basics.ipynb)，再做 [02 三年入围成绩](site/public/downloads/02_admission_analysis.ipynb)。比较机械与控制时，分别试 [03 二连杆机械臂](site/public/downloads/03_robot_arm.ipynb) 与 [04 上坡定速巡航](site/public/downloads/04_cruise_control.ipynb)。
+- 每份含两道自检题和参考答案。02 优先读取同目录下的三年分数 CSV，单独使用时读取内置快照。练习包附 Windows、macOS 与 Linux 的安装步骤。已安装依赖后可以离线运行。
+- 按 Top 10 顺序选一条路线，在 7 个 GitHub 项目中挑有用的章节，按四周 28–36 小时试学。外部教程链接需要联网。备考时间表移到首页第 16 节。长文与 PDF 在第十章。
 
 ## 怎样查看近三年分数
 
@@ -45,7 +53,7 @@
 
 ## 从源码运行
 
-建议使用 Node.js 20 或 22 和 npm。初次安装需连接 npm 注册表。
+建议使用 Node.js 20 或 22、npm 和 Python 3。生成练习包只依赖 Python 标准库。初次安装需连接 npm 注册表。
 
 ```sh
 npm ci
@@ -59,6 +67,18 @@ npm run preview
 - `npm run build` 先从 Markdown 和 JSON 编译正文、合并版原稿及 CSV，再用 VitePress 构建 `site/.vitepress/dist/`，同时生成 `preview/index.html` 与 `preview/advice.html`。转发版也复制到静态网站供直接保存。
 - `npm run check` 核验唯一编号、年份、来源格式、上交样本分位数与人数、章节、导出文件和 HTML 内嵌资料一致性。不会联网逐页复核来源。
 - PDF 已随源文件提供。更新印刷版时需另装 Playwright 和 Chrome，确保本机有中文字体。可运行 `npm install --no-save --package-lock=false playwright`，再运行 `npm run pdf`。也可用环境变量 `PLAYWRIGHT_PATH` 指定已安装模块的入口。先生成 PDF，再执行构建和校验，确保两个网页版本里的下载件同步更新。
+
+### 复测四份练习
+
+在独立 Python 环境中运行以下命令。环境里需有可用的本地 Jupyter 内核通信端口。脚本只执行仓库内四份原创练习，每次使用全新内核，分别测试默认版和填入答案的副本。运行结果不会写回源文件。
+
+```sh
+npm run prepare-data
+python3 -m pip install jupyterlab pandas matplotlib
+python3 scripts/test_notebooks.py
+```
+
+设置 `NOTEBOOK_OUTPUT` 为临时目录可保存每次运行的日志和图表。修改 04 后用新输出的 `04_cruise_control-0.png` 更新 `src/cruise.png`，再重新生成 PDF 和网站。
 
 ## 自动发布
 
@@ -85,6 +105,7 @@ GitHub Pages 使用 GitHub Actions 构建。每次推送到 `main`，工作流�
 | `src/Schools.vue` | 7 所高校与 12 家院所方向对比，按院校库项目编号关联专业课和计划 |
 | `data/placement.json` | 上交机械匿名汇总。dest 顺序为校本部、临港、转 02、未拟录。分布数组顺序为人数、最低、下四分位、中位、上四分位、最高 |
 | `data/jobs.json` | 按专业汇总的职位数、招录人数和综合管理人数 |
+| `data/python.json`、`src/PythonStudy.vue`、`scripts/pythonStudy.mjs` | 首页、转发版和第十章共用的项目、练习、Top 10 路线与四周计划 |
 | `data/files.json`、`site/public/downloads/` | 下载清单与附件 |
 | `src/base.js` | 数据访问、检索、格式化及本地偏好 |
 | `src/Guide.vue`、`Figure.vue`、`Admission.vue` | 路由与阅读、通用图表、上交分布 |

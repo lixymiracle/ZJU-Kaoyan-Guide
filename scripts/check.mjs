@@ -129,7 +129,7 @@ for (const y of sj) {
 }
 assert.equal(read(base+'sjtu-control.csv').split(/\r?\n/).length,1+sj.reduce((n,y)=>n+y.rows.length,0))
 assert.ok(editions[2].includes(fs.readFileSync(base+'sjtu-control.csv').toString('base64')))
-for(const key of ['risks','schools','industry','soft','chips','computing']){
+for(const key of ['risks','schools','industry','soft','chips','computing','python']){
  const text=editions.map(h=>h.split('<section id="note-'+key+'"')[1]?.split('</section>')[0].replace(/<[^>]*>/g,''))
  assert.ok(text[0]?.length>400)
  assert.equal(new Set(text).size,1,key)
@@ -255,11 +255,52 @@ assert.ok(editions[2].includes(scoresCSV.toString('base64')))
 assert.doesNotMatch(report,/\{\{rank400\}\}/)
 for(const h of editions){
  const article=h.match(/<article class="letter"[\s\S]*?<\/article>/)[0]
- assert.equal((article.match(/<section id="note-/g)||[]).length,15)
+ assert.equal((article.match(/<section id="note-/g)||[]).length,16)
  assert.match(article,/<details id="note-sjtu" class="schoolDeep">/)
  assert.ok(article.indexOf('id="note-risks"')<article.indexOf('id="note-sjtu"')&&article.indexOf('id="note-sjtu"')<article.indexOf('id="note-schools"'))
  assert.deepEqual(Array.from(article.matchAll(/id="history-([^"]+)"/g),m=>m[1]),topIds)
  const plot=article.match(/<figure class="scorePlot">[\s\S]*?<\/figure>/)[0]
  assert.deepEqual(Array.from(plot.matchAll(/data-group="([^"]+)"/g),m=>m[1]),distReport.groups.filter(g=>g.rows[2].shortlist.counts).map(g=>g.id))
 }
-console.log('15 节目录、默认折叠专题、Top 10 三年记录和 '+fullGroups+' 组完整入围或录取分布校验通过')
+console.log('16 节目录、默认折叠专题、Top 10 三年记录和 '+fullGroups+' 组完整入围或录取分布校验通过')
+
+const study=data('python')
+assert.equal(study.projects.length,7)
+assert.equal(study.exercises.length,4)
+assert.deepEqual(Object.keys(study.routes).sort(),[...topIds].sort())
+const keys=study.projects.map(x=>x.key)
+assert.equal(new Set(keys).size,keys.length)
+for(const [number,steps,task] of Object.values(study.routes)){
+ assert.ok(study.exercises.some(e=>e.file.startsWith(number+'_'))&&steps.every(k=>keys.includes(k)))
+ assert.ok(report.includes(task))
+}
+for(const {file} of study.exercises){
+ const nb=JSON.parse(read(base+file))
+ assert.equal(nb.nbformat,4)
+ assert.equal(nb.cells.filter(c=>c.cell_type==='code'&&c.source.join('').includes('TODO')).length,2)
+ assert.ok(nb.cells.every(c=>c.cell_type!=='code'||(c.outputs.length===0&&c.execution_count===null)))
+ assert.doesNotMatch(read(base+file),/\/Users\/|file:\/\/\/|sandbox:\/|turn\d+(?:view|search)/)
+}
+const lessons=[study.bundle,...study.exercises.map(e=>e.file)]
+for(const file of lessons){
+ assert.ok(files.some(r=>r[2]===file)&&report.includes('/downloads/'+file))
+ assert.ok(editions[2].includes(fs.readFileSync(base+file).toString('base64')),file)
+}
+assert.doesNotMatch(report,/\{\{python-study\}\}/)
+for(const html of editions){
+ const part=html.match(/<section id="note-python"[\s\S]*?<\/section>/)[0]
+ assert.ok(part.includes(study.title)&&html.indexOf('id="note-python"')<html.indexOf('id="note-plan"'))
+ assert.deepEqual(Array.from(part.matchAll(/data-project-key="([^"]+)"/g),m=>m[1]),keys)
+ assert.deepEqual(Array.from(part.matchAll(/data-route-id="([^"]+)"/g),m=>m[1]),topIds)
+ assert.deepEqual(Array.from(part.matchAll(/download="([^"]+)"/g),m=>m[1]),lessons)
+ assert.ok(part.includes(fs.readFileSync('src/cruise.png').toString('base64')))
+ for(const p of study.projects){
+  for(const url of [p.url,p.example]){
+   assert.equal(new URL(url).hostname,'github.com')
+   assert.ok(report.includes(url)&&part.includes(url),p.name)
+  }
+  assert.ok(part.includes(p.task)&&report.includes(p.task),p.key)
+ }
+ for(const [,,task] of Object.values(study.routes))assert.ok(part.includes(task))
+}
+console.log('Python 试学 · 7 个 GitHub 项目、4 份原创练习、10 条学习路线和离线下载校验通过')

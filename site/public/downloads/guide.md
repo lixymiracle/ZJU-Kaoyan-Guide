@@ -1170,7 +1170,7 @@
 
 # 10 备考与读研时间表
 
-从大三寒假到研究生秋招，安排每一步的学习、实践和复盘。
+从大三寒假到研究生秋招，含 Python 试学、四份练习和 Top 10 学习路线。
 
 ## 先定专业课，再定具体院校
 
@@ -1178,9 +1178,134 @@
 
 先把本科学期课程、实验、考试、实习和毕业设计的固定日期标进日历。课业密集的周适当减少新内容，以已学内容回忆和错题复盘为主。每月预留几天缓冲。计划能否延续，取决于连续四周实际完成了什么。
 
-## 大三寒假　用四周试学验证兴趣
+## 先挑一个值得用四周验证的问题
 
-以控制和计算机尚未确定为例，每周安排 8–12 小时试学两条路线，数学和英语保持连续。选的是两条同样值得考虑的路线，试学任务要有类似的总时长和独立完成要求。
+用你现在最犹豫的两个方向来选题。如果还没接触过编程，从下一节的 01 开始。已经能独立写出读取文件、处理异常和画图的程序，可以直接挑表里的一行，或者跳到后面的两条专业路线对照。
+
+| 还在犹豫 | 各试一次 | 最后怎么判断 |
+|---|---|---|
+| 机械还是控制 | 调整机械臂杆长，再试着改巡航控制器的参数 | 你更想继续推敲结构尺寸，还是追查误差为什么会变大？ |
+| 控制还是计算机 | 用同一批车速记录调控制器，再找出丢帧、重复和乱序 | 你更愿意花时间解释模型，还是补齐程序的边界测试？ |
+| 软件还是金融科技 | 写一段查找车辆记录的代码，再用数据估计二手车价格 | 你在意的是检索效率，还是估价偏差会给业务带来多少损失？ |
+| 芯片制造还是数字设计 | 整理设备误差记录，再画轮速计数器的逐拍波形 | 你更想复查设备的运行条件，还是检查寄存器状态？ |
+
+同一项练习可以用于多个方向。每次只改一个条件，记录独立完成用时、查过的资料和一个还想追问的问题。最后对照目标卷，把专业课补课量也算进去。
+
+## Python 入门与专业方向试学
+
+第一次写程序，先用 01 算一段路程。想在控制与机械之间做选择，就各留一小时试 04 和 03。做完后，看看自己更愿意追查车速为什么没恢复，还是机械臂为什么够不到目标。
+
+**[下载 Python 练习包](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/python-starter.zip)**　练习包内含 4 份 Notebook、招生数据表、安装说明和依赖清单。单独下载 02 也能用内置的六行历史数据练习。
+
+先装 Python 3，建议用 3.12。解压后在该文件夹打开终端，按 README 中的系统说明创建并激活虚拟环境。依次执行下列两行，浏览器打开后双击 01 开头的文件，按 Shift + Enter 逐格运行。 [Jupyter 安装说明](https://jupyter.org/install)
+
+~~~sh
+python -m pip install jupyterlab pandas matplotlib
+python -m jupyterlab
+~~~
+
+每份练习都有两道 TODO 和参考答案。第一次可先跑通，第二次用自己的代码替换 None，再运行自检。遇到变量未定义，重启内核，从第一格按顺序运行。
+
+| 下载练习 | 预计用时 | 任务与结果核对 |
+|---|---|---|
+| [01 车辆行驶日志](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/01_vehicle_basics.ipynb) | 30–45 分钟 | 换算车速，用循环估算路程，找出需要回看的温度记录。按题设估计，12 秒行驶 82.5 米。需回看第 5、9 秒。 |
+| [02 三年入围成绩](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/02_admission_analysis.ipynb) | 40–55 分钟 | 用浙大控制识别缺失值，再画中科大先研院控制三年的入围分布。2025 年入围初试中位数为 330 分，比复试线高 30 分。 |
+| [03 二连杆机械臂](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/03_robot_arm.ipynb) | 45–60 分钟 | 算关节坐标，画工作空间，判断能否碰到四个车灯检测点。0.8 米和 0.5 米的连杆能触及 A、C 点，B 太近，D 太远。 |
+| [04 上坡定速巡航](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/04_cruise_control.ipynb) | 45–60 分钟 | 模拟汽车上坡，对比 P 与 PID 控制，挑选兼顾掉速和超速的参数。默认参数下最大掉速分别约 4.24 和 2.65 km/h。 |
+
+## 上坡定速巡航　先读图，再调参数
+
+![练习 04 的车速与驱动力曲线](https://raw.githubusercontent.com/lixymiracle/ZJU-Kaoyan-Guide/main/src/cruise.png)
+
+车速设为 72 km/h，第 5 秒进入 4% 坡道。只看当前误差的 P 控制下，车速稳定在约 67.8 km/h。PID 会累积过去的误差，车速回升时略高于目标。试着把积分增益调大，看看少掉速的代价。
+
+上图为车速，下图为驱动力。橙线代表 P，蓝线代表 PID。数据来自练习的简化模型，参数仅供仿真。
+
+### 大三寒假，四周怎么安排？
+
+四周共 28–36 小时，含看教程、动手和复盘。按周挑选章节就够了，不用刷完七个仓库。已有编程基础可以直接从第三周开始。
+
+| 周次 | 主题 | 本周任务 |
+|---|---|---|
+| 第 1 周 · 8–10 小时 | 用车辆数据学 Python | 选读变量、循环、函数和列表。做 01，合上答案后重写温度筛选。 |
+| 第 2 周 · 8–10 小时 | 从表格到图 | 练习数组运算、pandas 选列和画图。做 02，解释复试线与入围中位数的差别。 |
+| 第 3 周 · 6–8 小时 | 比较机械与控制 | 做 03 或 04，改一次杆长或坡度，保存修改前后的图。两边都感兴趣就各试一次。 |
+| 第 4 周 · 6–8 小时 | 挑一个方向继续 | 从算法检索、价格回归、脉冲计数中任选一项。更想读控制就改纯追踪的预瞄距离。写下为什么选择这一项。 |
+
+## 七个 GitHub 项目，从哪一节开始？
+
+用时是选读和动手的个人估计。难度 1 级从语法起步，2 级需要循环和函数，3 级需要数组、画图和安装依赖，4 级还要补数字电路。这里衡量的是入门门槛，和报考星级分开看。
+
+### [Python-100-Days](https://github.com/jackfrued/Python-100-Days/tree/master/Day01-20)　1 级 · 15–25 小时 · 中文
+
+[第 07 课 · 分支和循环](https://github.com/jackfrued/Python-100-Days/blob/master/Day01-20/07.分支和循环结构实战.md)　从第 1–15 课中选读变量、分支、循环、列表和函数，重点看 05、06、07、14。零基础从这里开始。把练习 01 的温度分界从 40 改成 41，先预测还会留下哪些时刻，再用循环验证。
+
+**提醒**　打印当前编号、时间和值，检查有没有把列表编号当成采样时间。
+
+### [动手学数据分析](https://github.com/datawhalechina/hands-on-data-analysis/tree/master/第一单元项目集合)　2 级 · 10–15 小时 · 中文
+
+[第一单元 · 数据载入](https://github.com/datawhalechina/hands-on-data-analysis/blob/master/第一单元项目集合/第一章：第一节数据载入及初步观察-课程.ipynb)　会读列表之后，跟 Datawhale 第一单元练习读取 CSV、按条件选行、识别缺失值和分组。原课用同目录的 train.csv。换成练习 02 的三年招生表，画出入围中位数和复试线，找出差距最大的年份。注意可能有并列。
+
+**提醒**　缺失的分数留空。先确认名单是入围、建议录取还是拟录取，再算分位数。
+
+### [Hello 算法](https://github.com/krahets/hello-algo/tree/main/codes/python)　2 级 · 15–25 小时 · 中文
+
+[二分查找 · Python](https://github.com/krahets/hello-algo/blob/main/codes/python/chapter_searching/binary_search.py)　会写函数后，按数组、队列、哈希表、二分查找的顺序学。再按兴趣补排序和树。给练习 01 的有序时间戳写查询函数。查找第 5 秒和第 6 秒，分别返回对应车速和“无记录”。
+
+**提醒**　二分查找要求输入有序。补测空列表和首尾两个时刻，想清楚遇到重复记录该返回哪个。
+
+### [Datawhale 机械臂运动学](https://github.com/datawhalechina/dive-into-embodied-ai)　2 级 · 5–10 小时 · 中文
+
+[二连杆正运动学](https://github.com/datawhalechina/dive-into-embodied-ai/blob/master/docs/foundations/robotics-and-ros2/3.fk_ik_implementation.md)　会写函数、知道正弦和余弦，就能从 forward_kinematics 开始。先做平面二连杆，暂时跳过 ROS 2。把两段杆长都设为 1 米，关节角设为 0° 和 90°，核对末端坐标 (1, 1)。再用练习 03 判断哪些车灯检测点能到达。
+
+**提醒**　第二个关节角相对第一根杆测量。用 math.sin 前先把角度转成弧度。
+
+## 进阶选读　车辆控制、机器学习与数字电路
+
+三项中选一个即可。想看车辆怎样转弯，选纯追踪。想从数据里找规律，选回归。想看算法如何变成逐拍工作的电路，选计数器。首次运行先保留默认参数，再改一处，对照结果。
+
+### [PythonRobotics](https://github.com/AtsushiSakai/PythonRobotics)　3 级 · 10–20 小时 · 英文
+
+[Pure Pursuit 纯追踪](https://github.com/AtsushiSakai/PythonRobotics/blob/master/PathTracking/pure_pursuit/pure_pursuit.py)　学过数组和画图后，下载完整仓库并按说明安装依赖。先跑纯追踪示例，沿着目标点、转角、位置更新三步读代码。固定目标车速 10 km/h，分别把预瞄距离的常数项 Lfc 设为 1、2、4 米。叠放三条轨迹，找出弯道偏差最大的地方。
+
+**提醒**　单独拷贝脚本可能缺少 utils.angle。总预瞄距离还随车速变化。这里研究横向转向，练习 04 研究纵向车速。
+
+### [微软 ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/blob/main/translations/zh-CN/2-Regression/3-Linear/README.md)　3 级 · 15–25 小时 · 中文讲义、英文代码
+
+[线性回归 Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/3-Linear/notebook.ipynb)　先会用 pandas 和 Matplotlib，再装 scikit-learn。保留原仓库目录，用 2-Regression/data/US-pumpkins.csv 跑南瓜价格示例。进阶时自备公开的二手车样本，用车龄和里程估价。在同一测试集上比较模型与“总猜训练集均价”的平均绝对误差。
+
+**提醒**　先划分训练集和测试集，避免同一辆车同时出现。二手车估价是延伸任务，原仓库提供的是南瓜数据。
+
+### [PyRTL](https://github.com/UCSBarchlab/PyRTL/tree/development/examples)　4 级 · 10–20 小时 · 英文
+
+[三位计数器](https://github.com/UCSBarchlab/PyRTL/blob/development/examples/example2-counter.py)　先补二进制、时钟和寄存器，安装 pyrtl。依次读 example1-combologic.py、example2-counter.py 和 example3-statemachine.py。先预测三位计数器从 7 回到 0 的时刻，再加入轮速脉冲输入，让计数器只在脉冲出现时加一，记录逐拍波形。
+
+**提醒**　区分当前拍和下一拍。这里体验数字逻辑仿真，芯片设计还要补数字电路和 Verilog，工艺制造另有课程。
+
+> **试学结束后**　保存原始结果和修改后的结果，标出你写的代码。能独立解释一处失败以及修正过程，比只保留一张成功的截图更有用。
+
+## Top 10 各自适合怎么学？
+
+按首页推荐顺序列出。先做对应编号的练习，再选一个项目深入。每行最后一项是建议你独立完成的小任务，供判断兴趣，并非院校要求。
+
+| 院校与方向 | 练习与项目入口 | 试学任务 |
+|---|---|---|
+| 1 · 中科大先研院控制 | 练习 04 → [车辆路径跟踪](https://github.com/AtsushiSakai/PythonRobotics/blob/master/PathTracking/pure_pursuit/pure_pursuit.py) | 分别改坡度和预瞄距离，说清纵向控速与横向转向各要观察什么。 |
+| 2 · 上交机械 01（含临港） | 练习 03 → [机械臂运动学](https://github.com/datawhalechina/dive-into-embodied-ai/blob/master/docs/foundations/robotics-and-ros2/3.fk_ik_implementation.md) → [车辆路径跟踪](https://github.com/AtsushiSakai/PythonRobotics/blob/master/PathTracking/pure_pursuit/pure_pursuit.py) | 改变杆长，找一组能覆盖更多检测点的尺寸，再看转向怎样改变车辆轨迹。 |
+| 3 · 中科大信息学院控制 | 练习 04 → [Hello 算法](https://github.com/krahets/hello-algo/blob/main/codes/python/chapter_searching/binary_search.py) → [车辆路径跟踪](https://github.com/AtsushiSakai/PythonRobotics/blob/master/PathTracking/pure_pursuit/pure_pursuit.py) | 用二分查找定位指定时刻的车速，再用 C 重写查询函数，单独练复试上机。 |
+| 4 · 北大软微软件／AI | 练习 02 → [Hello 算法](https://github.com/krahets/hello-algo/blob/main/codes/python/chapter_searching/binary_search.py) → [机器学习回归](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/3-Linear/notebook.ipynb) | 软件工程侧重查询与异常输入测试，人工智能侧重训练、预测和误差分析。另留时间复习 408。 |
+| 5 · 浙大控制 | 练习 04 → [车辆路径跟踪](https://github.com/AtsushiSakai/PythonRobotics/blob/master/PathTracking/pure_pursuit/pure_pursuit.py) → [机械臂运动学](https://github.com/datawhalechina/dive-into-embodied-ai/blob/master/docs/foundations/robotics-and-ros2/3.fk_ik_implementation.md) | 把上坡前后误差画在一起，解释为何调快响应可能带来超调。再看机械臂的角度与位置。 |
+| 6 · 浙大机械 | 练习 03 → [机械臂运动学](https://github.com/datawhalechina/dive-into-embodied-ai/blob/master/docs/foundations/robotics-and-ros2/3.fk_ik_implementation.md) → [数据分析](https://github.com/datawhalechina/hands-on-data-analysis/blob/master/第一单元项目集合/第一章：第一节数据载入及初步观察-课程.ipynb) | 逐组改变杆长，统计可达检测点数，把尺寸和覆盖率整理成表。 |
+| 7 · 北大软微金融科技 | 练习 02 → [数据分析](https://github.com/datawhalechina/hands-on-data-analysis/blob/master/第一单元项目集合/第一章：第一节数据载入及初步观察-课程.ipynb) → [机器学习回归](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/3-Linear/notebook.ipynb) | 用二手车估价练习数据清洗与误差分析，按车龄检查偏差。初试经济学另行准备。 |
+| 8 · 南大苏州控制 | 练习 04 → [车辆路径跟踪](https://github.com/AtsushiSakai/PythonRobotics/blob/master/PathTracking/pure_pursuit/pure_pursuit.py) | 固定速度跑三组预瞄距离，对照弯道轨迹，讨论跟踪精度与转向平顺性。 |
+| 9 · 浙大集电先进制造 | 练习 02 → [数据分析](https://github.com/datawhalechina/hands-on-data-analysis/blob/master/第一单元项目集合/第一章：第一节数据载入及初步观察-课程.ipynb) | 把分析方法用到设备误差记录，再借 04 理解运动控制。PyRTL 可作兴趣拓展，842 的信号系统与数字电路仍要专门复习。 |
+| 10 · 北大软微集成电路 | 练习 01 → [PyRTL](https://github.com/UCSBarchlab/PyRTL/blob/development/examples/example2-counter.py) → [Hello 算法](https://github.com/krahets/hello-algo/blob/main/codes/python/chapter_searching/binary_search.py) | 把轮速脉冲写成 0、1 序列，比较 Python 计数与三位寄存器回绕，再补数字电路和 Verilog。 |
+
+把修改前后的图或测试结果放在一起，试着向同学讲清参数、变化和原因。能独立重做又想继续追问的方向，值得再花时间看专业课和导师课题。控制原理、机械设计、408、经济学、数字电路和各校上机考试都要单独准备。
+
+## 已会编程　用四周对比两条专业路线
+
+以下安排可替代前面的 Python 四周计划，两套用时不用相加。以控制和计算机尚未确定为例，每周安排 8–12 小时试学两条路线，数学和英语保持连续。选的是两条同样值得考虑的路线，试学任务要有类似的总时长和独立完成要求。
 
 | 周次 | 计算机路线 | 控制或机电路线 | 周末记录 |
 |---|---|---|---|

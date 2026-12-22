@@ -26,6 +26,9 @@ html.dark{
 .header .down{font-weight:400;font-size:13px}
 footer{background:var(--page)}
 .reader article{border:none;background:transparent}
+.reader article img{display:block;max-width:100%;height:auto;margin:1em auto;background:white}
+.reader article pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--faint);padding:14px;line-height:1.65}
+.reader article p{overflow-wrap:anywhere}
 .reader article h1,.reader article h2,.reader article h3{font-family:var(--serif)}
 .reader article a{border-color:var(--rule)}
 .adviceLayout{width:min(1056px,89.3%);margin:0 auto;display:grid;grid-template-columns:minmax(0,780px) minmax(173px,198px);justify-content:space-between;gap:6%;align-items:start;padding:46px 0 8px}

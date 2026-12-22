@@ -8,7 +8,7 @@ const html='<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta 
 const out='site/.vitepress/dist'
 // The local edition has no external scripts or file-scheme subrequests.
 const bundle={}
-const mime={xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pdf:'application/pdf',md:'text/markdown;charset=utf-8',csv:'text/csv;charset=utf-8'}
+const mime={ipynb:'application/x-ipynb+json',zip:'application/zip',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pdf:'application/pdf',md:'text/markdown;charset=utf-8',csv:'text/csv;charset=utf-8'}
 for(const [name,desc,file] of JSON.parse(fs.readFileSync('data/files.json','utf8'))){
  bundle[file]=[mime[file.split('.').pop()],fs.readFileSync('site/public/downloads/'+file).toString('base64')]
 }
@@ -56,8 +56,10 @@ const article=shell.match(/<main>[\s\S]+?<\/main>/)[0]
  .replace(/<div class="noteLinks">[\s\S]*?<\/div>/,'<div class="noteLinks"><button data-print>打印或另存为 PDF</button></div>')
  .replace('<button>打印这篇建议</button>','<button data-print>打印这篇建议</button>')
  .replace(/　<a class="shortDownload"[^>]+>[^<]+<\/a>/,'')
- .replace('./downloads/top10-history.csv','data:text/csv;charset=utf-8;base64,'+bundle['top10-history.csv'][1])
- .replace('./downloads/sjtu-control.csv','data:text/csv;charset=utf-8;base64,'+bundle['sjtu-control.csv'][1])
+ .replace(/href="\.\/downloads\/([^"]+\.(?:csv|ipynb|zip))"/g,(_,file)=>{
+   const [type,bytes]=bundle[file]
+   return 'href="data:'+type+';base64,'+bytes+'"'
+ })
  .replaceAll('#/home/','#note-')
  .replace(/<p class="sourceLine"><a href="#\/report\/[\s\S]*?<\/p>/g,'')
  .replace(/href="#\/project\/([^"]+)"/g,(_,id)=>'href="'+primary(id)+'" target="_blank" rel="noopener"')

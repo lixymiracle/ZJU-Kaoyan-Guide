@@ -1,11 +1,11 @@
 {
   "name": "zju-kaoyan-guide",
   "private": true,
-  "version": "0.14.0",
+  "version": "0.15.0",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev site --host 127.0.0.1",
-    "prepare-data": "node scripts/compile.mjs",
+    "prepare-data": "node scripts/compile.mjs && python3 scripts/package_notebooks.py",
     "prebuild": "npm run prepare-data",
     "build": "vitepress build site && node scripts/offline.mjs",
     "preview": "python3 -m http.server 4518 --bind 127.0.0.1 --directory site/.vitepress/dist",

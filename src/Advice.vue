@@ -9,6 +9,7 @@ import Focus from './Focus.vue'
 import Difficulty from './Difficulty.vue'
 import Sjtu from './Sjtu.vue'
 import Schools from './Schools.vue'
+import PythonStudy from './PythonStudy.vue'
 import Industry from './Industry.vue'
 
 const topic=key=>chapters.flatMap(ch=>ch.topics||[]).find(t=>t.key===key)
@@ -29,6 +30,7 @@ const sections=[
  ['computing','计算机与电子信息'],
  ['exam','专业课与时间成本'],
  ['career','薪资、国企与考公'],
+ ['python','Python 与方向试学'],
  ['plan','接下来怎么准备']
 ]
 const active=ref('start'), list=ref(null)
@@ -80,7 +82,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <p><strong>想做车规芯片，先分清要用芯片还是设计芯片。</strong>车载控制器开发可以从车辆和控制切入。要设计数字电路，得在找实习前拿出自己写过、验证过的硬件模块。</p>
 </div>
 
-<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/soft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a></div>
+<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/soft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a>　<a href="#/home/python">Python 试学 ↓</a></div>
 <TopTen/>
 <Difficulty/>
 <Focus/>
@@ -176,10 +178,12 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <p class="sourceLine"><a href="#/report/07">第 7 章　招聘与薪资样本 <ArrowUpRight/></a>　<a href="#/report/08">第 8 章　公务员、选调与国央企 <ArrowUpRight/></a></p>
 </section>
 
+<PythonStudy/>
+
 <section id="note-plan">
-<h2><span>15</span>如果是我，接下来会这样安排</h2>
+<h2><span>16</span>如果是我，接下来会这样安排</h2>
 <dl class="nextMonths">
-<dt>大三寒假</dt><dd><strong>拿四周试两个方向。</strong>用同一段车速数据，先做坡道巡航仿真，再写日志分析程序。每周合计留 8–12 小时。也可以把第二项换成轴系校核或轮速计数器的仿真。</dd>
+<dt>大三寒假</dt><dd><strong>拿四周试两个方向。</strong>零基础可以照<a href="#/home/python">上一节的四周计划</a>选做。已经会编程，就用同一段车速数据做坡道巡航仿真和日志分析，每周合计留 8–12 小时。两种安排选其一。</dd>
 <dt>2027 年 3 月</dt><dd><strong>选一门主攻的专业课。</strong>看哪一项能脱离答案独立做，又愿意花时间改进。到 6 月底，留下两三个培养地点和课题都能接受的项目。</dd>
 <dt>7 至 8 月</dt><dd><strong>7 月底前定下公共课和主要专业卷。</strong>两校 845 分开练，跨考软件、芯片或金融科技的同学应在春季选好专业课。8 月做两轮限时整卷。若在上交 813 和复旦 803 间犹豫，最迟 8 月底完成取舍。</dd>
 <dt>秋季报名前</dt><dd><strong>用 2028 年入学招生目录再核一次。</strong>查普通统考名额、专业代码、复试方式、联培地点和费用。文中采用的 2027 年计划只能帮助初选。</dd>

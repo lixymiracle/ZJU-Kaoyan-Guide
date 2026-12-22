@@ -34,6 +34,10 @@ for(const ch of c){
  if(ranking){ranking.classList.add('allPicks');box.classList.add('opener')}
  const items=[...tmp.children]
  for(let j=0;j<items.length;j++){
+    if(ch.id==='10' && items[j].matches('h2') && /^(Python 入门|上坡定速巡航|七个 GitHub|进阶选读|Top 10 各自|已会编程)/.test(items[j].textContent)){
+      box=sheet(ch.id,ch.title)
+      box.classList.add('studySheet')
+    }
     if(items[j]===ranking)box=sheet(ch.id,ch.title)
     const seq=[items[j]]
     while(/^H[1-4]$/.test(seq.at(-1).tagName)&&j+1<items.length)seq.push(items[++j])
@@ -111,7 +115,7 @@ if(log.children.length===1){
 }
 index.innerHTML=banner('阅读路径','报告目录','按工作任务选方向，按考试组合定路线，按培养和就业条件核项目。点击标题可跳转到相应章节。')+c.concat(['数据速览','院校项目卡','历史数据与出处'].map((title,i)=>({title,id:'ABC'[i],desc:''}))).map(({title,id,desc},i)=>'<a class="idx" href="#entry'+(i+1)+'"><b>'+id+'</b><div>'+title+'<small>'+desc+'</small></div><span>'+String(ids[i]).padStart(2,'0')+'</span></a>').join('')
 }, {chapters,programs,jobs,jpg:splash})
-await page.evaluate(async()=>{await document.fonts.ready;await document.images[0].decode()})
+await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(im=>im.decode()))})
 const m=await page.evaluate(()=>[...document.querySelectorAll('main')].map((x,i)=>({n:i+1,part:x.parentNode.querySelector('header span').textContent,over:x.scrollHeight-x.clientHeight,w:x.scrollWidth-x.clientWidth,last:Math.round(x.lastElementChild.getBoundingClientRect().bottom-x.getBoundingClientRect().top),num:x.innerText.length})))
 console.log('Sheets',m.length,'Overflow:',m.filter(x=>x.over>1||x.w>2).slice(0,9),'sparse:',m.filter(x=>x.last<300))
 if(m.some(x=>x.over>1||x.w>2))throw Error('Overflow detected')

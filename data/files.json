@@ -15,6 +15,31 @@
     "top10-history.csv"
   ],
   [
+    "Python 试学练习包",
+    "4 份原创练习、数据表、安装说明和依赖清单",
+    "python-starter.zip"
+  ],
+  [
+    "Python 01 · 车辆行驶日志",
+    "换算车速，用循环估算路程，找出需要回看的温度记录。",
+    "01_vehicle_basics.ipynb"
+  ],
+  [
+    "Python 02 · 三年入围成绩",
+    "用浙大控制识别缺失值，再画中科大先研院控制三年的入围分布。",
+    "02_admission_analysis.ipynb"
+  ],
+  [
+    "Python 03 · 二连杆机械臂",
+    "算关节坐标，画工作空间，判断能否碰到四个车灯检测点。",
+    "03_robot_arm.ipynb"
+  ],
+  [
+    "Python 04 · 上坡定速巡航",
+    "模拟汽车上坡，对比 P 与 PID 控制，挑选兼顾掉速和超速的参数。",
+    "04_cruise_control.ipynb"
+  ],
+  [
     "院校项目数据",
     "专业代码、初试、学费、名额及原始链接",
     "programs.csv"
