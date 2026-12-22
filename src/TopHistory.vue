@@ -19,10 +19,10 @@ const tableLabels=['组别','人数','最低','下四分位','中位','上四分
 </script>
 <template>
 <section id="note-scores" class="historyBlock">
-<h2><span>06</span>Top 10 近三年录了多少人，该把目标定在哪里？</h2>
+<h2><span>06</span>Top 10 的 2024–2026 年录取数据，怎么用来定目标？</h2>
 <p><strong>先看自己的分数在同一张卷子里排第几。</strong>以 2026 年普通入围名单为例，400 分在上交机械 01 的 113 人中并列第 21，在浙大机械的 139 人中并列第 63，在浙大控制的 98 人中并列第 70。三张卷子的内容和难度不同，择校时要用各校试卷分别测。</p>
 <h3>按推荐顺序看三年数据</h3>
-<p class="sourceLine">点开任一行，查看每年入围与录取两组成绩、统计口径和来源。横线表示待核。浙大软院 2025、2026 年为软件与 AI 合组入围，软件方向拟录人数据第三方，详见<a href="#/home/zjusoft">第 4 节</a>。浙大机械前两年按 A / B 线列示，浙大集电 2026 年是微纳和制造合组。</p>
+<p class="sourceLine">点开任一行，查看历年入围与录取两组成绩、统计口径和来源。2027 年复试与拟录取结果尚待公布。横线表示待核。浙大软院 2025、2026 年为软件与 AI 合组入围，软件方向拟录人数据第三方，详见<a href="#/home/zjusoft">第 4 节</a>。浙大机械前两年按 A / B 线列示，浙大集电 2026 年是微纳和制造合组。</p>
 <div class="schoolHistory">
  <div class="historyGrid historyLabel" aria-hidden="true">
   <span>项目</span><span>复试线<br>2024 · 2025 · 2026</span><span>2026 人数<br>入围 / 录取</span><span>录取中位<br>2026 年</span><span>模拟目标<br>分布依据</span>

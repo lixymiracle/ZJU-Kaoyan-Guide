@@ -18,7 +18,7 @@ const number=n=>String(n).padStart(2,'0')
 <template>
 <section id="note-top10" class="topTen">
   <h2><span>01</span>最推荐的院校与专业 Top 10</h2>
-  <p><strong>优先看毕业待遇、录取风险和学校认可度，兼顾银行总行与央企总部。</strong>如果没有明确的行业偏好，前三项能延续车辆本科的优势。愿意系统补 408，想兼顾汽车软件和银行科技，先看第 4、5 名。</p>
+  <p><strong>综合榜优先看毕业待遇、录取风险和学校认可度，兼顾银行总行与央企总部。</strong>如果没有明确的行业偏好，前三项能延续车辆本科的优势。愿意系统补 408，想兼顾汽车软件和银行科技，先看第 4、5 名。</p>
   <div class="rankCriteria">
     <div class="weightLine" aria-label="综合推荐的五项权重">
       <span v-for="[name,value] in picks.criteria" :key="name">{{name}} <b>{{value}}%</b></span>
@@ -57,8 +57,8 @@ const number=n=>String(n).padStart(2,'0')
       </tr>
     </tbody>
   </table>
-  <p class="sourceLine">* 表示难度暂评。第 4 名浙大软院和第 8 名金融科技视基础按 4–5 星估计，未系统补课按 5 星准备。人数为 2027 年计划或差额，合计数不能当成单个方向名额。2028 年报考前请复核当年目录。浙大和中科大的 845 各自命题，中科大这两个学院的控制专硕同卷。</p>
-  <p class="sourceLine">培养安排可查 <a href="https://iat.ustc.edu.cn/iat/pyms.html" target="_blank" rel="noopener">先研院培养模式 ↗</a>　<a href="https://iat.ustc.edu.cn/iat/2027sjjd2027sjjd/20260610/7964.html" target="_blank" rel="noopener">实践基地 ↗</a>　<a href="https://me.sjtu.edu.cn/YanJS/mainnotice/7636.html" target="_blank" rel="noopener">上交临港班住宿说明 ↗</a></p>
+  <p class="sourceLine">* 表示难度暂评。第 4 名浙大软院和第 8 名金融科技视基础按 4–5 星估计，未系统补课按 5 星准备。人数为 2027 年计划或差额，合计数不能当成单个方向名额。2027 年秋季报名前，请复核 2028 年入学目录。浙大和中科大的 845 各自命题，中科大这两个学院的控制专硕同卷。</p>
+  <p class="sourceLine">培养安排可查 <a href="https://iat.ustc.edu.cn/iat/pyms.html" target="_blank" rel="noopener">先研院培养模式 ↗</a>　<a href="https://iat.ustc.edu.cn/iat/2027sjjd2027sjjd/20260610/7964.html" target="_blank" rel="noopener">实践基地 ↗</a>　<a href="https://yzb.sjtu.edu.cn/storage/gs/web/yzbcn/article/2026/10/b8684f617e98b4c7ef03514794df70b6.pdf#page=1" target="_blank" rel="noopener">上交 2027 临港简章 ↗</a></p>
 </section>
 
 <LongTerm/>

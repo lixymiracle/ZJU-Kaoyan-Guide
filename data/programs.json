@@ -81,7 +81,7 @@
     "fee": null,
     "years": null,
     "retest": "2026年面试占40%，2027目录按方向复试",
-    "notes": "64人为多个方向合计，含具身智能方向19人。报名前确定培养方向和地点，主动考察工业控制、机器人和车辆控制的导师。适合愿意同时练理论与编程的人。",
+    "notes": "2027 年目录转录的 64 人分在 7 个方向，02 具身智能 19 人，03 智能感知与具身智能系统 9 人。报考时确定方向，统一划线、分方向复试。先查目标导师所属方向及培养地点。",
     "links": [
       [
         "统考目录",
@@ -102,6 +102,10 @@
       [
         "目录转录",
         "https://sc.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+      ],
+      [
+        "报名和复试答疑",
+        "https://yz.chsi.com.cn/zxdy/forum--forumid-451298,method-listDefault,year-2014,start-675.dhtml"
       ]
     ],
     "history": [
@@ -314,7 +318,7 @@
     "fee": null,
     "years": null,
     "retest": "复试占50%，C语言上机50分、面试150分",
-    "notes": "210院控制方向计划含少量赣江创新院名额，涉及赣州培养。与先研院同卷，入围后初试折算只计数学与专业课，适合数学和代码较强的同学。学费每年0.8万元。",
+    "notes": "合肥、赣州两地培养，赣州仅限赣江创新院名额，人数未单列。与先研院同卷，入围后初试折算只计数学与专业课，上机占总评 12.5%。学费每年 0.8 万元。",
     "links": [
       [
         "2027目录",
@@ -647,7 +651,7 @@
     "fee": 9,
     "years": 2.5,
     "retest": "2026年控制理论基础笔试与综合面试",
-    "notes": "88 人为机动学院 085500 全专业合计。目录列 01（校本部和临港班）、02（联培基地）、03（工业工程与管理，考 801）。2026 年 01 普通拟录中，校本部 54 人、临港班 24 人。",
+    "notes": "88 人覆盖 085500 下的 01（本部和临港班）、02（联培基地）、03（工业工程与管理）。临港基地 43 人横跨机械和能源动力，不能从 88 人中扣除。2026 年 01 普通拟录中，本部 54 人、临港 24 人。",
     "links": [
       [
         "上交目录",
@@ -672,6 +676,10 @@
       [
         "全日制学费",
         "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20261010/20261010151458234.pdf"
+      ],
+      [
+        "2027 临港简章",
+        "https://yzb.sjtu.edu.cn/storage/gs/web/yzbcn/article/2026/10/b8684f617e98b4c7ef03514794df70b6.pdf#page=1"
       ]
     ],
     "history": [
@@ -3138,8 +3146,12 @@
         "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
       ],
       [
-        "研究方向",
+        "夏令营课题示例",
         "https://ic.zju.edu.cn/2026/0527/c54024a3166915/page.htm"
+      ],
+      [
+        "2027 学科专业调整",
+        "https://ic.zju.edu.cn/2026/0615/c54024a3178987/page.htm"
       ]
     ],
     "aliases": "微电子 半导体物理 微纳器件",
@@ -3239,8 +3251,12 @@
         "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
       ],
       [
-        "研究方向",
+        "夏令营课题示例",
         "https://ic.zju.edu.cn/2026/0527/c54024a3166915/page.htm"
+      ],
+      [
+        "2027 学科专业调整",
+        "https://ic.zju.edu.cn/2026/0615/c54024a3178987/page.htm"
       ]
     ],
     "aliases": "微电子 半导体设备 光刻机 测试 可靠性",
@@ -3300,8 +3316,12 @@
         "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
       ],
       [
-        "研究方向",
+        "夏令营课题示例",
         "https://ic.zju.edu.cn/2026/0527/c54024a3166915/page.htm"
+      ],
+      [
+        "2027 学科专业调整",
+        "https://ic.zju.edu.cn/2026/0615/c54024a3178987/page.htm"
       ]
     ],
     "aliases": "微电子 芯片设计 IC EDA",
@@ -4115,6 +4135,10 @@
       [
         "目录转录",
         "https://kaoyan.100xuexi.com/webdoctor/enroldetaild.aspx?id=245545"
+      ],
+      [
+        "学院按类别招生答疑",
+        "https://yz.chsi.com.cn/zxdy/forum--type-sch,forumid-451298,method-listDefault,year-2014,start-240.dhtml"
       ]
     ],
     "history": [

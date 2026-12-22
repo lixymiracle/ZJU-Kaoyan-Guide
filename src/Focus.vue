@@ -64,7 +64,7 @@ const projects={
  .letter .focusTopic table:first-of-type td{display:block;border:0;padding:0}
  .letter .focusTopic table:first-of-type td:nth-child(2){color:var(--blue);font-size:13px}
  .letter :is(#note-risks,#note-computing) table:first-of-type tr{grid-template-columns:1fr}
- .letter #note-soft .focusTopic table td:nth-child(2)::before{content:"2027 参考 "}
+ .letter #note-soft .focusTopic table td:nth-child(2)::before{content:"原计划差额 "}
  .letter #note-chips table:first-of-type td:nth-child(2)::before{content:"转入难度 "}
  .letter .focusTopic table:first-of-type td:nth-child(n+3){grid-column:1/-1}
  .letter #note-chips table:last-of-type{scroll-margin-top:72px}

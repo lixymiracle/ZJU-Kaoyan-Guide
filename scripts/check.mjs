@@ -230,6 +230,30 @@ for(const t of technical){
 }
 assert.ok(!techReport.includes('{{tech5}}'))
 for(const g of picks.goals)assert.ok(report.includes(g.why),g.name)
+// These dates, quotas and score weights have different denominators. Keep the caveats in every edition.
+const currentChecks=[
+ ['mechanical','88','43 人','第一学年','行业导师'],
+ ['soft','原计划差额','221 人','362 人','34 人','216 人'],
+ ['control','12.5%','分方向复试','02 具身智能 19 人','03 智能感知与具身智能系统 9 人'],
+ ['exam','南大 865','832','831'],
+ ['career','综合管理','285 个职位代码','六级 425 分'],
+ ['plan','1 月 6 日','1 月 16 日','2 月 19 日','6 月 15 日']
+]
+const jobRows=['计算机技术','机械工程','电子信息','软件工程','机械','控制工程']
+for(const html of editions) {
+ const article=html.match(/<article class="letter"[\s\S]*?<\/article>/)[0]
+ for(const [id,...fragments] of currentChecks) {
+   const section=article.split('id="note-'+id+'"')[1].split('</section>')[0]
+   for(const text of fragments)assert.ok(section.includes(text),id+' '+text)
+ }
+ const jobTable=article.split('class="jobsFig"')[1].split('</figure>')[0]
+ const fields=Array.from(jobTable.matchAll(/<tr><th>([^<]+)<\/th><td>(\d+) 个<\/td><td>(\d+) 人<\/td><td>(\d+) 人<\/td><\/tr>/g),m=>[m[1],+m[2],+m[3],+m[4]])
+ const expected=data('jobs').filter(j=>jobRows.includes(j.name)).map(j=>[j.name,j.positions,j.people,j.management])
+ assert.equal(fields.length,jobRows.length)
+ assert.deepEqual(fields,expected)
+}
+for(const term of ['12.5%','临港 43 人','校级硕士推免公示','362 人','1 月 16 日','六级 425 分'])assert.ok(report.includes(term),term)
+console.log('各版本招生口径、校历节点、复试权重与六项杭州岗位样本已核对')
 for(const key of ['soft','chips','risks','computing','zjusoft']){
  assert.ok(report.includes(read('content/'+key+'.md').trim()))
  for(const h of editions)assert.ok(h.includes('id="note-'+key+'"'))
