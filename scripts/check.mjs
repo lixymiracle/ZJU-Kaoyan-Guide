@@ -129,7 +129,7 @@ for (const y of sj) {
 }
 assert.equal(read(base+'sjtu-control.csv').split(/\r?\n/).length,1+sj.reduce((n,y)=>n+y.rows.length,0))
 assert.ok(editions[2].includes(fs.readFileSync(base+'sjtu-control.csv').toString('base64')))
-for(const key of ['risks','schools','industry','soft','chips','computing','python']){
+for(const key of ['risks','schools','industry','soft','chips','computing']){
  const text=editions.map(h=>h.split('<section id="note-'+key+'"')[1]?.split('</section>')[0].replace(/<[^>]*>/g,''))
  assert.ok(text[0]?.length>400)
  assert.equal(new Set(text).size,1,key)
@@ -287,12 +287,36 @@ for(const file of lessons){
  assert.ok(editions[2].includes(fs.readFileSync(base+file).toString('base64')),file)
 }
 assert.doesNotMatch(report,/\{\{python-study\}\}/)
-for(const html of editions){
+const fieldKeys=['all','basics','mechanical','control','computing','finance','ic']
+assert.deepEqual(study.fields.map(f=>f.key),fieldKeys)
+assert.deepEqual(study.fields.flatMap(f=>f.routes||[]).sort(),[...topIds].sort())
+for(const f of study.fields.slice(1)){
+ assert.ok(f.name&&f.tip&&f.third&&f.fourth)
+ assert.ok(f.projects.length&&f.projects.every(k=>keys.includes(k)),f.key)
+ assert.ok(f.exercises.length&&f.exercises.every(n=>lessons.some(file=>file.startsWith(n+'_'))),f.key)
+ for(const id of f.routes||[]){
+  const [exercise,steps]=study.routes[id]
+  assert.ok(f.exercises.includes(exercise)&&steps.every(k=>f.projects.includes(k)),f.key+' '+id)
+ }
+}
+for(const [i,html] of editions.entries()){
  const part=html.match(/<section id="note-python"[\s\S]*?<\/section>/)[0]
- assert.ok(part.includes(study.title)&&html.indexOf('id="note-python"')<html.indexOf('id="note-plan"'))
+ const forward=i===2
+ assert.ok(html.indexOf('id="note-python"')<html.indexOf('id="note-plan"'))
+ const top=html.match(/<section id="note-top10"[\s\S]*?<\/section>/)[0]
+ assert.deepEqual(Array.from(top.matchAll(/class="studyLink" href="([^"]+)"/g),m=>m[1]),topIds.map(id=>(forward?'#py-route-':'#/python/route/')+id))
+ if(!forward){
+  assert.match(html,/<nav[^>]*>[\s\S]*?href="#\/python"[^>]*>Python 试学/)
+  assert.ok(part.includes('href="#/python"')&&part.includes('href="#/python/routes"')&&part.includes(study.bundle))
+  assert.doesNotMatch(part,/pyProject|pyStudy|pyRoutes/)
+  continue
+ }
+ assert.match(part,/<details class="pyFold" id="py-fold">/)
+ assert.deepEqual(Array.from(part.matchAll(/data-field="([^"]+)"/g),m=>m[1]),fieldKeys)
+ assert.deepEqual(Array.from(part.matchAll(/id="py-route-([^"]+)"/g),m=>m[1]),topIds)
  assert.deepEqual(Array.from(part.matchAll(/data-project-key="([^"]+)"/g),m=>m[1]),keys)
  assert.deepEqual(Array.from(part.matchAll(/data-route-id="([^"]+)"/g),m=>m[1]),topIds)
- assert.deepEqual(Array.from(part.matchAll(/download="([^"]+)"/g),m=>m[1]),lessons)
+ assert.deepEqual([...new Set(Array.from(part.matchAll(/download="([^"]+)"/g),m=>m[1]))],lessons)
  assert.ok(part.includes(fs.readFileSync('src/cruise.png').toString('base64')))
  for(const p of study.projects){
   for(const url of [p.url,p.example]){
@@ -303,4 +327,4 @@ for(const html of editions){
  }
  for(const [,,task] of Object.values(study.routes))assert.ok(part.includes(task))
 }
-console.log('Python 试学 · 7 个 GitHub 项目、4 份原创练习、10 条学习路线和离线下载校验通过')
+console.log('Python 试学 · 独立导航、6 个筛选方向、7 个 GitHub 项目、4 份原创练习、10 条学习路线和离线下载校验通过')

@@ -38,7 +38,7 @@ const number=n=>String(n).padStart(2,'0')
     <colgroup><col/><col/><col/><col/></colgroup>
     <thead><tr><th scope="col">顺序</th><th scope="col">院校、所在城市与专业</th><th scope="col">2027 统考参考</th><th scope="col">推荐理由与取舍</th></tr></thead>
     <tbody>
-      <tr v-for="(r,i) in ranked" :key="r.id" :data-pick="r.id">
+      <tr v-for="(r,i) in ranked" :key="r.id" :data-pick="r.id" :id="'pick-'+r.id">
         <td class="place"><span>{{number(i+1)}}</span></td>
         <th scope="row">
           <a :href="'#/project/'+r.id">{{r.school}}</a><span class="schoolCity">{{r.city}}</span>
@@ -51,7 +51,7 @@ const number=n=>String(n).padStart(2,'0')
           <b>{{r.plan}}</b><small>{{r.scope}}</small>
           <span class="rankRisk" :data-level="r.level">难度 {{r.range||r.level}} 星{{r.provisional?'*':''}}</span>
         </td>
-        <td class="reason">{{r.reason}}</td>
+        <td class="reason">{{r.reason}}<a class="studyLink" :href="'#/python/route/'+r.id" :aria-label="r.short+'的对应学习路线'">对应学习路线 <span aria-hidden="true">→</span></a></td>
       </tr>
     </tbody>
   </table>
@@ -105,6 +105,10 @@ const number=n=>String(n).padStart(2,'0')
 .letter .tenList small,.tenList .rankRisk{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:3px}
 .letter .tenList .count b{font-size:15px;font-weight:600}
 .tenList .planYear{display:none}
+.tenList tr[id]{scroll-margin-top:90px}
+.letter .tenList .studyLink{display:block;width:max-content;margin-top:4px;font-size:13px;border:0}
+.letter .tenList .studyLink:hover{text-decoration:underline;text-underline-offset:3px}
+@media print{.tenList .studyLink{display:none!important}}
 .tenList .rankRisk[data-level="5"]{color:var(--copper)}
 .tenList .rankRisk[data-level="3"]{color:var(--blue)}
 .letter .goalsTable th:first-child{width:20%}

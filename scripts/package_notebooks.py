@@ -45,7 +45,7 @@ for e in data["exercises"]:
 readme += """
 02 优先读取随包的 top10-history.csv，缺少文件时用内置快照。表中缺失值保留为空。
 03 和 04 是简化仿真。01 的温度分界为假设值。所有参数仅用于教学。
-外部教材与方向路线见 https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/python
+外部教材与方向路线见 https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python
 """
 contents = {"README.md": readme.encode("utf-8"), "requirements.txt": b"jupyterlab\npandas\nmatplotlib\n"}
 for file in ["top10-history.csv"] + [e["file"] for e in data["exercises"]]:

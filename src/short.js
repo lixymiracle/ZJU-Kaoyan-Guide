@@ -1,6 +1,11 @@
 import {createApp} from 'vue'
 import ScorePlot from './ScorePlot.vue'
-// The article itself is already in the HTML. Only enhance the chart.
+import PythonStudy from './PythonStudy.vue'
+// Keep the pre-rendered materials and data URLs available even when scripts are blocked.
+const reader=document.getElementById('py-reader')
+const downloads=Object.fromEntries([...reader.querySelectorAll('a[download]')].map(a=>[a.download,a.href]))
+const cruise=reader.querySelector('.pyPlot img').src
+createApp(PythonStudy,{portable:true,cruise,downloads}).mount(reader)
 createApp(ScorePlot).mount('#plot')
 const list=document.querySelector('.shortList')
 list.addEventListener('click',e=>{if(e.target.closest('a,button'))list.open=false})

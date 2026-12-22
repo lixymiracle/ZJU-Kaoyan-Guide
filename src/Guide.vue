@@ -5,6 +5,8 @@ import {programs,fields,year,years,exam,fee,plan,blank,chapters,files,match,scho
 import Figure from './Figure.vue'
 import Admission from './Admission.vue'
 import Advice from './Advice.vue'
+import PythonStudy from './PythonStudy.vue'
+import cruise from './cruise.png'
 import './styles.css'
 import './reading.css'
 import './ratings.css'
@@ -12,7 +14,7 @@ import {rating,ratingText,dimensions} from './ratings'
 const route=ref('home'),path=ref(''),night=ref(false),menu=ref(false),searching=ref(false),q=ref(''),query=ref(''),searchInput=ref(),detail=ref(false),notice=ref(''),mobileNav=ref(false),top=ref(false),toc=ref(0)
 const basket=ref([]),track=ref([]),fav=ref([]),bookOnly=ref(false),sort=ref('默认顺序'),showFilters=ref(false)
 const selected=computed(()=>basket.value.map(byId).filter(Boolean)), project=computed(()=>byId(path.value)), current=computed(()=>chapters.find(x=>x.id===path.value)||chapters[0])
-const nav=[['home','择校建议'],['report','分章阅读'],['library','院校库'],['compare','项目对比'],['data','数据图表']]
+const nav=[['home','择校建议'],['report','分章阅读'],['library','院校库'],['compare','项目对比'],['data','数据图表'],['python','Python 试学']]
 const schoolCount=industry=>new Set(programs.filter(p=>p.school!=='中科院'&&!!p.industry===industry).map(p=>p.school)).size
 const casCounts=['北京','上海','深圳'].map(city=>city+' '+new Set(programs.filter(p=>p.school==='中科院'&&p.city.startsWith(city)).map(p=>p.dept)).size+' 家').join('、')
 const sources=computed(()=>[...new Map(programs.flatMap(p=>p.links.map(l=>[l[1],{name:p.school+' · '+l[0],url:l[1]}]))).values()])
@@ -61,10 +63,17 @@ function sync(){
  if(route.value==='project'&&!project.value)route.value='library'
  if(route.value==='library'&&p){reset();filters.value.field=decodeURIComponent(p)}
  if(route.value==='compare'&&p){let a=[...new Set(p.split(',').filter(byId))].slice(0,5);if(a.length){basket.value=a;save('compare',a);history.replaceState(null,'','#/compare')}}
- document.documentElement.classList.toggle('is-reading',route.value==='home'||route.value==='report')
+ document.documentElement.classList.toggle('is-reading',['home','report','python'].includes(route.value))
  if(route.value==='report')save('last',current.value.id)
  document.title=(route.value==='report'?current.value.title:route.value==='project'?title(project.value):route.value==='home'?'给浙大车辆同学的考研建议':nav.find(v=>v[0]===r)?.[1]||'资料下载')+' · 考研笔记'
  nextTick(()=>{
+  if(route.value==='python')return
+  const pick=route.value==='home'&&p==='top10'&&which?document.getElementById('pick-'+which):null
+  if(pick){
+    pick.scrollIntoView({block:'center'})
+    pick.querySelector('.studyLink')?.focus({preventScroll:true})
+    return
+  }
   const el=route.value==='home'&&path.value?document.getElementById('note-'+path.value):null
   const detailEl=route.value==='home'&&p==='difficulty'&&which?document.getElementById('rating-'+which):null
   if(detailEl){
@@ -90,12 +99,13 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 <header class="header">
  <div class="wrap headerInner">
   <a class="brand" href="#/home" @click="close();if(route==='home')windowScroll()"><BookOpen :size="21"/>考研笔记</a>
-  <nav :class="{menu}"><a v-for="[key,t] in nav" :href="key==='report'?'#/report/01':'#/'+key" :class="{active:route===key||key==='library'&&route==='project'}" @click="close();if(key==='home'&&route===key)windowScroll()">{{t}} <span v-if="key==='compare'&&basket.length">{{basket.length}}</span></a><a class="mobile" href="#/files" @click="close">资料下载</a></nav>
-  <div class="tools"><button class="search" @click="search" aria-label="全站搜索"><Search :size="17"/><span>搜索</span><kbd>⌘ K</kbd></button><button class="icon" @click="night=!night" :title="night?'切换浅色':'切换深色'" aria-label="切换主题"><Sun v-if="night"/><Moon v-else/></button><i></i><a href="#/files" class="down" aria-label="资料下载" :class="{here:route==='files'}"><Download :size="17"/>资料下载</a><button class="icon mobile" @click="menu=!menu" aria-label="导航菜单"><X v-if="menu"/><Menu v-else/></button></div>
+  <nav id="guide-nav" :class="{menu}" aria-label="网站导航"><a v-for="[key,t] in nav" :href="key==='report'?'#/report/01':'#/'+key" :class="{active:route===key||key==='library'&&route==='project'}" :aria-current="route===key?'page':undefined" @click="close();if(['home','python'].includes(key)&&route===key)windowScroll()">{{t}} <span v-if="key==='compare'&&basket.length">{{basket.length}}</span></a><a class="mobile" href="#/files" @click="close">资料下载</a></nav>
+  <div class="tools"><button class="search" @click="search" aria-label="全站搜索"><Search :size="17"/><span>搜索</span><kbd>⌘ K</kbd></button><button class="icon" @click="night=!night" :title="night?'切换浅色':'切换深色'" aria-label="切换主题"><Sun v-if="night"/><Moon v-else/></button><i></i><a href="#/files" class="down" aria-label="资料下载" :class="{here:route==='files'}"><Download :size="17"/>资料下载</a><button class="icon mobile" @click="menu=!menu" aria-label="导航菜单" :aria-expanded="menu" aria-controls="guide-nav"><X v-if="menu"/><Menu v-else/></button></div>
  </div>
 </header>
 <main>
 <Advice v-if="route==='home'" :path="path"/>
+<PythonStudy v-if="route==='python'" :cruise="cruise"/>
 
 
 <div v-if="route==='library'" class="wrap inner">

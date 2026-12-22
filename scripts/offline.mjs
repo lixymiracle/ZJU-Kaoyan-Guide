@@ -1,4 +1,6 @@
-import { build } from 'vite'
+import { build,createServer } from 'vite'
+import { h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import vue from '@vitejs/plugin-vue'
 import fs from 'node:fs'
 const { output }=(await build({define:{"process.env.NODE_ENV":JSON.stringify("production")},configFile:false,publicDir:false,plugins:[vue()],build:{write:false,lib:{entry:'src/local.js',formats:['iife'],name:'LocalGuide'},cssCodeSplit:false,rollupOptions:{output:{inlineDynamicImports:true}}}}))[0]
@@ -52,7 +54,23 @@ const refs=[
  ['浙江省考专业参考目录','https://webs.nuist.edu.cn/_s98/2026/1216/c5510a304799/page.psp']
 ]
 const footnotes=refs.map(([label,link])=>'<a href="'+link+'" target="_blank" rel="noopener">'+label+' ↗</a>').join('　')
+// Render the same study view into the standalone article, including a script-free fallback.
+async function studySection(){
+ const server=await createServer({configFile:false,publicDir:false,plugins:[vue()],server:{middlewareMode:true,ws:false,hmr:false,watch:null}})
+ try{
+   const {default:Study}=await server.ssrLoadModule('/src/PythonStudy.vue')
+   const cruise='data:image/png;base64,'+fs.readFileSync('src/cruise.png').toString('base64')
+   const studyHTML=await renderToString(h(Study,{portable:true,cruise}))
+   return '<details class="pyFold" id="py-fold"><summary>Python 试学 · 7 个项目、4 份练习和 Top 10 路线</summary><div id="py-reader">'+studyHTML+'</div></details>'
+ }finally{await server.close()}
+}
+const folded=await studySection()
 const article=shell.match(/<main>[\s\S]+?<\/main>/)[0]
+ .replace(/<div class="pyEntry">[\s\S]*?<\/div>/,()=>folded)
+ .replaceAll('#/python/route/','#py-route-')
+ .replaceAll('#/python/weeks','#py-weeks')
+ .replaceAll('#/python','#note-python')
+ .replace('Python 试学 →','Python 试学 ↓')
  .replace(/<div class="noteLinks">[\s\S]*?<\/div>/,'<div class="noteLinks"><button data-print>打印或另存为 PDF</button></div>')
  .replace('<button>打印这篇建议</button>','<button data-print>打印这篇建议</button>')
  .replace(/　<a class="shortDownload"[^>]+>[^<]+<\/a>/,'')
@@ -68,7 +86,7 @@ const article=shell.match(/<main>[\s\S]+?<\/main>/)[0]
  .replace(/<figure class="scorePlot">[\s\S]*?<\/figure>/,m=>'<div id="plot">'+m+'</div>')
 if(article.includes('href="#/')||article.includes('./downloads/')||!article.includes('id="plot"'))throw Error('Portable article contains unresolved references')
 const portable='<!doctype html><html lang="zh-CN" class="is-reading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给浙大车辆同学的考研建议</title><link rel="icon" href="'+logo+'"><style>'+css+
-  '.noteRail{top:40px}.letter section{scroll-margin-top:26px}.noteEnd a{display:inline-block} @media(max-width:660px){.adviceLayout{padding-top:21px}}</style><noscript><style>button[data-print],.plotFilter,.plotExtras,.tryScores{display:none}</style></noscript></head><body>'+article+'<script>'+enhance+'</script></body></html>'
+  '.noteRail{top:40px}.letter section{scroll-margin-top:26px}.noteEnd a{display:inline-block} @media(max-width:660px){.adviceLayout{padding-top:21px}}</style><noscript><style>button[data-print],.plotFilter,.plotExtras,.tryScores,.pyFilters{display:none!important}</style></noscript></head><body>'+article+'<script>'+enhance+'</script></body></html>'
 for(const folder of ['preview',out]) fs.writeFileSync(folder+'/advice.html',portable)
 console.log('Portable HTML:',Math.ceil(Buffer.byteLength(portable)/1024),'KiB')
 

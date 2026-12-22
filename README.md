@@ -29,8 +29,10 @@
 
 ## Python 试学
 
-[首页第 15 节](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/python)　·　[下载四份练习与数据](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/python-starter.zip)　·　[转发版对应章节](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html#note-python)
+[Python 试学](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python)　·　[Top 10 学习路线](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/routes)　·　[下载四份练习与数据](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/python-starter.zip)　·　[转发版对应章节](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html#note-python)
 
+- 从顶部「Python 试学」进入，按编程基础、机械与机器人、自动控制、计算机与 AI、金融科技、集成电路筛选。前两周共用基础练习，后两周按方向调整。首页第 15 节保留简短入口。
+- 点击首页 Top 10 的「对应学习路线」会直接定位并高亮该项，点击路线中的学校可回到推荐理由。转发版默认折叠，点击路线会自动展开。禁用脚本时可以手动展开并下载全部练习。
 - 零基础先做 [01 车辆行驶日志](site/public/downloads/01_vehicle_basics.ipynb)，再做 [02 三年入围成绩](site/public/downloads/02_admission_analysis.ipynb)。比较机械与控制时，分别试 [03 二连杆机械臂](site/public/downloads/03_robot_arm.ipynb) 与 [04 上坡定速巡航](site/public/downloads/04_cruise_control.ipynb)。
 - 每份含两道自检题和参考答案。02 优先读取同目录下的三年分数 CSV，单独使用时读取内置快照。练习包附 Windows、macOS 与 Linux 的安装步骤。已安装依赖后可以离线运行。
 - 按 Top 10 顺序选一条路线，在 7 个 GitHub 项目中挑有用的章节，按四周 28–36 小时试学。外部教程链接需要联网。备考时间表移到首页第 16 节。长文与 PDF 在第十章。
@@ -105,7 +107,7 @@ GitHub Pages 使用 GitHub Actions 构建。每次推送到 `main`，工作流�
 | `src/Schools.vue` | 7 所高校与 12 家院所方向对比，按院校库项目编号关联专业课和计划 |
 | `data/placement.json` | 上交机械匿名汇总。dest 顺序为校本部、临港、转 02、未拟录。分布数组顺序为人数、最低、下四分位、中位、上四分位、最高 |
 | `data/jobs.json` | 按专业汇总的职位数、招录人数和综合管理人数 |
-| `data/python.json`、`src/PythonStudy.vue`、`scripts/pythonStudy.mjs` | 首页、转发版和第十章共用的项目、练习、Top 10 路线与四周计划 |
+| `data/python.json`、`src/PythonStudy.vue`、`scripts/pythonStudy.mjs` | 独立试学页、转发版和第十章共用项目、练习和 Top 10 路线。方向筛选由 fields 关联项目、练习和排名 id |
 | `data/files.json`、`site/public/downloads/` | 下载清单与附件 |
 | `src/base.js` | 数据访问、检索、格式化及本地偏好 |
 | `src/Guide.vue`、`Figure.vue`、`Admission.vue` | 路由与阅读、通用图表、上交分布 |
