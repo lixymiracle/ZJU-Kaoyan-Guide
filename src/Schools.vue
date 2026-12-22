@@ -15,7 +15,7 @@ const rows = [
     groups: [
       [option('m-zju-v', '能源动力 01'), option('m-zju-me', '机械学院机械')],
       [option('m-zju-c', '控制学院专硕'), option('m-zju-pi-ctrl', '工程师学院控制')],
-      [option('c-zju-ee', '信电学院电子信息'), option('c-zju-cs', '计算机技术')]
+      [option('c-zju-ic-02','集电先进制造'), option('c-zju-ee', '信电学院电子信息'), option('c-zju-cs', '计算机技术')]
     ],
     tip: '能源动力 01 由四个研究所共享。只想进车辆所，先查分组名额。选工程师学院要核实驻企地点。'
   },
@@ -24,7 +24,7 @@ const rows = [
     groups: [
       [option('m-sjtu-m', '机械专硕 01–03'), option('m-sjtu-me-ac', '机械工程学硕')],
       [option('m-sjtu-c', '控制 01 校本部'), option('m-sjtu-c-nb', '控制 04 宁波')],
-      [option('c-sjtu-ee', '电子与通信 02'), option('c-sjtu-cs', '计算机与大数据')]
+      [option('c-sjtu-ic-07','集成电路工程 07'), option('c-sjtu-ee', '电子与通信 02'), option('c-sjtu-cs', '计算机与大数据')]
     ],
     tip: '机械专硕 88 人含考 801 的 03，01 和 02 考 813。控制专硕 01、04 分开报名。计算机与大数据方向名额待核。'
   },
@@ -69,7 +69,7 @@ const rows = [
     groups: [
       [option('m-pku-amr', '先进制造与机器人学院机械'), option('m-pku-mech', '力学与工程科学学院机械')],
       [option('m-pku-robot', '智能科学与技术', true)],
-      [option('c-pku-cs','计算机学硕 · 北京',true),option('c-pku-sz-cs','计算机学硕 · 深圳')]
+      [option('c-pku-cs','计算机学硕 · 北京',true),option('c-pku-sz-cs','计算机学硕 · 深圳'),option('c-pku-ss-ic','软微 · 集成电路'),option('c-pku-ss-fin','软微 · 金融科技')]
     ],
     tip: '两个学院的机械专硕都不区分研究方向，考英一数二和 408。计算机学硕考英一数一和 408，北京和深圳分别招生。'
   },
@@ -77,6 +77,11 @@ const rows = [
     name: '电工所', affiliation: '中科院 · 北京',
     groups: [[], [], [option('m-cas-iee','电气工程专硕',true),option('m-cas-iee-ac','电力电子与电力传动学硕',true)]],
     tip: '专硕覆盖电气工程全领域，学硕下设电动汽车和车用能源方向。两者都考电路原理，报名前查车用团队名额。'
+  },
+  {
+    name: '微电子所', affiliation: '中科院 · 北京',
+    groups: [[],[],[option('c-cas-ime','集成电路工程')]],
+    tip: '只看 085403 领域的预计统考名额，不能用全所或全部专硕计划代替。先核对工艺、装备和设计团队分别做什么。'
   },
   {
     name: '力学所', affiliation: '中科院 · 北京',
@@ -149,7 +154,7 @@ const rest = rows.filter(r=>!r.affiliation).map(r=>({
 
 <template>
 <section id="note-schools">
-  <h2><span>06</span>清北华五与中科院，怎么选方向？</h2>
+  <h2><span>08</span>清北华五与中科院，怎么选方向？</h2>
   <p><strong>先看你想做机器人的哪一部分。</strong>设计关节和传动，先试浙大 832、上交 813。想让电机按给定轨迹运动，先试中科大 845、上交 816。想让机器人识别物体、规划动作，再看复旦和北大考 408 的方向。北大两个机械专硕也要考 408。</p>
   <h3>想做新能源汽车电驱动，看看北京电工所</h3>
   <p>喜欢研究电机如何输出扭矩、逆变器如何供电，可以从电气工程入手。喜欢研究车速如何稳定、车辆如何跟踪轨迹，先看控制工程。两类岗位会一起做项目，考研要准备的专业课却不同。</p>
@@ -163,9 +168,9 @@ const rest = rows.filter(r=>!r.affiliation).map(r=>({
   <p>学硕 02 研究电气驱动与电动汽车，03 研究车用能源系统及控制。专硕也有机会做汽车课题，先确认导师是否接收统考生。两项都按<strong>五星冲刺</strong>准备，名额少，电路分析也要另外补。</p>
   <p class="sourceLine">两专业 2025 年复试线均为 335 分，2026 年均为 351 分。2026 年拟录公示只区分学硕、专硕，无法据此拆出两个专业的录取分布。<a href="https://admission.ucas.ac.cn/info/ZhaoshengDanweiDetail/9e780c52-baf5-4020-b453-bc4510579559/8014812027" target="_blank" rel="noopener">招生目录 ↗</a>　<a href="https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80148" target="_blank" rel="noopener">复试线 ↗</a>　<a href="https://iee.cas.cn/yjsjy/sszs/202604/P020260414577965495351.pdf" target="_blank" rel="noopener">拟录公示 ↗</a></p>
   <figure class="schoolMatrix">
-    <figcaption>7 所高校与 11 家院所的代表方向与 2027 年统考人数参考</figcaption>
+    <figcaption>7 所高校与 12 家院所的代表方向与 2027 年统考人数参考</figcaption>
     <p class="sourceLine">按研究兴趣分栏，同一栏可能包含不同招生专业。数字依次为专业课代码和计划人数。“共”表示多个方向或项目合计，“约”通常按总计划减推免人数估算，软件所扣除异地代招。横线仅表示本表未选列。计划人数与实际录取数可能有差异。</p>
-    <table aria-label="7 所高校与 11 家院所的报考方向、专业课、统考计划和选择建议">
+    <table aria-label="7 所高校与 12 家院所的报考方向、专业课、统考计划和选择建议">
       <thead><tr>
         <th scope="col">招生单位</th>
         <th v-for="field in fields" :key="field" scope="col">{{field}}</th>

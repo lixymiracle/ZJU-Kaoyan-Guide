@@ -810,7 +810,7 @@
         "count": 24,
         "minimum": 380,
         "maximum": 431,
-        "median": 409.0,
+        "median": 409,
         "info": "专硕共用线，原报 21 入围 69 人。按最终去向计，含转入 0 人。另有 30 人转出。",
         "link": "https://www.seiee.sjtu.edu.cn/via/yjspy_zsgz_sszs/9913.html",
         "links": [
@@ -830,7 +830,7 @@
         "count": 24,
         "minimum": 366,
         "maximum": 420,
-        "median": 388.0,
+        "median": 388,
         "info": "专硕共用线，原报 21 入围 61 人。按最终去向计，含转入 0 人。另有 26 人转出。",
         "link": "https://www.seiee.sjtu.edu.cn/via/yjspy_zsgz_sszs/11778.html",
         "links": [
@@ -1030,7 +1030,7 @@
         "count": 8,
         "minimum": 350,
         "maximum": 403,
-        "median": 386.0,
+        "median": 386,
         "info": "专硕共用线，原报 22 入围 8 人。按最终去向计，含转入 0 人。",
         "link": "https://www.seiee.sjtu.edu.cn/via/yjspy_zsgz_sszs/11778.html",
         "links": [
@@ -1210,7 +1210,7 @@
         "count": 40,
         "minimum": 352,
         "maximum": 410,
-        "median": 373.0,
+        "median": 373,
         "info": "专硕共用线，原报 24 入围 25 人。按最终去向计，含转入 20 人。",
         "link": "https://www.seiee.sjtu.edu.cn/via/yjspy_zsgz_sszs/9913.html",
         "links": [
@@ -1410,7 +1410,7 @@
         "count": 6,
         "minimum": 352,
         "maximum": 407,
-        "median": 376.0,
+        "median": 376,
         "info": "专硕共用线，原报 26 入围 6 人。按最终去向计，含转入 0 人。",
         "link": "https://www.seiee.sjtu.edu.cn/via/yjspy_zsgz_sszs/9913.html",
         "links": [
@@ -2917,94 +2917,195 @@
     "aliases": " 浙大工师 工程师学院计算机"
   },
   {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": 7.5,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": null,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "01 微纳与 02 制造同考 879 并组复试，计划 9＋38 人。合组 61 人入围，入围初试最低 373、中位 393、最高 430。两处引用同一名单，不能拆分或重复相加。2027 年改卷并分方向划线。",
+        "link": "https://ic.zju.edu.cn/_upload/article/files/db/d6/1fde8f67433fbfd26bcc6e280605/fad585bf-1b3f-4018-97a2-017a9e496f59.pdf",
+        "links": [
+          [
+            "合组入围名单",
+            "https://ic.zju.edu.cn/_upload/article/files/db/d6/1fde8f67433fbfd26bcc6e280605/fad585bf-1b3f-4018-97a2-017a9e496f59.pdf"
+          ],
+          [
+            "复试安排",
+            "https://ic.zju.edu.cn/2026/0321/c54013a3142986/page.htm"
+          ],
+          [
+            "改考公告",
+            "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
+          ]
+        ]
+      }
+    ],
     "id": "c-zju-ic-01",
     "school": "浙大",
     "dept": "集成电路学院",
     "name": "01 微纳电子前沿",
     "city": "杭州",
-    "field": "集成电路",
-    "code": "085400",
     "exam": "842",
     "subject": "信号系统与数字电路",
-    "math": 1,
-    "en": 1,
     "quota": 4,
-    "scope": "计划",
-    "fee": 7.5,
-    "years": null,
     "retest": "按研究方向面试或面试加笔试，考集成电路基础和英语",
-    "notes": "本方向仅4个统考名额，偏微纳器件研究。学院三个方向合计43人，分方向报名、划线、复试和录取，培养及住宿在杭州萧山水博园区。",
+    "notes": "适合愿意深学器件、材料与物理的同学，统考仅 4 人。原考 879 半导体物理，2027 年改考 842，复试和课题仍需器件基础。2027 年按方向报考、划线、复试和录取，杭州萧山水博园区培养。",
     "links": [
       [
         "校统考目录",
         "https://yjsy.zju.edu.cn/open/zsss/ZsssTksList?zsnf=2027"
       ],
       [
-        "分院表转载",
-        "https://sc.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+        "目录转录",
+        "https://didi.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+      ],
+      [
+        "改考公告",
+        "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
+      ],
+      [
+        "研究方向",
+        "https://ic.zju.edu.cn/2026/0527/c54024a3166915/page.htm"
       ]
     ],
-    "history": []
+    "aliases": "微电子 半导体物理 微纳器件",
+    "bridge": "从卷积、变换与时序逻辑开始。考制造还要了解工艺流程、良率和设备控制，考设计则要补硬件描述语言与仿真。"
   },
   {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": 7.5,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": null,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "01 微纳与 02 制造同考 879 并组复试，计划 9＋38 人。合组 61 人入围，入围初试最低 373、中位 393、最高 430。两处引用同一名单，不能拆分或重复相加。2027 年改卷并分方向划线。",
+        "link": "https://ic.zju.edu.cn/_upload/article/files/db/d6/1fde8f67433fbfd26bcc6e280605/fad585bf-1b3f-4018-97a2-017a9e496f59.pdf",
+        "links": [
+          [
+            "合组入围名单",
+            "https://ic.zju.edu.cn/_upload/article/files/db/d6/1fde8f67433fbfd26bcc6e280605/fad585bf-1b3f-4018-97a2-017a9e496f59.pdf"
+          ],
+          [
+            "复试安排",
+            "https://ic.zju.edu.cn/2026/0321/c54013a3142986/page.htm"
+          ],
+          [
+            "改考公告",
+            "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
+          ]
+        ]
+      }
+    ],
     "id": "c-zju-ic-02",
     "school": "浙大",
     "dept": "集成电路学院",
     "name": "02 集成电路先进制造技术",
     "city": "杭州",
-    "field": "集成电路",
-    "code": "085400",
     "exam": "842",
     "subject": "信号系统与数字电路",
-    "math": 1,
-    "en": 1,
     "quota": 26,
-    "scope": "计划",
-    "fee": 7.5,
-    "years": null,
     "retest": "按研究方向面试或面试加笔试，考集成电路基础和英语",
-    "notes": "本方向统考26人，适合对工艺和装备感兴趣的车辆学生。学院三个方向合计43人，分方向报名、划线、复试和录取，培养及住宿在杭州萧山水博园区。",
+    "notes": "学院欢迎机械类考生。可优先找光刻与量测装备、智能制造、测试或可靠性课题。方向也含工艺和器件，录取后未必能进设备组。原考 879，2027 年改考 842。2027 年按方向报考、划线、复试和录取，杭州萧山水博园区培养。",
     "links": [
       [
         "校统考目录",
         "https://yjsy.zju.edu.cn/open/zsss/ZsssTksList?zsnf=2027"
       ],
       [
-        "分院表转载",
-        "https://sc.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+        "目录转录",
+        "https://didi.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+      ],
+      [
+        "改考公告",
+        "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
+      ],
+      [
+        "研究方向",
+        "https://ic.zju.edu.cn/2026/0527/c54024a3166915/page.htm"
       ]
     ],
-    "history": []
+    "aliases": "微电子 半导体设备 光刻机 测试 可靠性",
+    "bridge": "从卷积、变换与时序逻辑开始。考制造还要了解工艺流程、良率和设备控制，考设计则要补硬件描述语言与仿真。"
   },
   {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": 7.5,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": null,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "设计单列，计划 17 人，22 人入围。入围初试最低 392、中位 408、最高 441。未按录取成绩或单列复试线填报。",
+        "link": "https://ic.zju.edu.cn/_upload/article/files/db/d6/1fde8f67433fbfd26bcc6e280605/6879fe04-32db-4130-924c-b6b219d08f4e.pdf",
+        "links": [
+          [
+            "设计入围名单",
+            "https://ic.zju.edu.cn/_upload/article/files/db/d6/1fde8f67433fbfd26bcc6e280605/6879fe04-32db-4130-924c-b6b219d08f4e.pdf"
+          ],
+          [
+            "复试安排",
+            "https://ic.zju.edu.cn/2026/0321/c54013a3142986/page.htm"
+          ]
+        ]
+      }
+    ],
     "id": "c-zju-ic-03",
     "school": "浙大",
     "dept": "集成电路学院",
     "name": "03 集成电路设计",
     "city": "杭州",
-    "field": "集成电路",
-    "code": "085400",
     "exam": "842",
     "subject": "信号系统与数字电路",
-    "math": 1,
-    "en": 1,
     "quota": 13,
-    "scope": "计划",
-    "fee": 7.5,
-    "years": null,
     "retest": "按研究方向面试或面试加笔试，考集成电路基础和英语",
-    "notes": "本方向统考13人，应当先试做数字系统设计与逻辑验证。学院三个方向合计43人，分方向报名、划线、复试和录取，培养及住宿在杭州萧山水博园区。",
+    "notes": "可关注数字电路设计、验证和设计自动化。先独立做一个数字模块，解释时序和测试覆盖率。模拟设计还需补器件与模拟电路。2027 年按方向报考、划线、复试和录取，杭州萧山水博园区培养。",
     "links": [
       [
         "校统考目录",
         "https://yjsy.zju.edu.cn/open/zsss/ZsssTksList?zsnf=2027"
       ],
       [
-        "分院表转载",
-        "https://sc.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+        "目录转录",
+        "https://didi.100xuexi.com/WebSpecF/EnrolDetail.aspx?id=245545"
+      ],
+      [
+        "改考公告",
+        "https://ic.zju.edu.cn/2026/0707/c54011a3186000/page.htm"
+      ],
+      [
+        "研究方向",
+        "https://ic.zju.edu.cn/2026/0527/c54024a3166915/page.htm"
       ]
     ],
-    "history": []
+    "aliases": "微电子 芯片设计 IC EDA",
+    "bridge": "从卷积、变换与时序逻辑开始。考制造还要了解工艺流程、良率和设备控制，考设计则要补硬件描述语言与仿真。"
   },
   {
     "id": "c-sjtu-cs",
@@ -5941,5 +6042,1084 @@
     "history": [],
     "bridge": "先做轮系、传动和零件强度题，核对本校考纲中的设计计算与作图要求。",
     "id": "x-buaa-17"
+  },
+  {
+    "id": "c-pku-ss-se",
+    "school": "北大",
+    "dept": "软件与微电子学院",
+    "name": "01 软件工程",
+    "city": "北京",
+    "field": "软件工程",
+    "code": "085400",
+    "exam": "408",
+    "subject": "计算机学科专业基础",
+    "math": 1,
+    "en": 1,
+    "quota": 81,
+    "scope": "差额估算",
+    "countScope": "原计划差额",
+    "fee": 9,
+    "years": 3,
+    "retest": "2026 年细则转录显示，综合面试为主，初试占 60%，复试占 40%。2028 年以新细则为准。",
+    "notes": "90 人减拟推免 9 人，含为未来技术学院成像科学中心代招的 6 名统考生。01、02 统一划线排名，按原计划合计 216 人，含 6 人代招。学院 583 人中拟推免 255 人，校推免公示列 221 人且未分方向，暂按学院原计划列示。大兴校区上课，首年协助安排住宿，次年起申请，住宿费自理。",
+    "links": [
+      [
+        "学院分方向计划",
+        "https://ss.pku.edu.cn/zsxx/zstz/56b3c3a23adf41d493db0e9f9bb91647.htm"
+      ],
+      [
+        "2027 校目录",
+        "https://admission.pku.edu.cn/zsxx/sszs/zyml/2027/yx/zsml_ss_yx_00017.pdf"
+      ],
+      [
+        "推免公示（未分方向）",
+        "https://admission.pku.edu.cn/docs/20261020165327499114.pdf#page=6"
+      ],
+      [
+        "学费第 11 页",
+        "https://admission.pku.edu.cn/docs/20261008162609970607.pdf#page=11"
+      ],
+      [
+        "培养方案",
+        "https://ss.pku.edu.cn/jxxm/pytx/1ae5c3f47c4642f482661763b183a1a3.htm"
+      ],
+      [
+        "2026 复试细则转录",
+        "https://www.yeyulingfeng.com/562579.html"
+      ]
+    ],
+    "history": [
+      {
+        "year": 2024,
+        "line": 380,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年 408 组含软件工程、人工智能、大数据技术与工程、网络与信息安全和新兴交叉学科，共用一条线。分方向拟录人数和成绩分布未核。",
+        "link": "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html",
+        "links": [
+          [
+            "2024 年院线转录",
+            "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html"
+          ],
+          [
+            "2024 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2024/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2025,
+        "line": 357,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 50/50/90/90。当年 408 组还含网络与信息安全、新兴交叉学科。2027 年仅 01、02 统一划线排名。分方向拟录人数和成绩分布未核。",
+        "link": "https://www.passkaoyan.com/fushiluqu/41.html",
+        "links": [
+          [
+            "2025 年院线转录",
+            "https://www.passkaoyan.com/fushiluqu/41.html"
+          ],
+          [
+            "2025 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2025/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2026,
+        "line": 378,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年 408 组还含网络与信息安全、新兴交叉学科。2027 年仅 01、02 统一划线排名。分方向拟录人数和成绩分布未核。",
+        "link": "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex",
+        "links": [
+          [
+            "2026 年院线转录",
+            "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex"
+          ],
+          [
+            "2026 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2026/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      }
+    ],
+    "aliases": "北大软微 北软 大兴 北大软微软件 北软软工",
+    "bridge": "想做车载软件、后端开发或银行信息科技，可以把车辆数据读取、存储、异常处理做成带自动测试的项目。"
+  },
+  {
+    "id": "c-pku-ss-ai",
+    "school": "北大",
+    "dept": "软件与微电子学院",
+    "name": "02 人工智能",
+    "city": "北京",
+    "field": "人工智能",
+    "code": "085400",
+    "exam": "408",
+    "subject": "计算机学科专业基础",
+    "math": 1,
+    "en": 1,
+    "quota": 135,
+    "scope": "计划",
+    "countScope": "原统考计划",
+    "fee": 9,
+    "years": 3,
+    "retest": "2026 年细则转录显示，综合面试为主，初试占 60%，复试占 40%。2028 年以新细则为准。",
+    "notes": "学院原计划 135 人，拟推免 0 人。01、02 统一划线排名，按原计划合计 216 人，含 6 人代招。学院 583 人中拟推免 255 人，校推免公示列 221 人且未分方向，暂按学院原计划列示。05 网络与信息安全、06 关键软件、07 高端芯片仅招推免。大兴校区上课，首年协助安排住宿，次年起申请，住宿费自理。",
+    "links": [
+      [
+        "学院分方向计划",
+        "https://ss.pku.edu.cn/zsxx/zstz/56b3c3a23adf41d493db0e9f9bb91647.htm"
+      ],
+      [
+        "2027 校目录",
+        "https://admission.pku.edu.cn/zsxx/sszs/zyml/2027/yx/zsml_ss_yx_00017.pdf"
+      ],
+      [
+        "推免公示（未分方向）",
+        "https://admission.pku.edu.cn/docs/20261020165327499114.pdf#page=6"
+      ],
+      [
+        "学费第 11 页",
+        "https://admission.pku.edu.cn/docs/20261008162609970607.pdf#page=11"
+      ],
+      [
+        "培养方案",
+        "https://ss.pku.edu.cn/jxxm/pytx/1ae5c3f47c4642f482661763b183a1a3.htm"
+      ],
+      [
+        "2026 复试细则转录",
+        "https://www.yeyulingfeng.com/562579.html"
+      ]
+    ],
+    "history": [
+      {
+        "year": 2024,
+        "line": 380,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年 408 组含软件工程、人工智能、大数据技术与工程、网络与信息安全和新兴交叉学科，共用一条线。分方向拟录人数和成绩分布未核。",
+        "link": "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html",
+        "links": [
+          [
+            "2024 年院线转录",
+            "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html"
+          ],
+          [
+            "2024 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2024/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2025,
+        "line": 357,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 50/50/90/90。当年 408 组还含网络与信息安全、新兴交叉学科。2027 年仅 01、02 统一划线排名。分方向拟录人数和成绩分布未核。",
+        "link": "https://www.passkaoyan.com/fushiluqu/41.html",
+        "links": [
+          [
+            "2025 年院线转录",
+            "https://www.passkaoyan.com/fushiluqu/41.html"
+          ],
+          [
+            "2025 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2025/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2026,
+        "line": 378,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年 408 组还含网络与信息安全、新兴交叉学科。2027 年仅 01、02 统一划线排名。分方向拟录人数和成绩分布未核。",
+        "link": "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex",
+        "links": [
+          [
+            "2026 年院线转录",
+            "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex"
+          ],
+          [
+            "2026 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2026/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      }
+    ],
+    "aliases": "北大软微 北软 大兴 北大软微人工智能 北大软微AI 北软AI",
+    "bridge": "先补数据结构、组成原理、操作系统和网络，再练模型评估。用故障识别案例解释数据划分、误报和漏报。"
+  },
+  {
+    "id": "c-pku-ss-ic",
+    "school": "北大",
+    "dept": "软件与微电子学院",
+    "name": "03 集成电路工程",
+    "city": "北京",
+    "field": "集成电路工程",
+    "code": "085400",
+    "exam": "803",
+    "subject": "电子信息基础",
+    "math": 1,
+    "en": 1,
+    "quota": 50,
+    "scope": "计划",
+    "countScope": "原统考计划",
+    "fee": 9,
+    "years": 3,
+    "retest": "2026 年细则转录显示，综合面试为主，初试占 60%，复试占 40%。2028 年以新细则为准。",
+    "notes": "03 拟推免 0 人，含集成电路设计与 EDA、智能系统集成、人工智能芯片。05 网络与信息安全、06 关键软件、07 高端芯片仅招推免。学院 583 人中拟推免 255 人，校推免公示列 221 人且未分方向，暂按学院原计划列示。大兴校区上课，首年协助安排住宿，次年起申请，住宿费自理。",
+    "links": [
+      [
+        "学院分方向计划",
+        "https://ss.pku.edu.cn/zsxx/zstz/56b3c3a23adf41d493db0e9f9bb91647.htm"
+      ],
+      [
+        "2027 校目录",
+        "https://admission.pku.edu.cn/zsxx/sszs/zyml/2027/yx/zsml_ss_yx_00017.pdf"
+      ],
+      [
+        "推免公示（未分方向）",
+        "https://admission.pku.edu.cn/docs/20261020165327499114.pdf#page=6"
+      ],
+      [
+        "学费第 11 页",
+        "https://admission.pku.edu.cn/docs/20261008162609970607.pdf#page=11"
+      ],
+      [
+        "培养方案",
+        "https://ss.pku.edu.cn/jxxm/pytx/1ae5c3f47c4642f482661763b183a1a3.htm"
+      ],
+      [
+        "2026 复试细则转录",
+        "https://www.yeyulingfeng.com/562579.html"
+      ],
+      [
+        "2027 学习书目",
+        "https://ss.pku.edu.cn/zsxx/zstz/6e2eae159754430c8fa1d24bff139759.htm"
+      ]
+    ],
+    "history": [
+      {
+        "year": 2024,
+        "line": 360,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年集成电路工程为 06，考 857 电子信息基础。2027 年为 03，考 803。分方向拟录人数和成绩分布未核。",
+        "link": "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html",
+        "links": [
+          [
+            "2024 年院线转录",
+            "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html"
+          ],
+          [
+            "2024 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2024/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2025,
+        "line": 350,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 50/50/90/90。当年集成电路工程为 05，考 828 电子信息基础。2027 年为 03，考 803。分方向拟录人数和成绩分布未核。",
+        "link": "https://www.passkaoyan.com/fushiluqu/41.html",
+        "links": [
+          [
+            "2025 年院线转录",
+            "https://www.passkaoyan.com/fushiluqu/41.html"
+          ],
+          [
+            "2025 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2025/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2026,
+        "line": 378,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年集成电路工程为 05，考 804 电子信息基础。2027 年为 03，考 803。分方向拟录人数和成绩分布未核。",
+        "link": "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex",
+        "links": [
+          [
+            "2026 年院线转录",
+            "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex"
+          ],
+          [
+            "2026 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2026/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      }
+    ],
+    "aliases": "北大软微 北软 大兴 北大软微集电 北大软微集成电路 北大软微芯片 北大软微IC 北大软微微电子",
+    "bridge": "学院学习书目列康华光《电子技术基础》（数字部分），范围不限于此。先用 Verilog 实现轮速计数器，再验证复位和边界条件。求职做数字芯片还需时序分析与仿真。"
+  },
+  {
+    "id": "c-pku-ss-fin",
+    "school": "北大",
+    "dept": "软件与微电子学院",
+    "name": "04 金融科技",
+    "city": "北京",
+    "field": "金融科技",
+    "code": "085400",
+    "exam": "831",
+    "subject": "经济学综合",
+    "math": 2,
+    "en": 1,
+    "quota": 62,
+    "scope": "差额估算",
+    "countScope": "原计划差额",
+    "fee": 9,
+    "years": 3,
+    "retest": "2026 年细则转录显示，综合面试为主，初试占 60%，复试占 40%。2028 年以新细则为准。",
+    "notes": "100 人减拟推免 38 人。学院 583 人中拟推免 255 人，校推免公示列 221 人且未分方向，暂按学院原计划列示。研究内容含金融信息服务、金融大数据、创新与创业投资管理。报考专业为 085400 电子信息，金融类岗位需逐项核实专业限制。大兴校区上课，首年协助安排住宿，次年起申请，住宿费自理。",
+    "links": [
+      [
+        "学院分方向计划",
+        "https://ss.pku.edu.cn/zsxx/zstz/56b3c3a23adf41d493db0e9f9bb91647.htm"
+      ],
+      [
+        "2027 校目录",
+        "https://admission.pku.edu.cn/zsxx/sszs/zyml/2027/yx/zsml_ss_yx_00017.pdf"
+      ],
+      [
+        "推免公示（未分方向）",
+        "https://admission.pku.edu.cn/docs/20261020165327499114.pdf#page=6"
+      ],
+      [
+        "学费第 11 页",
+        "https://admission.pku.edu.cn/docs/20261008162609970607.pdf#page=11"
+      ],
+      [
+        "培养方案",
+        "https://ss.pku.edu.cn/jxxm/pytx/1ae5c3f47c4642f482661763b183a1a3.htm"
+      ],
+      [
+        "2026 复试细则转录",
+        "https://www.yeyulingfeng.com/562579.html"
+      ],
+      [
+        "2027 学习书目",
+        "https://ss.pku.edu.cn/zsxx/zstz/6e2eae159754430c8fa1d24bff139759.htm"
+      ]
+    ],
+    "history": [
+      {
+        "year": 2024,
+        "line": 385,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年金融科技为 07，考 858 经济学综合。分方向拟录人数和成绩分布未核。",
+        "link": "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html",
+        "links": [
+          [
+            "2024 年院线转录",
+            "https://jixun.iqihang.com/zixun/fenshuxian/2024440760.html"
+          ],
+          [
+            "2024 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2024/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2025,
+        "line": 353,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 50/50/90/90。当年金融科技为 06，考 829 经济学综合。分方向拟录人数和成绩分布未核。",
+        "link": "https://www.passkaoyan.com/fushiluqu/41.html",
+        "links": [
+          [
+            "2025 年院线转录",
+            "https://www.passkaoyan.com/fushiluqu/41.html"
+          ],
+          [
+            "2025 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2025/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      },
+      {
+        "year": 2026,
+        "line": 383,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "复试线据第三方转录，单科 55/55/90/90。当年金融科技为 06，考 831 经济学综合。分方向拟录人数和成绩分布未核。",
+        "link": "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex",
+        "links": [
+          [
+            "2026 年院线转录",
+            "https://hzmba.com/article/xianggangzhongwendaxueshenjinr51545098.html/admin.php?content_id=8822&r=article%2FContent%2Findex"
+          ],
+          [
+            "2026 年校目录",
+            "https://admission.pku.edu.cn/zsxx/sszs/zyml/2026/yx/zsml_ss_yx_00017.pdf"
+          ]
+        ]
+      }
+    ],
+    "aliases": "北大软微 北软 大兴 北大软微金融科技 北软金科 FinTech",
+    "bridge": "院方书目列尼科尔森等《微观经济理论：基本原理与扩展》第 12 版、曼昆《宏观经济学》第 11 版。可用汽车金融场景练习数据分析和风险判断，另补 SQL、Python。"
+  },
+  {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": null,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": 355,
+        "count": 23,
+        "minimum": 357,
+        "median": 384,
+        "maximum": 427,
+        "info": "普通计划，单科线 50/50/80/80。30 人入围，入围初试中位数 374.5。人数和成绩分布按学院建议录取名单剔除专项统计，最终录取以校方公示为准。",
+        "link": "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm",
+        "links": [
+          [
+            "建议录取",
+            "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm"
+          ],
+          [
+            "复试公示",
+            "https://sme.ustc.edu.cn/2026/0319/c31027a723487/page.htm"
+          ]
+        ]
+      }
+    ],
+    "id": "c-ustc-ic-design",
+    "school": "中科大",
+    "dept": "集成电路学院",
+    "city": "合肥",
+    "name": "01 集成电路设计与系统",
+    "exam": "808",
+    "subject": "电路与电子线路",
+    "quota": 20,
+    "notes": "偏芯片设计、系统和验证。先研院 05 集成电路工程 2027 年仅接收推免生。目录要求与本学科相关专业，车辆背景请先向学院核实资格。学费每年 8,000 元。",
+    "retest": "综合面试占 50%，考英语、专业知识、计算机与科研能力。最终成绩的初试部分只计数学和专业课。",
+    "aliases": "微电子 国家示范性微电子学院 电子信息 芯片设计 IC验证 数字电路",
+    "links": [
+      [
+        "学院目录",
+        "https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/219/085400?ksfs=21"
+      ],
+      [
+        "复试办法",
+        "https://sme.ustc.edu.cn/2026/0316/c31027a723131/page.htm"
+      ],
+      [
+        "往年考纲",
+        "https://yz1.ustc.edu.cn/sszs_2026/cksm3.html"
+      ],
+      [
+        "先研院目录",
+        "https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/218/085400?ksfs=21"
+      ]
+    ],
+    "bridge": "先做电路分析、模电和数电的基础题。再用计数器练习时序设计和波形分析，检验自己能否独立定位错误。"
+  },
+  {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": null,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": 350,
+        "count": 27,
+        "minimum": 353,
+        "median": 379,
+        "maximum": 418,
+        "info": "普通计划，单科线 50/50/80/80。34 人入围，入围初试中位数 376.5。人数和成绩分布按学院建议录取名单剔除专项统计，最终录取以校方公示为准。",
+        "link": "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm",
+        "links": [
+          [
+            "建议录取",
+            "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm"
+          ],
+          [
+            "复试公示",
+            "https://sme.ustc.edu.cn/2026/0319/c31027a723487/page.htm"
+          ]
+        ]
+      }
+    ],
+    "id": "c-ustc-ic-device",
+    "school": "中科大",
+    "dept": "集成电路学院",
+    "city": "合肥",
+    "name": "02 集成电路器件与工艺",
+    "exam": "879",
+    "subject": "半导体物理",
+    "quota": 20,
+    "notes": "目标是器件与晶圆工艺。应先试学载流子输运、PN 结与MOS 结构。目录要求与本学科相关专业，车辆背景请先向学院核实资格。学费每年 8,000 元。",
+    "retest": "综合面试占 50%，考英语、专业知识、计算机与科研能力。最终成绩的初试部分只计数学和专业课。",
+    "aliases": "微电子 国家示范性微电子学院 电子信息 半导体 工艺 器件",
+    "links": [
+      [
+        "学院目录",
+        "https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/219/085400?ksfs=21"
+      ],
+      [
+        "复试办法",
+        "https://sme.ustc.edu.cn/2026/0316/c31027a723131/page.htm"
+      ],
+      [
+        "往年考纲",
+        "https://yz1.ustc.edu.cn/sszs_2026/cksm3.html"
+      ]
+    ],
+    "bridge": "半导体物理要先补能带、载流子输运和 PN 结。尝试从物理模型解释器件曲线，再决定是否深入。"
+  },
+  {
+    "field": "集成电路",
+    "code": "140100",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": null,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": 310,
+        "count": 2,
+        "minimum": 330,
+        "median": 352,
+        "maximum": 374,
+        "info": "普通计划，单科线 50/50/80/80。2 人入围，入围初试中位数 352。人数和成绩分布按学院建议录取名单剔除专项统计，最终录取以校方公示为准。",
+        "link": "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm",
+        "links": [
+          [
+            "建议录取",
+            "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm"
+          ],
+          [
+            "复试公示",
+            "https://sme.ustc.edu.cn/2026/0319/c31027a723487/page.htm"
+          ]
+        ]
+      }
+    ],
+    "id": "c-ustc-ic-design-ac",
+    "school": "中科大",
+    "dept": "集成电路学院",
+    "city": "合肥",
+    "name": "01 集成电路设计与微纳系统 · 学硕",
+    "exam": "808",
+    "subject": "电路与电子线路",
+    "quota": 3,
+    "notes": "集成电路科学与工程学硕，初试与同院设计专硕同卷。优先核实导师具体课题及硕士培养方式。目录要求与本学科相关专业，车辆背景请先向学院核实资格。学费每年 8,000 元。",
+    "retest": "综合面试占 50%，考英语、专业知识、计算机与科研能力。最终成绩的初试部分只计数学和专业课。",
+    "aliases": "微电子 国家示范性微电子学院 集成电路科学与工程 芯片设计 IC验证 数字电路",
+    "links": [
+      [
+        "学院目录",
+        "https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/219/140100?ksfs=21"
+      ],
+      [
+        "复试办法",
+        "https://sme.ustc.edu.cn/2026/0316/c31027a723131/page.htm"
+      ],
+      [
+        "往年考纲",
+        "https://yz1.ustc.edu.cn/sszs_2026/cksm3.html"
+      ]
+    ],
+    "bridge": "先做电路分析、模电和数电的基础题。再用计数器练习时序设计和波形分析，检验自己能否独立定位错误。"
+  },
+  {
+    "field": "集成电路",
+    "code": "140100",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": null,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": 310,
+        "count": 3,
+        "minimum": 315,
+        "median": 350,
+        "maximum": 372,
+        "info": "普通计划，单科线 50/50/80/80。3 人入围，入围初试中位数 350。人数和成绩分布按学院建议录取名单剔除专项统计，最终录取以校方公示为准。",
+        "link": "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm",
+        "links": [
+          [
+            "建议录取",
+            "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm"
+          ],
+          [
+            "复试公示",
+            "https://sme.ustc.edu.cn/2026/0319/c31027a723487/page.htm"
+          ]
+        ]
+      }
+    ],
+    "id": "c-ustc-ic-device-ac",
+    "school": "中科大",
+    "dept": "集成电路学院",
+    "city": "合肥",
+    "name": "02 集成电路器件、工艺与制造 · 学硕",
+    "exam": "879",
+    "subject": "半导体物理",
+    "quota": 3,
+    "notes": "集成电路科学与工程学硕，同考 879。区分材料、制程与设备研究，先了解目标组实验要求。目录要求与本学科相关专业，车辆背景请先向学院核实资格。学费每年 8,000 元。",
+    "retest": "综合面试占 50%，考英语、专业知识、计算机与科研能力。最终成绩的初试部分只计数学和专业课。",
+    "aliases": "微电子 国家示范性微电子学院 集成电路科学与工程 半导体 工艺 器件",
+    "links": [
+      [
+        "学院目录",
+        "https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/219/140100?ksfs=21"
+      ],
+      [
+        "复试办法",
+        "https://sme.ustc.edu.cn/2026/0316/c31027a723131/page.htm"
+      ],
+      [
+        "往年考纲",
+        "https://yz1.ustc.edu.cn/sszs_2026/cksm3.html"
+      ]
+    ],
+    "bridge": "半导体物理要先补能带、载流子输运和 PN 结。尝试从物理模型解释器件曲线，再决定是否深入。"
+  },
+  {
+    "field": "集成电路",
+    "code": "080900",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": null,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": 310,
+        "count": 2,
+        "minimum": 365,
+        "median": 373,
+        "maximum": 381,
+        "info": "普通计划，单科线 50/50/80/80。2 人入围，入围初试中位数 373。人数和成绩分布按学院建议录取名单剔除专项统计，最终录取以校方公示为准。",
+        "link": "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm",
+        "links": [
+          [
+            "建议录取",
+            "https://sme.ustc.edu.cn/2026/0331/c31027a724801/page.htm"
+          ],
+          [
+            "复试公示",
+            "https://sme.ustc.edu.cn/2026/0319/c31027a723487/page.htm"
+          ]
+        ]
+      }
+    ],
+    "id": "c-ustc-micro-ac",
+    "school": "中科大",
+    "dept": "集成电路学院",
+    "city": "合肥",
+    "name": "02 微电子学与固体电子学 · 学硕",
+    "exam": "879",
+    "subject": "半导体物理",
+    "quota": 2,
+    "notes": "电子科学与技术学硕，适合对固体物理和器件研究有明确兴趣的同学。01 电路与系统另考 808。目录要求与本学科相关专业，车辆背景请先向学院核实资格。学费每年 8,000 元。",
+    "retest": "综合面试占 50%，考英语、专业知识、计算机与科研能力。最终成绩的初试部分只计数学和专业课。",
+    "aliases": "微电子 国家示范性微电子学院 电子科学与技术 半导体 工艺 器件",
+    "links": [
+      [
+        "学院目录",
+        "https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/219/080900?ksfs=21"
+      ],
+      [
+        "复试办法",
+        "https://sme.ustc.edu.cn/2026/0316/c31027a723131/page.htm"
+      ],
+      [
+        "往年考纲",
+        "https://yz1.ustc.edu.cn/sszs_2026/cksm3.html"
+      ]
+    ],
+    "bridge": "半导体物理要先补能带、载流子输运和 PN 结。尝试从物理模型解释器件曲线，再决定是否深入。"
+  },
+  {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": 12,
+    "years": 2.5,
+    "history": [
+      {
+        "year": 2026,
+        "line": 350,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "第三方复试方案转录，085400 多方向共用组线。07 当年计划 41 人。另列的创芯专项 50 人由电子通信和集成电路工程共享，不计入 07。",
+        "link": "https://jixun.iqihang.com/zixun/fenshuxian/2026774650.html",
+        "links": [
+          [
+            "2026 方案转录",
+            "https://jixun.iqihang.com/zixun/fenshuxian/2026774650.html"
+          ]
+        ]
+      }
+    ],
+    "id": "c-sjtu-ic-07",
+    "school": "上交",
+    "dept": "集成电路学院",
+    "name": "07 集成电路工程",
+    "city": "上海",
+    "exam": "874",
+    "subject": "半导体物理与器件基础",
+    "quota": 39,
+    "retest": "具体要求待核，建议先准备器件特性、实验测量与个人项目说明。",
+    "notes": "理工科各专业可报。07 单列 39 人，11 创芯联培另列，01 集成电路专班仅推免。2024、2025 年原微纳系 91 所在组线 312、318，招生单位及组别有变，不能直接连成趋势。",
+    "links": [
+      [
+        "校统考目录",
+        "https://yzb.sjtu.edu.cn/post/3772"
+      ],
+      [
+        "分方向计划",
+        "https://icisee.sjtu.edu.cn/yanjiusheng-zsgz-sszs/3502.html"
+      ],
+      [
+        "参考书",
+        "https://yzb.sjtu.edu.cn/post/3796"
+      ],
+      [
+        "收费标准",
+        "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20261010/20261010151458234.pdf"
+      ],
+      [
+        "2024 组线",
+        "https://icisee.sjtu.edu.cn/yanjiusheng-zsgz-sszs/3122.html"
+      ],
+      [
+        "2025 组线",
+        "https://icisee.sjtu.edu.cn/yanjiusheng-zsgz-sszs/3123.html"
+      ]
+    ],
+    "aliases": "上海交大 微电子 芯片 半导体",
+    "bridge": "先学半导体物理与器件，练习从能带图解释 PN 结和 MOS 管的特性。联培还要核对课题地点与导师。"
+  },
+  {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": 12,
+    "years": 2.5,
+    "history": [],
+    "id": "c-sjtu-ic-11",
+    "school": "上交",
+    "dept": "集成电路学院",
+    "name": "11 集成电路工程 · 上海创芯学院联培",
+    "city": "上海",
+    "exam": "874",
+    "subject": "半导体物理与器件基础",
+    "quota": 20,
+    "retest": "具体要求待核，建议先准备器件特性、实验测量与个人项目说明。",
+    "notes": "理工科各专业可报。11 与 07 初试同卷，分别列计划。10 同为创芯联培但考 819，属于电子与通信工程。报考 11 前要落实合作导师、项目和实践地点。",
+    "links": [
+      [
+        "校统考目录",
+        "https://yzb.sjtu.edu.cn/post/3772"
+      ],
+      [
+        "分方向计划",
+        "https://icisee.sjtu.edu.cn/yanjiusheng-zsgz-sszs/3502.html"
+      ],
+      [
+        "参考书",
+        "https://yzb.sjtu.edu.cn/post/3796"
+      ],
+      [
+        "收费标准",
+        "https://gk.sjtu.edu.cn/Assets/userfiles/sys_eb538c1c-65ff-4e82-8e6a-a1ef01127fed/files/20261010/20261010151458234.pdf"
+      ]
+    ],
+    "aliases": "上海交大 微电子 芯片 半导体",
+    "bridge": "先学半导体物理与器件，练习从能带图解释 PN 结和 MOS 管的特性。联培还要核对课题地点与导师。"
+  },
+  {
+    "field": "集成电路",
+    "code": "140100",
+    "math": 1,
+    "en": 1,
+    "scope": "计划",
+    "fee": null,
+    "years": null,
+    "history": [
+      {
+        "year": 2026,
+        "line": 320,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "第三方复试方案转录。学硕计划 7 人，拟录人数与初试分布待核。",
+        "link": "https://jixun.iqihang.com/zixun/fenshuxian/2026774650.html",
+        "links": [
+          [
+            "2026 方案转录",
+            "https://jixun.iqihang.com/zixun/fenshuxian/2026774650.html"
+          ]
+        ]
+      }
+    ],
+    "id": "c-sjtu-ic-ac",
+    "school": "上交",
+    "dept": "集成电路学院",
+    "name": "01 集成电路科学与工程 · 学硕",
+    "city": "上海",
+    "exam": "874",
+    "subject": "半导体物理与器件基础",
+    "quota": 2,
+    "retest": "具体要求待核，建议先准备器件特性、实验测量与个人项目说明。",
+    "notes": "理工科各专业可报。140100 学硕仅 2 个统考名额。与 085400 下只招推免的 01 集成电路专班分开。",
+    "links": [
+      [
+        "校统考目录",
+        "https://yzb.sjtu.edu.cn/post/3772"
+      ],
+      [
+        "分方向计划",
+        "https://icisee.sjtu.edu.cn/yanjiusheng-zsgz-sszs/3502.html"
+      ],
+      [
+        "参考书",
+        "https://yzb.sjtu.edu.cn/post/3796"
+      ]
+    ],
+    "aliases": "上海交大 微电子 芯片 半导体",
+    "bridge": "先学半导体物理与器件，练习从能带图解释 PN 结和 MOS 管的特性。联培还要核对课题地点与导师。"
+  },
+  {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "待核",
+    "fee": 9,
+    "years": 3,
+    "history": [
+      {
+        "year": 2026,
+        "line": null,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "01 公布计划 73 人，预计另增专项。148 人入围，入围初试最低 367、中位 387.5、最高 438。按入围名单四科求和，单独划线与录取分布未核。",
+        "link": "https://icmne.fudan.edu.cn/ca/85/c48990a772741/page.htm",
+        "links": [
+          [
+            "复试名单",
+            "https://icmne.fudan.edu.cn/ca/85/c48990a772741/page.htm"
+          ],
+          [
+            "学院细则",
+            "https://icmne.fudan.edu.cn/ca/6b/c48990a772715/page.htm"
+          ]
+        ]
+      }
+    ],
+    "id": "c-fdu-ic-01",
+    "school": "复旦",
+    "dept": "集成电路与微纳电子创新学院",
+    "city": "上海",
+    "name": "01 集成电路设计与 CAD",
+    "exam": "881",
+    "subject": "电子线路与集成电路设计",
+    "quota": null,
+    "retest": "按方向分别复试，复试占 30%。2026 年面试考专业知识和外语听说。",
+    "notes": "张江校区。03 上海创芯联培、04 类脑芯片专项同考 881，学制 2 年，另行排序。304 院 085400 总计划 320 人、拟推免 150 人。约 170 人是全专业目录差额，01 至 04 分别排序复试，单方向名额待核。",
+    "links": [
+      [
+        "304 招生目录",
+        "https://gsas.fudan.edu.cn/sszsml2027/index.html"
+      ],
+      [
+        "学费标准",
+        "https://icmne.fudan.edu.cn/07/f3/c48954a788467/page.htm"
+      ]
+    ],
+    "aliases": "复旦微电子学院 复旦集电 芯片 IC 上海创芯学院",
+    "bridge": "先补电路和模电数电。用仿真波形对照手算结果，检查自己能否解释每个工作区及信号变化。"
+  },
+  {
+    "field": "集成电路",
+    "code": "085400",
+    "math": 1,
+    "en": 1,
+    "scope": "待核",
+    "fee": 9,
+    "years": 3,
+    "history": [
+      {
+        "year": 2026,
+        "line": null,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "02 计划 30 人，39 人入围，入围初试最低 352、中位 364、最高 414。按入围名单四科求和，单独划线与录取分布未核。",
+        "link": "https://icmne.fudan.edu.cn/_upload/article/files/ea/22/138a3ae34dd2a455495d03797a9c/88642418-74ae-4e3f-9f9a-30de6a45506a.pdf",
+        "links": [
+          [
+            "复试名单",
+            "https://icmne.fudan.edu.cn/_upload/article/files/ea/22/138a3ae34dd2a455495d03797a9c/88642418-74ae-4e3f-9f9a-30de6a45506a.pdf"
+          ],
+          [
+            "学院细则",
+            "https://icmne.fudan.edu.cn/ca/6b/c48990a772715/page.htm"
+          ]
+        ]
+      }
+    ],
+    "id": "c-fdu-ic-02",
+    "school": "复旦",
+    "dept": "集成电路与微纳电子创新学院",
+    "city": "上海",
+    "name": "02 集成电路器件与工艺",
+    "exam": "882",
+    "subject": "半导体器件原理",
+    "quota": null,
+    "retest": "按方向分别复试，复试占 30%。2026 年面试考专业知识和外语听说。",
+    "notes": "邯郸校区。器件与工艺单考 882，宜先试学半导体理论和器件特性。304 院 085400 总计划 320 人、拟推免 150 人。约 170 人是全专业目录差额，01 至 04 分别排序复试，单方向名额待核。",
+    "links": [
+      [
+        "304 招生目录",
+        "https://gsas.fudan.edu.cn/sszsml2027/index.html"
+      ],
+      [
+        "学费标准",
+        "https://icmne.fudan.edu.cn/07/f3/c48954a788467/page.htm"
+      ]
+    ],
+    "aliases": "复旦微电子学院 复旦集电 芯片 IC 半导体",
+    "bridge": "补半导体物理和器件特性。先做一组器件曲线分析，再看能否接受持续的实验与数据处理。"
+  },
+  {
+    "field": "集成电路",
+    "code": "085403",
+    "math": 2,
+    "en": 2,
+    "scope": "计划",
+    "fee": 2.4,
+    "years": 3,
+    "history": [
+      {
+        "year": 2025,
+        "line": 314,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "085403 专业线，单科 34/34/51/51，未核拟录分布。",
+        "link": "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80159",
+        "links": [
+          [
+            "历年分数线",
+            "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80159"
+          ]
+        ]
+      },
+      {
+        "year": 2026,
+        "line": 334,
+        "count": null,
+        "minimum": null,
+        "median": null,
+        "maximum": null,
+        "info": "085403 专业线，单科 35/35/53/53。所公布的专硕人数跨专业，未用作本方向录取数。",
+        "link": "https://ime.cas.cn/kjrh/ssszs/202603/t20260325_8175237.html",
+        "links": [
+          [
+            "复试规程",
+            "https://ime.cas.cn/kjrh/ssszs/202603/t20260325_8175237.html"
+          ],
+          [
+            "历年分数线",
+            "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80159"
+          ]
+        ]
+      }
+    ],
+    "id": "c-cas-ime",
+    "school": "中科院",
+    "dept": "微电子所",
+    "name": "集成电路工程",
+    "city": "北京",
+    "exam": "804",
+    "subject": "半导体物理",
+    "quota": 7,
+    "countScope": "国科大目录预计",
+    "retest": "2026 年初试、复试各占 50%。复试中专业素养占 90%，英语占 10%。",
+    "notes": "国科大 80159 目录给 085403 列 7 人。所章程估计全所统考约 45 人，其中三个专硕领域共约 22 人。各专业名额可能调整，需复核最终计划。关注器件、设计和装备的课题组实际招收专业。",
+    "links": [
+      [
+        "国科大目录",
+        "https://admission.ucas.ac.cn/info/ZhaoshengDanweiDetail/9e780c52-baf5-4020-b453-bc4510579559/8015912027"
+      ],
+      [
+        "微电子所章程",
+        "https://ime.cas.cn/kjrh/tzggkjrh/202610/t20261019_8293417.html"
+      ],
+      [
+        "历年分数线",
+        "https://admission.ucas.ac.cn/Assistant/FractionLinePydw/79e1e9fe-31f8-43c7-9b72-3d2e11c95a52?dwid=80159"
+      ],
+      [
+        "复试规程",
+        "https://ime.cas.cn/kjrh/ssszs/202603/t20260325_8175237.html"
+      ]
+    ],
+    "aliases": "中科院微电子研究所 北京微电子研究所 中国科学院微电子研究所 国科大 半导体 80159 芯片",
+    "bridge": "先补半导体物理，用能带、输运和 PN 结解释器件特性。报名前联系课题组核实具体研究内容。"
   }
 ]

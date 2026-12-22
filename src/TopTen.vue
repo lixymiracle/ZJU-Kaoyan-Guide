@@ -9,7 +9,7 @@ const entries=Object.fromEntries([...picks.items,...picks.extra].map(item=>{
 }))
 const ranked=picks.items.map(({id})=>{
   const p=byId(id), {level,provisional}=rating(p)
-  return {...entries[id],exam:p.exam,subject:p.subject,plan:plan(p),level,provisional}
+  return {...entries[id],exam:p.exam,subject:p.subject,plan:entries[id].paired?'约 '+(p.quota+byId(entries[id].paired).quota)+' 人':plan(p),level,provisional}
 })
 const number=n=>String(n).padStart(2,'0')
 </script>
@@ -17,14 +17,14 @@ const number=n=>String(n).padStart(2,'0')
 <template>
 <section id="note-top10" class="topTen">
   <h2><span>01</span>最推荐的院校与专业 Top 10</h2>
-  <p><strong>综合来看，我会首选中科大先研院的控制工程方向。</strong>前提是愿意去实践基地，能把车辆项目讲清楚。更擅长机械设计、也接受临港班，就把上交机械 01 放第一。数学和编程都强，我会先看中科大信息学院控制。</p>
+  <p><strong>优先看毕业待遇、录取风险和学校认可度，兼顾银行总行与央企总部。</strong>如果没有明确的行业偏好，前三项能延续车辆本科的优势。想做银行科技，也愿意系统补计算机，先看第 4 名。</p>
   <div class="rankCriteria">
     <div class="weightLine" aria-label="综合推荐的五项权重">
       <span v-for="[name,value] in picks.criteria" :key="name">{{name}} <b>{{value}}%</b></span>
     </div>
     <details class="rankingMethod">
       <summary>排名依据与适用条件</summary>
-      <p>以浙大 2024 级车辆工程本科、参加全日制统考、硕士毕业直接就业为前提。按尚未系统学完计算机 408 的情况考虑。城市仅标明院校或对应校区所在地，不参与排名。比例表示我做选择时的侧重，顺序来自综合判断。</p>
+      <p>以浙大 2024 级车辆工程本科、参加全日制统考、硕士毕业直接就业为前提。假设尚未系统学完 408，也没有芯片设计经历。保留传热相关项目供查阅，主榜不以传热为备考路线。城市仅标明院校或对应校区所在地，不参与排名。比例表示我做选择时的侧重，顺序来自综合判断。</p>
       <dl>
         <template v-for="[name,value,why] in picks.criteria" :key="name">
           <dt>{{name}} {{value}}%</dt><dd>{{why}}。</dd>
@@ -42,25 +42,26 @@ const number=n=>String(n).padStart(2,'0')
         <td class="place"><span>{{number(i+1)}}</span></td>
         <th scope="row">
           <a :href="'#/project/'+r.id">{{r.school}}</a><span class="schoolCity">{{r.city}}</span>
-          <span class="major">{{r.name}}</span>
+          <span class="major" v-if="r.paired"><a :href="'#/project/'+r.id">{{r.name}}</a> / <a :href="'#/project/'+r.paired">{{r.pairedName}}</a></span>
+          <span v-else class="major">{{r.name}}</span>
           <small>{{r.exam}} {{r.subject}}</small>
         </th>
         <td class="count">
           <span class="planYear" aria-hidden="true">2027 参考</span>
           <b>{{r.plan}}</b><small>{{r.scope}}</small>
-          <span class="rankRisk" :data-level="r.level">难度 {{r.level}} 星{{r.provisional?'*':''}}</span>
+          <span class="rankRisk" :data-level="r.level">难度 {{r.range||r.level}} 星{{r.provisional?'*':''}}</span>
         </td>
         <td class="reason">{{r.reason}}</td>
       </tr>
     </tbody>
   </table>
-  <p class="sourceLine">* 表示难度暂评。人数按 2027 年招生计划或推免后差额列出，合计数由多个方向共享。2028 年报考前请复核当年目录。浙大和中科大的 845 各自命题，中科大这两个学院的控制专硕同卷。</p>
+  <p class="sourceLine">* 表示难度暂评。第 7 名按 4–5 星估计，难度表按 5 星准备。人数为 2027 年计划或差额，合计数不能当成单个方向名额。2028 年报考前请复核当年目录。浙大和中科大的 845 各自命题，中科大这两个学院的控制专硕同卷。</p>
   <p class="sourceLine">培养安排可查 <a href="https://iat.ustc.edu.cn/iat/pyms.html" target="_blank" rel="noopener">先研院培养模式 ↗</a>　<a href="https://iat.ustc.edu.cn/iat/2027sjjd2027sjjd/20260610/7964.html" target="_blank" rel="noopener">实践基地 ↗</a>　<a href="https://me.sjtu.edu.cn/YanJS/mainnotice/7636.html" target="_blank" rel="noopener">上交临港班住宿说明 ↗</a></p>
 </section>
 
 <section id="note-goals" class="goalPicks">
   <h2><span>02</span>就业和备考目标不同，优先选哪三项？</h2>
-  <p>每行只看一个目标。例如，同样想做机器人，偏控制算法可以先看上交控制，偏关节和制造装备可以先看清华深圳。</p>
+  <p>每行单独排序。想进银行，先分清是维护系统、开发软件，还是研究行业、评估风险。想进芯片公司，也要分清是做装备还是设计电路。</p>
   <table class="goalsTable" aria-label="八种择校目标下的第一、第二和第三推荐">
     <thead><tr><th scope="col">目标</th><th scope="col">第一推荐</th><th scope="col">第二推荐</th><th scope="col">第三推荐</th></tr></thead>
     <tbody v-for="g in picks.goals" :key="g.name">
@@ -71,7 +72,7 @@ const number=n=>String(n).padStart(2,'0')
       <tr><td colspan="3">{{g.why}}</td></tr>
     </tbody>
   </table>
-  <p class="sourceLine">考公一行以杭州职位表样本为参考，三个项目都在综合前十之外。职位是否接受某个专业，最终以招录单位审核为准。<a href="#/home/career">查看岗位和薪资样本 ↓</a></p>
+  <p class="sourceLine">学历提升一行限定在北大软微内部，按转行后仍可选择的岗位排序。具体专业能否报考，以招聘单位审核为准。<a href="#/home/career">查看岗位和薪资样本 ↓</a></p>
 </section>
 </template>
 
@@ -99,6 +100,7 @@ const number=n=>String(n).padStart(2,'0')
 .tenList .place>span{color:var(--muted);font:italic 21px/1.25 Georgia,serif}
 .tenList tbody tr:nth-child(-n+3) .place>span{color:var(--blue)}
 .letter .tenList .major{display:block;font-weight:450;font-size:14px}
+.letter .tenList .major a{font-size:inherit;font-weight:500;color:var(--blue)}
 .letter .tenList .reason,.letter .goalsTable tbody tr:last-child td{font-weight:400;color:var(--ink);font-size:14px;line-height:1.7}
 .letter .tenList small,.tenList .rankRisk{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:3px}
 .letter .tenList .count b{font-size:15px;font-weight:600}

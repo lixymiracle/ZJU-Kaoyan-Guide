@@ -5,6 +5,7 @@ import {byId,year,years,blank,jobs} from './base'
 import placement from '../data/placement.json'
 import ScorePlot from './ScorePlot.vue'
 import TopTen from './TopTen.vue'
+import Focus from './Focus.vue'
 import Difficulty from './Difficulty.vue'
 import Sjtu from './Sjtu.vue'
 import Schools from './Schools.vue'
@@ -16,6 +17,8 @@ const sections=[
  ['top10','院校与专业 Top 10'],
  ['goals','按就业目标选校'],
  ['difficulty','报考难度与分档'],
+ ['soft','北大软微怎么选'],
+ ['chips','跨考芯片与就业'],
  ['scores','400 分能排在哪儿'],
  ['sjtu','上交控制三年去向'],
  ['schools','清北华五与中科院'],
@@ -31,7 +34,7 @@ const controls=[['m-ustc-iat','中科大先研院'],['m-ustc-ist','中科大信�
 const dest=placement.find(r=>r.year===2026)
 const total=dest.dest.reduce((a,b)=>a+b,0)
 const destinations=['校本部','临港班','转入 02 基地','未拟录取']
-const hours=[['浙大 833 传热学',220,300],['上交 813 或复旦 803',280,380],['上交 816 自控',300,440],['浙大 845 自控',360,460],['信号与电子类',360,540],['计算机 408',500,700]]
+const hours=[['浙大 833 传热学',220,300],['上交 813 或复旦 803',280,380],['上交 816 自控',300,440],['浙大、中科大 845',340,460],['北大软微 803',280,420],['浙大 842',400,550],['上交 874',500,700],['其他信号与电子类',360,540],['计算机 408',500,700]]
 const matches=['计算机技术','机械工程','控制工程'].map(n=>jobs.find(j=>j.name===n))
 function follow(){
  let id='start'
@@ -65,22 +68,23 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
   </div>
 </aside>
 <article class="letter" id="note-start">
-<div class="dateline"><span>2028 年入学 · 统考</span><i></i><time datetime="2026-12-21">2026 年 12 月 21 日更新</time>
+<div class="dateline"><span>2028 年入学 · 统考</span><i></i><time datetime="2026-12-22">2026 年 12 月 22 日更新</time>
 <details ref="list" class="shortList"><summary>目录 <ChevronDown :size="14"/></summary>
 <div><a v-for="([k,name],i) in sections" :href="'#/home/'+k" @click="showPart(k)">{{i?String(i).padStart(2,'0'):'—'}}　{{name}}</a><button @click="list.open=false;printNote()">打印这篇建议</button></div></details></div>
 <h1>给浙大车辆同学的考研建议</h1>
 <div class="opening">
-<p><strong>我建议你先试试控制方向。</strong>用熟悉的汽车做个小实验。车开上坡时，怎么调节驱动力，才能让车速保持稳定？如果你喜欢建模、写程序、调参数，读研可以考虑控制工程。毕业后，车企和机器人公司都有用得上这些技能的岗位。</p>
-<p><strong>想转向控制，</strong>先比较中科大信息学院、先研院、浙大控制学院和上交自动化与感知学院。上交控制专硕的 01 校本部和 04 宁波分开报名，只接受本部就按冲刺准备。</p>
-<p><strong>想继续做汽车研发，</strong>喜欢整车热管理或车辆动力学，可以看浙大能源动力 01 下的车辆所。偏好机构和传动设计，可以看上交机械。喜欢电机驱动和电力电子，再看中科院北京电工所。</p>
+<p><strong>我建议你先试试控制方向，再拿上交机械做比较。</strong>还没认定某个行业，希望硕士毕业后直接工作，可以先看中科大先研院控制、上交机械 01 和中科大信息学院控制。三项都能用到车辆本科基础，也可以避开传热学。</p>
+<p><strong>想保留银行总行和央企总部的机会，先看岗位要求。</strong>银行系统开发优先比较北大软微软件工程和人工智能。喜欢分析企业、评估风险再看金融科技。央企技术管理有时看重本硕专业的关联。</p>
+<p><strong>想做车规芯片，先分清要用芯片还是设计芯片。</strong>车载控制器开发可以从车辆和控制切入。要设计数字电路，得在找实习前拿出自己写过、验证过的硬件模块。</p>
 </div>
 
-<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/sjtu">上交控制 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a></div>
+<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/soft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/sjtu">上交控制 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a></div>
 <TopTen/>
 <Difficulty/>
+<Focus/>
 
 <section id="note-scores">
-<h2><span>04</span>初试 400 分，能排在哪儿？</h2>
+<h2><span>06</span>初试 400 分，能排在哪儿？</h2>
 <p>2026 年浙大控制学院电子信息的复试线是 393 分。考到 400 分，过线 7 分，但在 98 位普通入围考生中，前面还有 <strong>69 人</strong>。换到上交机械 01 的名单里，按初试总分估算，400 分排第 21 名。</p>
 <ScorePlot/>
 <p>上交控制专硕本部入围 52 人，9 人高于 400 分。学硕和专硕虽同考 816，分开排名。各校专业课不同，不能据此断定哪一所更好考。<strong>我会先用目标院校的卷子限时做三次，拿中间那次成绩去看排位。</strong>如果每次都只比复试线高几分，就得想清楚，复试笔试和面试哪一项有把握追回差距。</p>
@@ -92,7 +96,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <Industry/>
 
 <section id="note-mechanical">
-<h2><span>08</span>上交机械名额多，就更容易吗？</h2>
+<h2><span>10</span>上交机械名额多，就更容易吗？</h2>
 <p><strong>只看总名额，我不会把上交当保底。</strong>2026 年报考上交机械 01 的普通考生中，{{total}} 人进入复试，最终 {{dest.all[0]}} 人留在 01。如果不能接受临港班，你真正关心的是其中的 {{dest.main[0]}} 人。</p>
 <figure class="placementFig">
 <figcaption>上交机械 01 的 {{total}} 位入围考生，最后去了哪里？</figcaption>
@@ -107,7 +111,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </section>
 
 <section id="note-control">
-<h2><span>09</span>决定考控制，我会怎么选学校？</h2>
+<h2><span>11</span>决定考控制，我会怎么选学校？</h2>
 <p><strong>我会先比较中科大的两个学院。</strong>两边同考英一、数一和中科大 845，初试能用同一套资料准备。2026 年先研院的复试线低 29 分，2024 年却是信息学院低 15 分。把这两年放在一起看，我更愿意根据复试怎么考、自己擅长什么来选。</p>
 <figure class="controlsFig">
 <figcaption>七个项目的复试线与 2026 年录取统计</figcaption>
@@ -124,7 +128,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 
 
 <section id="note-exam">
-<h2><span>10</span>哪门专业课值得你花一年准备？</h2>
+<h2><span>12</span>哪门专业课值得你花一年准备？</h2>
 <p>我会先看大三下每周能留出多少整块时间。假设有 40 个有效复习周，每周给专业课 10 小时，一共是 <strong>400 小时</strong>。按车辆本科起点估算，这个预算能覆盖上交 813 的两门课。换成 408，按下限算还差约 100 小时。</p>
 <figure class="hoursFig">
 <figcaption>专业课备考时间估算 <small>单位为小时</small></figcaption>
@@ -136,16 +140,19 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </div>
 <p class="sourceLine">按单独准备一门专业课估算，未计入公共课和复试。橙线为每周 10 小时的预算。实际用时取决于基础，建议试做两周后再调整。</p>
 </figure>
-<p><strong>想少补新课，先从做过的作业判断。</strong>传热题能自己画热路、列边界条件，先试浙大 833。熟悉轮系和轴系校核，试上交 813。复旦 803 的机构与零件基础可以一起学，但现行考纲还需核实，且复旦配英二数二，上交配英一数一。</p>
+<p><strong>想少补新课，先从做过的作业判断。</strong>熟悉轮系和轴系校核，试上交 813。想走电路方向，北大软微 803 与浙大 842 可以先共学数字电路。上交 813 和复旦机械 803 可以共学机构与零件基础，但现行考纲还需核实，且复旦配英二数二，上交配英一数一。北大软微 831 考经济学综合，初试配英一数二。</p>
 <p><strong>想转计算机，先写一个行车日志程序。</strong>让它读入轮速、标出丢帧、处理乱序时间戳。做完还愿意追查错误和优化速度，就值得继续补 408 的数据结构、计算机组成原理、操作系统和网络。若你更好奇传感器噪声从哪来，可以试学信号与系统，再看电子通信和智能感知。</p>
 <p class="sourceLine"><a href="#/report/02">本科课程对照 <ArrowUpRight/></a>　<a href="#/report/06">大纲、参考书与换校时间 <ArrowUpRight/></a>　<a href="./downloads/practice.pdf" download>下载三门课试做题 ↓</a></p>
 </section>
 
 <section id="note-career">
-<h2><span>11</span>考虑薪资、国企或考公，该怎么选？</h2>
+<h2><span>13</span>考虑薪资、国企或考公，该怎么选？</h2>
 <h3>只为涨薪，我不会急着跨考。</h3>
 <p>看同一家企业。<a href="https://career.sustech.edu.cn/detail/online?id=3604808" target="_blank" rel="noopener">明锐理想 2027 届校招</a>列出的硕士年薪，机械岗为 26–35 万元，电气岗为 28–35 万元，图像算法岗为 32–35 万元。三段报价在 32–35 万元之间有交集。工作城市也有差异，单家企业的报价推不出某个专业的平均起薪。</p>
 <p>拿到两个具体机会再细算。分别写下固定月薪、保证发薪月数、浮动奖金和常驻城市。把没把握拿到的奖金先放一边，再看每年实际能存下多少钱。</p>
+<h3>银行总行和央企总部看重什么？</h3>
+<p><a href="https://pic.bankofchina.com/bocappd/appform/202609/P020260903517985334320.pdf" target="_blank" rel="noopener">中国银行 2027 年总行管培岗位</a>中，信息科技方向列出软件、计算机、人工智能等专业。业务发展、金融市场、风险合规也接受相关工学背景。总行部门和直属机构分开招聘。</p>
+<p><a href="https://zhaopin.chnenergy.com.cn/annc/showgg?id=af8fff3a-8fcf-466e-a1dc-813fecfa6267" target="_blank" rel="noopener">国家能源集团 2027 年总部管培计划</a>要求本硕专业有一定相关性。经过三年培养，考核优秀并符合条件者才进入总部。若想做汽车或装备技术管理，保留机械、控制的专业积累也有价值。</p>
 <h3>想进国央企做研发，我会先看导师的项目。</h3>
 <p>汽车集团的测试、标定和底盘验证能用上车辆基础，装备企业的伺服、调试和产线改造则更贴近控制与机械。找在读学生问两件事就很有用。上一届硕士独立测过什么指标？毕业签约在哪个单位，是常驻研发还是长期到现场出差？</p>
 <h3>如果考公优先，先挑一批自己真愿意去的岗位。</h3>
@@ -161,9 +168,9 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 </section>
 
 <section id="note-plan">
-<h2><span>12</span>如果是我，接下来会这样安排</h2>
+<h2><span>14</span>如果是我，接下来会这样安排</h2>
 <dl class="nextMonths">
-<dt>大三寒假</dt><dd><strong>拿四周试两个方向。</strong>用同一段车速数据，先做坡道巡航仿真，再写日志分析程序。每周合计留 8–12 小时。若更喜欢热学或机械，就把第二项换成传热或机构题。</dd>
+<dt>大三寒假</dt><dd><strong>拿四周试两个方向。</strong>用同一段车速数据，先做坡道巡航仿真，再写日志分析程序。每周合计留 8–12 小时。也可以把第二项换成轴系校核或轮速计数器的仿真。</dd>
 <dt>2027 年 3 月</dt><dd><strong>选一门主攻的专业课。</strong>看哪一项能脱离答案独立做，又愿意花时间改进。到 6 月底，留下两三个培养地点和课题都能接受的项目。</dd>
 <dt>7 至 8 月</dt><dd><strong>7 月底前定下公共课和主要专业卷。</strong>浙大 845、中科大 845 和上交 816 从这时分开练。8 月做两轮限时整卷。若在上交 813 和复旦 803 间犹豫，最迟 8 月底完成取舍。</dd>
 <dt>秋季报名前</dt><dd><strong>用 2028 年入学招生目录再核一次。</strong>查普通统考名额、专业代码、复试方式、联培地点和费用。文中采用的 2027 年计划只能帮助初选。</dd>

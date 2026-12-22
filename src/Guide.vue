@@ -31,7 +31,7 @@ const choices=computed(()=>programs.filter(p=>match(p,q.value)&&(!bookOnly.value
  if(k==='joint')return sets.joint[p.id!=='m-sjtu-m'&&/联培|联合培养|基地|企业实践/.test(p.notes+p.name)?0:1]===v
  return v===p[k]
 })).sort((a,b)=>sort.value==='按参考人数降序'?(b.quota??-1)-(a.quota??-1):sort.value==='按学费升序'?(a.fee??999)-(b.fee??999):sort.value==='按 2026 复试线降序'?(year(b,2026).line??0)-(year(a,2026).line??0):0))
-const pairs=[['学校与学院',p=>schoolNames[p.school]+' · '+p.dept],['培养地',p=>p.city],['招生代码',p=>p.code],['初试组合',exam],['专业课',p=>p.subject],['2027 统考参考',p=>p.quota==null?'方向人数待核':plan(p)+' · '+scopeLabel(p)],['2026 复试线',p=>blank(year(p,2026).line)],['2025 复试线',p=>blank(year(p,2025).line)],['2024 复试线',p=>blank(year(p,2024).line)],['2026 录取统计人数',p=>blank(year(p,2026).count)],['2026 初试中位',p=>blank(year(p,2026).median)],['全程学费',fee],['学制',p=>p.years?p.years+' 年':'待核'],['复试重点',p=>p.retest],['报考提示',p=>p.notes]]
+const pairs=[['学校与学院',p=>schoolNames[p.school]+' · '+p.dept],['培养地',p=>p.city],['招生代码',p=>p.code],['初试组合',exam],['专业课',p=>p.subject],['2027 统考参考',p=>p.quota==null?'方向人数待核':plan(p)+' · '+scopeLabel(p)],['2026 复试线',p=>blank(year(p,2026).line)],['2025 复试线',p=>blank(year(p,2025).line)],['2024 复试线',p=>blank(year(p,2024).line)],['2026 录取统计人数',p=>blank(year(p,2026).count)],['2026 初试中位',p=>blank(year(p,2026).median)],['全程学费',fee],['学制',p=>p.years?p.years+' 年':'待核'],['复试重点',p=>p.retest],['报考提示',p=>p.notes],['从车辆本科起步',p=>p.bridge||rating(p).gap||rating(p).reason]]
 const compared=[pairs[0],['综合难度',ratingText],...dimensions.map((d,i)=>[i===0||i===2?d+'难度':d,p=>{const n=rating(p).values[i];return n==null?'待核':n+' / 5'}]),['评级依据',p=>rating(p).reason],...pairs.slice(1)]
 const charted=computed(()=>track.value.map(byId).filter(Boolean))
 const trackable=programs.filter(p=>p.history.some(x=>x.line||x.count))
@@ -127,6 +127,9 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 <div class="levelParts"><span v-for="(name,i) in dimensions">{{name}} <b>{{rating(project).values[i]??'待核'}}</b></span></div>
 <p>{{rating(project).reason}} {{rating(project).choice||''}}</p><a class="link" :href="'#/home/difficulty/'+project.id">核对分档条件与依据 <ArrowRight :size="14"/></a>
 <p v-if="project.public">公共课组合（另考政治）　{{project.public}}</p><h3>复试与培养</h3><p>{{project.retest}}</p><p>{{project.notes}}</p>
+<template v-if="project.bridge"><h3>从车辆本科起步</h3><p>{{project.bridge}}</p></template>
+<p v-if="project.id.startsWith('c-pku-ss-')"><a href="#/home/soft" class="link">查看北大软微四个统考方向 →</a></p>
+<p v-if="project.field==='集成电路'"><a href="#/home/chips" class="link">查看芯片岗位的专业要求和试学方案 →</a></p>
 <h3>历史招录记录</h3>
 <div class="scroll" v-if="project.history.length"><table><thead><tr><th v-for="h in ['入学年','复试线','录取统计人数','初试最低','初试中位','初试最高','统计说明']">{{h}}</th></tr></thead><tbody><tr v-for="r in [...project.history].sort((a,b)=>b.year-a.year)"><td>{{r.year}}</td><td v-for="k in ['line','count','minimum','median','maximum']">{{blank(r[k])}}</td><td class="wide">{{r.info}} <a v-for="[label,url] in (r.links||[['来源',r.link]])" :key="url" :href="url" target="_blank" rel="noopener"> {{label}} ↗ </a></td></tr></tbody></table></div>
 <p v-else>暂无可核实的分方向历史记录。大类名额和校线不代填。</p>
@@ -175,7 +178,7 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 </div>
 
 <div class="wrap inner" v-if="route==='files'">
-<div class="headline"><div><h1>资料下载</h1><p>报告与数据更新于 2026 年 12 月 21 日。各表的统计范围以表内注释为准。</p></div></div>
+<div class="headline"><div><h1>资料下载</h1><p>报告与数据更新于 2026 年 12 月 22 日。各表的统计范围以表内注释为准。</p></div></div>
 <div class="fileList"><a v-for="[n,d,f] in files" class="card" :href="'./downloads/'+f" download><span class="soft"><FileSpreadsheet v-if="/csv|xlsx/.test(f)"/><FileText v-else/></span><div><h3>{{n}}</h3><p>{{d}} · {{f.split('.')[1].toUpperCase()}}</p></div><Download/></a></div>
 <div class="sectionTitle"><h2>数据与出处</h2><button class="link" @click="detail=true">统计口径 <Info/></button></div>
 <details class="card pdata"><summary>院校来源索引 · {{sources.length}} 个页面</summary><div class="micro"><a v-for="src in sources" target="_blank" rel="noopener" :href="src.url">{{src.name}} <ArrowUpRight/></a></div></details>

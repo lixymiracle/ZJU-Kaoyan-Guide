@@ -5,7 +5,7 @@ const read=f=>fs.readFileSync(f,'utf8')
 const list=JSON.parse(read('data/chapters.json'))
 const data=JSON.parse(read('data/programs.json'))
 let appendix='\n\n# 附录 A · 院校项目卡\n\n'
-let whole='# 2028 车辆工程考研择校指南\n\n按入学年整理，资料核对至 2026 年 12 月 21 日。独立研究，供统考决策参考。\n\n'
+let whole='# 2028 车辆工程考研择校指南\n\n按入学年整理，资料核对至 2026 年 12 月 22 日。独立研究，供统考决策参考。\n\n'
 function link([name,url]){return '['+name+']('+url+')'}
 function metric(n){return n??'—'}
 const cases=data.map(p=>{
@@ -16,13 +16,41 @@ const cases=data.map(p=>{
  appendix+=article
  return {title,html:md.render(article)}
 })
+// Compile each edition from the same ordered choices, topic text and project records.
+const topics=[['soft','北大软微，四个统考方向怎么选？'],['chips','跨考微电子与集成电路，就业认可度如何？']].map(([key,title])=>{
+ const raw=read('content/'+key+'.md').trim()
+ const html=md.render(raw).replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
+ return {key,title,raw,html}
+})
+const picks=JSON.parse(read('data/recommendations.json'))
+const names=new Map([...picks.items,...picks.extra].map(p=>[p.id,p.short]))
+const rankedNote=[
+ '## 院校与专业 Top 10 的排序依据','',
+ '按全日制统考、硕士毕业就业、希望避开传热学来排。假设尚未系统学完 408，也没有芯片设计经历。城市只标位置。以下权重表达取舍，顺序是综合判断，不能当作录取率或起薪排名。','',
+ picks.criteria.map(([n,w,why])=>'- **'+n+' '+w+'%**　'+why+'。').join('\n'), '',
+ '| 顺序 | 院校与专业 | 推荐理由与取舍 |','|---|---|---|',
+ ...picks.items.map((t,i)=>{
+   const p=data.find(p=>p.id===t.id)
+   const label=t.school+'（'+(t.campusCity||p.city)+'）'+t.name+(t.paired?' / '+t.pairedName:'')
+   return '| '+(i+1)+' | '+label+' · '+p.exam+' | '+t.reason+' |'
+ }), '',
+ '第 4 名按北大软微 01、02 统一排名组列一项。第 7 名金融科技按 4–5 星评估，复习按 5 星准备。第 9、10 名分别偏向制造和芯片设计，详见第四章。'
+].join('\n')
+const goalsNote=[
+ '## 八个目标下的前三项推荐','',
+ '| 目标 | 依次推荐 | 调整顺序的条件 |','|---|---|---|',
+ ...picks.goals.map(g=>'| '+g.name+' | '+g.ids.map(id=>names.get(id)).join('、')+' | '+g.why+' |')
+].join('\n')
 const chapters=list.map(([title,desc],i)=>{
  const id=String(i+1).padStart(2,'0')
- const raw=read('content/'+id+'.md').trim()
+ let raw=read('content/'+id+'.md').trim()
+ if(id==='01')raw=raw.replace('## 一页结论',rankedNote+'\n\n## 一页结论')
+ if(id==='04')raw+='\n\n'+topics.map(t=>'## '+t.title+'\n\n'+t.raw).join('\n\n')
+ if(id==='09')raw=goalsNote+'\n\n'+raw
  whole+='\n# '+id+' '+title+'\n\n'+desc+'\n\n'+raw+'\n'
  const toc=[]
  let html=md.render(raw).replace(/<h2>(.*?)<\/h2>/g,(_,title)=>{toc.push(title.replace(/<[^>]+>/g,''));return '<h2 id="toc'+(toc.length-1)+'">'+title+'</h2>'}).replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>').replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
- return {id,title,desc,html,toc,text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
+ return {id,title,desc,html,toc,...(id==='04'?{topics:topics.map(({key,title,html})=>({key,title,html}))}:{}),text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
 })
 fs.writeFileSync('src/chapters.json',JSON.stringify(chapters))
 const headers=['编号','院校','培养单位','方向','专业组','地点','专业代码','专业课','科目','英语','数学','2027统考参考人数','性质','名额范围','共享计划标识（相同勿重复加总）','备选类型','公共课其他组合','学制_年','全程学费_万元','复试','说明','出处']

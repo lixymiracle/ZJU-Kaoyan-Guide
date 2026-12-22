@@ -9,7 +9,7 @@ import {ChevronDown,ArrowUpRight,ChartNoAxesCombined,Table2} from 'lucide-vue-ne
 ec.use([LineChart,BarChart,GridComponent,TooltipComponent,LegendComponent,SVGRenderer])
 const props=defineProps({type:String,theme:Boolean,items:Array,full:Boolean})
 const line=props.type==='trend',gov=props.type==='job',sub=ref('line'),filter=ref('控制'),chartEl=ref(),asTable=ref(false)
-const opts=['控制','计算机','人工智能','机械','电子通信','软件工程','智能感知','集成电路','电气工程','车辆'].filter(f=>programs.some(p=>p.field===f&&p.quota!=null))
+const opts=['控制','计算机','人工智能','机械','电子通信','软件工程','智能感知','集成电路','电气工程','车辆','金融科技'].filter(f=>programs.some(p=>p.field===f&&p.quota!=null))
 const plans=programs.filter((p,i,a)=>p.quota!=null&&p.scope!=='含专项'&&(!p.pool||a.findIndex(x=>x.pool===p.pool)===i))
 const rows=computed(()=>gov?jobs:line?(props.items||initial.filter(x=>['控制','机械'].includes(x.field)).slice(0,5)):plans.filter(p=>p.field===filter.value).sort((a,b)=>b.quota-a.quota).slice(0,props.full?50:6))
 const colors=['#2065ec','#14afa2','#f49933','#8965e5','#ea6384','#47acd3','#5c849f']
@@ -18,6 +18,8 @@ const unit=computed(()=>line&&sub.value==='line'?'分':'人')
 function caption(p,i){
  if(p.school==='上交'&&p.exam==='816')return '上交 · '+(p.id==='m-sjtu-ac'?'控制学硕':p.id==='m-sjtu-c'?'控制本部':p.name.split(' · ').pop())
  if(p.school==='中科院')return ({'m-cas-iee':'电工所 · 电气专硕','m-cas-iee-ac':'电工所 · 电力电子','m-cas-solid':'力学所 · 固体','m-cas-fluid':'力学所 · 流体','m-cas-ipc':'理化所 · 能源','m-cas-csu':'空间应用中心','m-cas-sat':'卫星创新院','m-cas-sz':'深圳先进院 · 控制专','m-cas-sz-ac':'深圳先进院 · 控制学','m-cas-ia':'自动化所 · 控制'})[p.id]||p.dept+' · '+p.name
+ if(p.id.startsWith('c-pku-ss-'))return '北大软微 · '+p.name.replace(/^0\d[ .·]+/,'')
+ if(p.field==='集成电路')return p.school+' · '+p.name.replace('集成电路设计','设计').replace('集成电路器件','器件').replace('集成电路先进','先进')
  if(line)return ({'m-zju-v':'浙大能源动力 01','m-zju-c':'浙大控制','m-ustc-iat':'中科大先研院','m-ustc-ist':'中科大信息学院','m-nju':'南大控制','m-thu-sz':'清深机械 01','m-sjtu-m':'上交机械 01','m-pku-amr':'北大机械 240','m-pku-mech':'北大机械 003','m-ustc-dyn':'中科大 5 系','m-ustc-heat':'中科大 13 系','m-ustc-c-ac':'中科大控制学硕','m-ustc-me':'中科大机械','c-pku-cs':'北大计算机','c-ustc-cs':'中科大计院','c-ustc-se':'中科大科软','c-ustc-iat-cs':'先研计算机','c-ustc-iat-se':'先研软件','c-ustc-iat-ee':'先研电子','c-nju-sz-ai':'南大苏州AI','c-nju-sz-se':'南大苏州软件','c-nju-ee':'南大通信'})[p.id]||p.school+' '+p.field+' · '+p.exam
  if(gov)return p.name
  if(p.pool)return ({'sjtu-020-085500':'上交机械专硕 · 全专业','sjtu-sense':'上交 · 08–10 合计','sjtu-sense-cet':'上交 · 11–12 合计','sjtu-sense-sz':'上交 · 13–14 合计'})[p.pool]

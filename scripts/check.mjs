@@ -95,7 +95,7 @@ assert.ok(gradePortions[0]?.includes('跨考成本'))
 assert.equal(new Set(gradePortions).size,1,'Rating sections must be identical across all editions')
 assert.equal((gradePortions[0].match(/class="ratingItem"/g)||[]).length,programs.length)
 for(const g of scored)assert.ok(gradePortions[0].includes('id="rating-'+g.id+'"'),g.id)
-console.log('十项主表、清北及院所八项、其余项目和所有网页版本的评级与依据一致')
+console.log('十项主表、跨考五项、清北及院所八项、其余项目和所有网页版本的评级与依据一致')
 
 assert.equal(new Set(grades.featured).size,8)
 for (const id of grades.featured) assert.ok(grades.other.some(r=>r.id===id))
@@ -129,14 +129,14 @@ for (const y of sj) {
 }
 assert.equal(read(base+'sjtu-control.csv').split(/\r?\n/).length,1+sj.reduce((n,y)=>n+y.rows.length,0))
 assert.ok(editions[2].includes(fs.readFileSync(base+'sjtu-control.csv').toString('base64')))
-for(const key of ['sjtu','schools','industry']){
- const text=editions.map(h=>h.split('<section id="note-'+key+'">')[1]?.split('</section>')[0].replace(/<[^>]*>/g,''))
+for(const key of ['sjtu','schools','industry','soft','chips']){
+ const text=editions.map(h=>h.split('<section id="note-'+key+'"')[1]?.split('</section>')[0].replace(/<[^>]*>/g,''))
  assert.ok(text[0]?.length>400)
  assert.equal(new Set(text).size,1,key)
 }
-assert.equal(new Set(programs.filter(p=>p.school==='中科院').map(p=>p.dept)).size,11)
+assert.equal(new Set(programs.filter(p=>p.school==='中科院').map(p=>p.dept)).size,12)
 assert.equal(programs.find(p=>p.id==='c-nju-sz-se').quota,24)
-console.log('上交分方向与转入转出、2026 年拟录留空、7 所重点高校、6 所行业备选高校、11 家院所和转发附件校验通过')
+console.log('上交分方向与转入转出、2026 年拟录留空、7 所重点高校、6 所行业备选高校、12 家院所和转发附件校验通过')
 
 for(const h of editions) {
  assert.match(h,/我建议你先试试控制方向/)
@@ -176,7 +176,7 @@ assert.equal(new Set(rankedNames.map(item=>item.id)).size,rankedNames.length)
 assert.ok(rankedNames.every(item=>ids.has(item.id)&&item.short))
 assert.ok(picks.items.every(item=>item.reason&&item.name&&item.school))
 const cityFor=id=>rankedNames.find(p=>p.id===id).campusCity||programs.find(p=>p.id===id).city
-assert.deepEqual(topIds.map(cityFor),['合肥','上海','合肥','杭州','苏州','杭州','上海','杭州','合肥','深圳'])
+assert.deepEqual(topIds.map(cityFor),['合肥','上海','合肥','北京','杭州','杭州','北京','苏州','杭州','北京'])
 assert.equal(picks.goals.length,8)
 for(const goal of picks.goals){
  assert.equal(goal.ids.length,3)
@@ -196,3 +196,17 @@ const rankingTexts=editions.map(html=>{
  return html.slice(start,end).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
 })
 assert.equal(new Set(rankingTexts).size,1,'Top 10 and goal advice must agree in all three editions')
+
+const soft=programs.filter(p=>p.id.startsWith('c-pku-ss-'))
+assert.deepEqual(soft.map(p=>[p.exam,p.math,p.quota]),[['408',1,81],['408',1,135],['803',1,50],['831',2,62]])
+assert.equal(picks.items[3].paired,soft[1].id)
+assert.equal(soft[0].quota+soft[1].quota,216)
+assert.equal(gradeProgram(soft[3],scored.find(r=>r.id===soft[3].id)).level,5)
+const report=read(base+'guide.md')
+for(const r of picks.items)assert.ok(report.includes(r.reason),r.id)
+for(const g of picks.goals)assert.ok(report.includes(g.why),g.name)
+for(const key of ['soft','chips']){
+ assert.ok(report.includes(read('content/'+key+'.md').trim()))
+ for(const h of editions)assert.ok(h.includes('id="note-'+key+'"'))
+}
+console.log('Top 10、八类目标、北大软微与芯片专题内容同步')

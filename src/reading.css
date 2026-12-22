@@ -38,7 +38,7 @@ footer{background:var(--page)}
 .letter p{margin:14px 0;line-height:inherit;text-align:justify;overflow-wrap:break-word}
 .letter strong,.letter b{font-weight:650;color:var(--tone)}
 .letter .opening p{margin:11px 0}
-.letter .opening p:first-child strong{white-space:nowrap;background:linear-gradient(transparent 57%,var(--marker) 57%);color:var(--hover)}
+.letter .opening p:first-child strong{box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(transparent 57%,var(--marker) 57%);color:var(--hover)}
 .letter .opening{padding:0 0 1px}
 .letter section{margin-top:43px;scroll-margin-top:84px}
 .letter section:first-of-type{margin-top:28px}
