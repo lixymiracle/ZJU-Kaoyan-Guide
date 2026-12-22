@@ -41,3 +41,14 @@ table:has(th:nth-child(5):last-child) :is(th,td){padding:6px}
 .studySheet .scroll:has(table th:nth-child(3):last-child) th:nth-child(2){width:21%}
 .studySheet h3{margin:14px 0 6px}
 .studySheet p{line-height:1.72;margin:7px 0}
+.techSheet{line-height:1.72}
+.techSheet :is(h2,h3){margin:17px 0 7px}
+.techSheet h3:first-child{font-size:21px}
+.techSheet .scroll:has(table th:nth-child(3):last-child) th:first-child{width:10%}
+.techSheet .scroll:has(table th:nth-child(3):last-child) th:nth-child(2){width:28%}
+.techSheet table{font-size:14px}
+.techSheet table a{white-space:nowrap}
+.techSheet code{font:13px/1.5 monospace;color:#194c83;overflow-wrap:anywhere}
+.techSheet :is(td,th){padding:8px;line-height:1.62}
+.techSheet tr td:first-child{font-weight:650;color:#1b60d4;text-align:center}
+.techSheet tr th:first-child{text-align:center}

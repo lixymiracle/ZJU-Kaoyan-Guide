@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import {buildHistory,csvRows,reportTables,ranksAt400,method,goals} from './history.mjs'
-import {pythonStudy,plotUrl} from './pythonStudy.mjs'
+import {pythonStudy,plotUrl,site} from './pythonStudy.mjs'
 import MarkdownIt from 'markdown-it'
 const md=new MarkdownIt({html:false,linkify:false})
 const read=f=>fs.readFileSync(f,'utf8')
@@ -19,9 +19,10 @@ const cases=data.map(p=>{
  return {title,html:md.render(article)}
 })
 // Compile each edition from the same ordered choices, topic text and project records.
+const topicHTML=raw=>md.render(raw).replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
 const topics=[['zjusoft','浙大软件学院，跨考软件工程有多难？'],['soft','北大软微，四个统考方向怎么选？'],['chips','跨考微电子与集成电路，就业认可度如何？'],['risks','招生名额和复试线，哪些地方容易误判？'],['computing','计算机与电子信息，怎么选专业课和工作？']].map(([key,title])=>{
  const raw=read('content/'+key+'.md').trim()
- const html=md.render(raw).replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
+ const html=topicHTML(raw)
  return {key,title,raw,html}
 })
 const picks=JSON.parse(read('data/recommendations.json'))
@@ -40,6 +41,22 @@ const rankedNote=[
  }), '',
  '第 4 名浙大软院只计软件工程。第 5 名北大软微 01、02 统一排名，合为一项。第 4、8 名按 4–5 星评估，未系统补课先按 5 星准备。偏向芯片设计可另看北大软微 03，详见第四章。'
 ].join('\n')
+// Keep the technical shortlist separate, deriving titles, locations and original ranks from the main list.
+const technical=JSON.parse(read('data/long-term.json')).map(t=>{
+ const rank=picks.items.findIndex(p=>p.id===t.id)
+ if(rank<0)throw Error('Missing Top 10 entry: '+t.id)
+ const {school,name,campusCity}=picks.items[rank]
+ return {...t,rank:rank+1,school,name,city:campusCity||data.find(p=>p.id===t.id).city}
+})
+const feature=read('content/llm.md').trim()
+const [heading,...body]=feature.split('\n')
+const [before,after]=body.join('\n').split('{{tech5}}')
+const longTerm={title:heading.slice(3),before:topicHTML(before),after:topicHTML(after),items:technical}
+const techTable=[
+ '| 顺序 | 院校与专业 | 推荐课题与取舍 |','|---|---|---|',
+ ...technical.map((t,i)=>'| '+(i+1)+' | **'+t.school+'**（'+t.city+'）'+t.name+' · 综合第 '+t.rank+' · '+link(['试学',site+'#/python/route/'+t.id])+' | **'+t.focus+'**　'+t.why+' '+link(t.source)+' |')
+].join('\n')
+const techNote=feature.replace('{{tech5}}',techTable)
 const goalsNote=[
  '## 八个目标下的前三项推荐','',
  '| 目标 | 依次推荐 | 调整顺序的条件 |','|---|---|---|',
@@ -48,7 +65,7 @@ const goalsNote=[
 const chapters=list.map(([title,desc],i)=>{
  const id=String(i+1).padStart(2,'0')
  let raw=read('content/'+id+'.md').trim()
- if(id==='01')raw=raw.replace('## 一页结论',rankedNote+'\n\n## 一页结论')
+ if(id==='01')raw=raw.replace('## 一页结论',rankedNote+'\n\n'+techNote+'\n\n## 一页结论')
  const special=topics.filter(t=>({zjusoft:'04',soft:'04',chips:'04',risks:'05',computing:'03'})[t.key]===id)
  if(id==='05')raw=reportTables(history)+'\n\n'+raw.replace('{{rank400}}',ranksAt400(history))
  if(special.length)raw+='\n\n'+special.map(t=>'## '+t.title+'\n\n'+t.raw).join('\n\n')
@@ -59,7 +76,7 @@ const chapters=list.map(([title,desc],i)=>{
  let html=md.render(raw)
  if(id==='10')html=html.replace(plotUrl,'data:image/png;base64,'+fs.readFileSync('src/cruise.png').toString('base64'))
  html=html.replace(/<h2>(.*?)<\/h2>/g,(_,title)=>{toc.push(title.replace(/<[^>]+>/g,''));return '<h2 id="toc'+(toc.length-1)+'">'+title+'</h2>'}).replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>').replaceAll('<a href="http','<a target="_blank" rel="noopener" href="http')
- return {id,title,desc,html,toc,...(special.length?{topics:special.map(({key,title,html})=>({key,title,html}))}:{}),text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
+ return {id,title,desc,html,toc,...(id==='01'?{longTerm}:{}),...(special.length?{topics:special.map(({key,title,html})=>({key,title,html}))}:{}),text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')}
 })
 fs.writeFileSync('src/chapters.json',JSON.stringify(chapters))
 const headers=['编号','院校','培养单位','方向','专业组','地点','专业代码','专业课','科目','英语','数学','2027统考参考人数','性质','名额范围','共享计划标识（相同勿重复加总）','备选类型','公共课其他组合','学制_年','全程学费_万元','复试','说明','出处']

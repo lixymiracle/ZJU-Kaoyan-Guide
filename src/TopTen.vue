@@ -1,4 +1,5 @@
 <script setup>
+import LongTerm from './LongTerm.vue'
 import picks from '../data/recommendations.json'
 import {byId,plan} from './base'
 import {rating} from './ratings'
@@ -59,6 +60,8 @@ const number=n=>String(n).padStart(2,'0')
   <p class="sourceLine">* 表示难度暂评。第 4 名浙大软院和第 8 名金融科技视基础按 4–5 星估计，未系统补课按 5 星准备。人数为 2027 年计划或差额，合计数不能当成单个方向名额。2028 年报考前请复核当年目录。浙大和中科大的 845 各自命题，中科大这两个学院的控制专硕同卷。</p>
   <p class="sourceLine">培养安排可查 <a href="https://iat.ustc.edu.cn/iat/pyms.html" target="_blank" rel="noopener">先研院培养模式 ↗</a>　<a href="https://iat.ustc.edu.cn/iat/2027sjjd2027sjjd/20260610/7964.html" target="_blank" rel="noopener">实践基地 ↗</a>　<a href="https://me.sjtu.edu.cn/YanJS/mainnotice/7636.html" target="_blank" rel="noopener">上交临港班住宿说明 ↗</a></p>
 </section>
+
+<LongTerm/>
 
 <section id="note-goals" class="goalPicks">
   <h2><span>02</span>就业和备考目标不同，优先选哪三项？</h2>

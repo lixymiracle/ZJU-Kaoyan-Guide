@@ -45,6 +45,10 @@ for(const ch of c){
       box.classList.add('studySheet')
     }
     if(items[j]===ranking)box=sheet(ch.id,ch.title)
+    if(ch.longTerm && items[j].matches('h2,h3') && [ch.longTerm.title,'大模型能写程序，还要练什么？','一页结论'].includes(items[j].textContent)){
+      box=sheet(ch.id,ch.title)
+      if(items[j].textContent!=='一页结论')box.classList.add('techSheet')
+    }
     const seq=[items[j]]
     while(/^H[1-4]$/.test(seq.at(-1).tagName)&&j+1<items.length)seq.push(items[++j])
     let start=box.lastElementChild;seq.forEach(x=>box.append(x))

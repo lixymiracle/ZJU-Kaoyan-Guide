@@ -16,6 +16,7 @@ const props=defineProps({path:String})
 const sections=[
  ['start','我的建议'],
  ['top10','院校与专业 Top 10'],
+ ['llm','大模型时代如何选专业'],
  ['goals','按就业目标选校'],
  ['difficulty','报考难度与分档'],
  ['soft','浙大软院与北大软微'],
@@ -32,6 +33,8 @@ const sections=[
  ['python','Python 与 AI 陪练'],
  ['plan','接下来怎么准备']
 ]
+const numbered=sections.filter(([key])=>key!=='llm')
+const sectionLabel=key=>key==='llm'?'AI':key==='start'?'—':String(numbered.findIndex(([k])=>k===key)).padStart(2,'0')
 const active=ref('start'), list=ref(null)
 const controls=[['m-ustc-iat','中科大先研院'],['m-ustc-ist','中科大信息学院'],['m-zju-c','浙大控制学院'],['m-nju','南大控制工程']].map(([id,label])=>({p:byId(id),label}))
 const dest=placement.find(r=>r.year===2026)
@@ -62,7 +65,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <div class="adviceLayout">
 <aside class="noteRail" aria-label="本文目录">
   <h2>本文目录</h2>
-  <a v-for="([k,name],i) in sections" :key="k" :href="'#/home/'+k" :class="{current:active===k}" :aria-current="active===k?'location':undefined" @click="showPart(k)"><span>{{i?String(i).padStart(2,'0'):'—'}}</span>{{name}}</a>
+  <a v-for="[k,name] in sections" :key="k" :href="'#/home/'+k" :class="{current:active===k}" :aria-current="active===k?'location':undefined" @click="showPart(k)"><span>{{sectionLabel(k)}}</span>{{name}}</a>
   <div class="noteLinks">
     <a href="./advice.html" download="给浙大车辆同学的考研建议.html"><FileDown/>保存转发版网页</a>
     <a href="#/report/01"><BookOpen/>阅读十章长文</a>
@@ -73,7 +76,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <article class="letter" id="note-start">
 <div class="dateline"><span>2028 年入学 · 统考</span><i></i><time datetime="2026-12-22">2026 年 12 月 22 日更新</time>
 <details ref="list" class="shortList"><summary>目录 <ChevronDown :size="14"/></summary>
-<div><a v-for="([k,name],i) in sections" :href="'#/home/'+k" @click="showPart(k)">{{i?String(i).padStart(2,'0'):'—'}}　{{name}}</a><button @click="list.open=false;printNote()">打印这篇建议</button></div></details></div>
+<div><a v-for="[k,name] in sections" :href="'#/home/'+k" @click="showPart(k)">{{sectionLabel(k)}}　{{name}}</a><button @click="list.open=false;printNote()">打印这篇建议</button></div></details></div>
 <h1>给浙大车辆同学的考研建议</h1>
 <div class="opening">
 <p><strong>我建议你先试试控制方向，再拿上交机械做比较。</strong>还没认定某个行业，希望硕士毕业后直接工作，可以先看中科大先研院控制、上交机械 01 和中科大信息学院控制。三项都能用到车辆本科基础，也可以避开传热学。</p>
@@ -81,7 +84,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <p><strong>想做车规芯片，先分清要用芯片还是设计芯片。</strong>车载控制器开发可以从车辆和控制切入。要设计数字电路，得在找实习前拿出自己写过、验证过的硬件模块。</p>
 </div>
 
-<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/zjusoft">浙大软院 ↓</a>　<a href="#/home/pkusoft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a>　<a href="#/python">Python 试学 →</a>　<a href="#/ai">AI 学习助手 →</a></div>
+<div class="sourceLine quickNote"><a href="#/home/top10">Top 10 ↓</a>　<a href="#/home/llm">大模型时代如何选专业 ↓</a>　<a href="#/home/goals">就业目标 ↓</a>　<a href="#/home/difficulty">难度评级 ↓</a>　<a href="#/home/zjusoft">浙大软院 ↓</a>　<a href="#/home/pkusoft">北大软微 ↓</a>　<a href="#/home/chips">跨考芯片 ↓</a>　<a href="#/home/scores">历年成绩 ↓</a>　<a href="#/home/risks">报考风险 ↓</a>　<a href="#/home/schools">高校与院所 ↓</a>　<a href="#/home/industry">行业备选 ↓</a>　<a href="#/python">Python 试学 →</a>　<a href="#/ai">AI 学习助手 →</a></div>
 <TopTen/>
 <Difficulty/>
 <Focus/>

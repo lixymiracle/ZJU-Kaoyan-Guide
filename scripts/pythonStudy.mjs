@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 
 const study=JSON.parse(fs.readFileSync('data/python.json','utf8'))
-const site='https://lixymiracle.github.io/ZJU-Kaoyan-Guide/'
+export const site='https://lixymiracle.github.io/ZJU-Kaoyan-Guide/'
 export const plotUrl='https://raw.githubusercontent.com/lixymiracle/ZJU-Kaoyan-Guide/main/src/cruise.png'
 const link=(label,url)=>'['+label+']('+url+')'
 const download=(label,file)=>link(label,site+'downloads/'+file)

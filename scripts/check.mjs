@@ -171,7 +171,11 @@ const picks=data('recommendations')
 const topIds=picks.items.map(item=>item.id)
 const rankedNames=[...picks.items,...picks.extra]
 assert.equal(picks.criteria.reduce((sum,[,weight])=>sum+weight,0),100)
-assert.equal(topIds.length,10)
+assert.deepEqual(topIds,['m-ustc-iat','m-sjtu-m','m-ustc-ist','c-zju-se','c-pku-ss-se','m-zju-c','m-zju-me','c-pku-ss-fin','m-nju','c-zju-ic-02'])
+const technical=data('long-term')
+const techIds=technical.map(t=>t.id)
+assert.deepEqual(techIds,['m-ustc-ist','m-zju-c','m-ustc-iat','c-zju-se','m-sjtu-m'])
+assert.deepEqual(techIds.map(id=>topIds.indexOf(id)+1),[3,6,1,4,2])
 assert.equal(new Set(rankedNames.map(item=>item.id)).size,rankedNames.length)
 assert.ok(rankedNames.every(item=>ids.has(item.id)&&item.short))
 assert.ok(picks.items.every(item=>item.reason&&item.name&&item.school))
@@ -183,10 +187,21 @@ for(const goal of picks.goals){
  assert.equal(new Set(goal.ids).size,3)
  assert.ok(goal.name&&goal.why&&goal.ids.every(id=>rankedNames.some(item=>item.id===id)))
 }
-const rankingTexts=editions.map(html=>{
+const rankingTexts=editions.map((html,i)=>{
  const start=html.indexOf('<section id="note-top10"')
  const middle=html.indexOf('<section id="note-goals"')
  const end=html.indexOf('<section id="note-difficulty"')
+ const feature=html.indexOf('<section id="note-llm"')
+ assert.ok(start<feature&&feature<middle)
+ assert.equal(html.split('id="note-llm"').length,2)
+ const topic=html.slice(feature,middle)
+ assert.ok(topic.includes('大模型时代如何选专业')&&topic.includes('长期技术发展 Top 5'))
+ assert.deepEqual(Array.from(topic.matchAll(/data-tech-pick="([^"]+)"/g),m=>m[1]),techIds)
+ const route=i===2?'#py-route-':'#/python/route/'
+ for(const [index,t] of technical.entries()){
+   const row=topic.split('data-tech-pick="')[index+1].split('</li>')[0]
+   for(const token of [t.why,t.focus,t.source[1],cityFor(t.id),'综合第 '+(topIds.indexOf(t.id)+1)+' 名','href="'+route+t.id+'"'])assert.ok(row.includes(token),token)
+ }
  assert.ok(html.indexOf('class="opening"')>=0&&html.indexOf('class="opening"')<start&&start<middle&&middle<end)
  assert.deepEqual(Array.from(html.slice(start,middle).matchAll(/data-pick="([^"]+)"/g),m=>m[1]),topIds)
  assert.equal((html.slice(middle,end).match(/<tbody/g)||[]).length,8)
@@ -208,6 +223,12 @@ assert.equal(soft[0].quota+soft[1].quota,216)
 assert.equal(gradeProgram(soft[3],scored.find(r=>r.id===soft[3].id)).level,5)
 const report=read(base+'guide.md')
 for(const r of picks.items)assert.ok(report.includes(r.reason),r.id)
+const techReport=report.split('## 大模型时代如何选专业\n')[1].split('## 一页结论')[0]
+assert.deepEqual(Array.from(techReport.matchAll(/#\/python\/route\/([\w-]+)/g),m=>m[1]),techIds)
+for(const t of technical){
+ assert.ok(techReport.includes(t.why)&&techReport.includes(t.focus)&&isURL(t.source[1])&&techReport.includes(t.source[1]))
+}
+assert.ok(!techReport.includes('{{tech5}}'))
 for(const g of picks.goals)assert.ok(report.includes(g.why),g.name)
 for(const key of ['soft','chips','risks','computing','zjusoft']){
  assert.ok(report.includes(read('content/'+key+'.md').trim()))
@@ -287,14 +308,14 @@ assert.ok(editions[2].includes(scoresCSV.toString('base64')))
 assert.doesNotMatch(report,/\{\{rank400\}\}/)
 for(const h of editions){
  const article=h.match(/<article class="letter"[\s\S]*?<\/article>/)[0]
- assert.equal((article.match(/<section id="note-/g)||[]).length,16)
+ assert.equal((article.match(/<section id="note-/g)||[]).length,17)
  assert.match(article,/<details id="note-sjtu" class="schoolDeep">/)
  assert.ok(article.indexOf('id="note-risks"')<article.indexOf('id="note-sjtu"')&&article.indexOf('id="note-sjtu"')<article.indexOf('id="note-schools"'))
  assert.deepEqual(Array.from(article.matchAll(/id="history-([^"]+)"/g),m=>m[1]),topIds)
  const plot=article.match(/<figure class="scorePlot">[\s\S]*?<\/figure>/)[0]
  assert.deepEqual(Array.from(plot.matchAll(/data-group="([^"]+)"/g),m=>m[1]),distReport.groups.filter(g=>g.rows[2].shortlist.counts).map(g=>g.id))
 }
-console.log('16 节目录、默认折叠专题、Top 10 三年记录和 '+fullGroups+' 组完整入围或录取分布校验通过')
+console.log('16 个编号章节、长期技术 Top 5 专题、默认折叠专题、Top 10 三年记录和 '+fullGroups+' 组完整入围或录取分布校验通过')
 
 const study=data('python')
 assert.equal(study.projects.length,7)

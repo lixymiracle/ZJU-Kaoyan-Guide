@@ -4,7 +4,7 @@
 
 **[打开交互网站](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/)**　·　[轻量转发版](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html)　·　[完整报告 PDF](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/downloads/guide.pdf)
 
-[院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[浙大软院](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/zjusoft)　·　[北大软微](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/pkusoft)　·　[跨考芯片与就业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/chips)　·　[三年分数与目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/scores)　·　[报考风险](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/risks)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
+[院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[大模型时代如何选专业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/llm)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[浙大软院](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/zjusoft)　·　[北大软微](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/pkusoft)　·　[跨考芯片与就业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/chips)　·　[三年分数与目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/scores)　·　[报考风险](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/risks)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
 
 ## 开始阅读
 
@@ -21,7 +21,9 @@
 
 ## 首页推荐与难度表
 
-开篇结论之后是综合推荐 Top 10 和八类目标各自的前三。学校旁标注学校或对应校区所在城市，城市不参与排序。第 4 名为浙大软院软件工程。第 5 名合并北大软微统一排名的 01 和 02 方向，详情和评级分别列出。转发版、PDF 与 Markdown 同步提供推荐与专题。
+开篇结论之后依次是综合推荐 Top 10、大模型时代的长期技术发展 Top 5 和八类目标各自的前三。学校旁标注学校或对应校区所在城市，城市不参与排序。第 4 名为浙大软院软件工程。第 5 名合并北大软微统一排名的 01 和 02 方向，详情和评级分别列出。转发版、PDF 与 Markdown 同步提供推荐与专题。
+
+[大模型时代如何选专业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/advice.html#note-llm)面向准备毕业后工作的车辆本科生。对照五项推荐的综合名次、研究课题与 Python 试学路线，试着在不同坡度下验证同一个巡航控制器。PDF 和 Markdown 在第一章。编辑专题正文用 `content/llm.md`，技术排序和推荐理由在 `data/long-term.json`，综合排序仍由 `data/recommendations.json` 提供。
 
 难度表与 Top 10 同序，北大软微 01、02 分行，另有 5 项补充对照、8 项清北和中科院方向及其余 116 项。四个分项分别为专业课难度、初试竞争、复试难度、跨考成本，取 1 至 5 分。星级是以浙大车辆必修课为起点、尚未系统学习 408 时的备考建议，无法预测个人录取率。待核项保留空值，暂评分档标星号。
 
