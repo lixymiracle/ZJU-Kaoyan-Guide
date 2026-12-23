@@ -1,11 +1,13 @@
 <script setup>
 import data from './topHistory.json'
+import {degree} from './degrees'
+import {byId} from './base'
 import ScorePlot from './ScorePlot.vue'
 const {groups,mixed,method,goals}=data
 const nextStep={
  'm-ustc-ist':'2026 年仅核实 360 分线。用中科大 845 测分，另记数学与专业课合计，并单练 C 语言上机。',
  'c-pku-ss-se':'以 408 同卷练习记录四科失分。往年合组范围更大，不把学院合计分布当成 01、02 的目标。',
- 'c-pku-ss-fin':'按英一数二和 831 限时测，单列经济学计算和论述失分。不要套用 408 组的成绩。',
+ 'c-pku-ss-ic':'三年复试线据第三方转录。没有单列的录取分布，先按 803 书目限时练组合逻辑和时序逻辑，再用硬件描述语言验证。',
  'c-zju-ic-02':'旧卷与新卷不可直接换算。用 842 单独测信号和数电，待首批改考结果公布后再定分数。'
 }
 const number=n=>String(n).padStart(2,'0')
@@ -37,7 +39,7 @@ const tableLabels=['组别','人数','最低','下四分位','中位','上四分
    <span class="studyGoal"><strong v-if="g.target"><span class="mobileGoal">目标 </span>{{g.target}} 分</strong><span>{{g.target?'按'+g.basis+'组':g.basis}}</span></span>
   </summary>
   <div class="yearBody">
-   <div class="recordTitle"><b>{{g.short}}</b><span>{{g.target?'强化模拟目标 '+g.target+' 分，按 2026 年'+g.basis+'组上四分位设置。':nextStep[g.id]}}</span></div>
+   <div class="recordTitle"><b>{{g.short}}<br/>{{byId(g.id).code}} · {{degree(byId(g.id))}}</b><span>{{g.target?'强化模拟目标 '+g.target+' 分，按 2026 年'+g.basis+'组上四分位设置。':nextStep[g.id]}}</span></div>
    <p v-if="g.id==='c-zju-se'" class="sourceLine">* 2026 年入围上四分位是 402，按全榜规则取整到 405 分。练习时先争取稳定在 395–400 分，再冲这个目标。<a href="#/home/zjusoft">对比两院的上机和面试权重 ↑</a></p>
    <div class="recordYear" v-for="row in [...g.rows].reverse()" :key="row.year">
     <b>{{row.year}} 年　复试线 {{row.lineLabel}}</b>

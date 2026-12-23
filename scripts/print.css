@@ -29,16 +29,25 @@ table{width:100%;font-size:13px;line-height:1.6;border-collapse:collapse;margin:
 .dataSummary td,.dataSummary th{padding:2px 9px}.dataSummary .bars{height:25px}.dataSummary h2{margin:14px 0 8px}
 .entry.compact{padding:17px 21px}.entry.compact p,.entry.compact .links{font-size:13px;line-height:1.55;margin:6px 0}.entry.compact .numbers{margin:9px 0}
 .scroll:has(table th:nth-child(3):last-child) th:nth-child(2){width:31%}
-.allPicks td,.allPicks th{padding:6px 9px;line-height:1.5}
+.allPicks table{table-layout:fixed;font-size:13px}
+.allPicks td,.allPicks th{padding:6px;line-height:1.5}
+.allPicks th:nth-child(1){width:7%}.allPicks th:nth-child(2){width:28%}.allPicks th:nth-child(3){width:17%}
+.allPicks :is(th,td):nth-child(3){word-break:keep-all}
+.allPicks td:nth-child(3){font-size:12.5px;color:#194d91;font-variant-numeric:tabular-nums}
 .allPicks:before{content:'院校与专业 Top 10';font-weight:650;font-size:21px;color:#0e2e54}
 .opener{font-size:14.5px;line-height:1.58}.opener blockquote{margin:10px 0}.opener li{margin-bottom:3px}.opener h2{margin:14px 0 8px}.opener p{margin:7px 0}
 .dataSummary .bars span{width:232px;font-size:12.5px;white-space:nowrap}
 table:has(th:nth-child(5):last-child){font-size:12.5px;line-height:1.5}
 table:has(th:nth-child(5):last-child) :is(th,td){padding:6px}
+.softDegrees td:first-child strong{display:block}
+.softDegrees th:first-child{width:29%}
+.softDegrees th:nth-child(2){width:14%}
+.softDegrees th:nth-child(3){width:18%}
 .studySheet img{display:block;width:495px;height:327px;margin:auto;object-fit:contain}
 .studySheet pre{background:#eff5fd;padding:10px 16px;font:14px/1.65 monospace}
 .studySheet .scroll:has(table th:nth-child(3):last-child) th:first-child{width:23%}
 .studySheet .scroll:has(table th:nth-child(3):last-child) th:nth-child(2){width:21%}
+.studySheet.studyRoutes :is(td,th){padding:5px 7px;line-height:1.54}
 .studySheet h3{margin:14px 0 6px}
 .studySheet p{line-height:1.72;margin:7px 0}
 .techSheet{line-height:1.72}

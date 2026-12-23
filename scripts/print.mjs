@@ -1,11 +1,12 @@
 // Rebuild the paginated edition from the same chapters as the site.
 // Supply an installed Playwright module via PLAYWRIGHT_PATH if it is not on the node search path.
+import {degree} from '../src/degrees.js'
 import fs from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH||'playwright')
 const get=f=>JSON.parse(fs.readFileSync(f,'utf8'))
-const chapters=get('src/chapters.json'), programs=get('data/programs.json'), jobs=get('data/jobs.json')
+const chapters=get('src/chapters.json'), programs=get('data/programs.json').map(p=>({...p,degree:degree(p)})), jobs=get('data/jobs.json')
 const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',headless:true})
 try{
 const page=await browser.newPage({viewport:{width:795,height:1124}})
@@ -14,10 +15,10 @@ const splash='data:image/png;base64,'+fs.readFileSync('site/public/art/campus.pn
 const style=fs.readFileSync('scripts/print.css','utf8')
 await page.setContent('<html lang="zh-CN"><meta charset=utf-8><title>车辆工程考研择校指南 · 2028</title><style>'+style+'</style><body></body></html>')
 await page.evaluate(({chapters:c,programs:d,jobs,jpg})=>{
-const sheet=(idx,t)=>{let x=document.createElement('section');document.body.append(x);x.innerHTML='<header><strong>研途指南</strong>　/　2028 硕士统考<span>'+idx+'　'+t+'</span></header><main></main><footer>车辆工程考研择校指南　 ·　2026.12.22<span>'+String(document.querySelectorAll('section').length).padStart(2,'0')+'</span></footer>';return x.querySelector('main')}
+const sheet=(idx,t)=>{let x=document.createElement('section');document.body.append(x);x.innerHTML='<header><strong>研途指南</strong>　/　2028 硕士统考<span>'+idx+'　'+t+'</span></header><main></main><footer>车辆工程考研择校指南　 ·　2026.12.23<span>'+String(document.querySelectorAll('section').length).padStart(2,'0')+'</span></footer>';return x.querySelector('main')}
 const first=sheet('','')
 first.parentElement.className='front'
-first.innerHTML='<b class="badge">研途指南　 /　 2028 硕士统考</b><h1>车辆工程考研<br><em>择校指南</em></h1><p>浙江大学车辆工程本科生的专业选择、备考与职业规划</p><img src="'+jpg+'"><div class="footbox"><strong>2024 — 2027</strong><br>历史招录与最新计划　 /　 10 章报告　 /　 '+d.length+' 条院校项目记录</div><p class="small">2026 年 12 月 22 日　　独立研究 · 非院校官方出版物</p>'
+first.innerHTML='<b class="badge">研途指南　 /　 2028 硕士统考</b><h1>车辆工程考研<br><em>择校指南</em></h1><p>浙江大学车辆工程本科生的专业选择、备考与职业规划</p><img src="'+jpg+'"><div class="footbox"><strong>2024 — 2027</strong><br>历史招录与最新计划　 /　 10 章报告　 /　 '+d.length+' 条院校项目记录</div><p class="small">2026 年 12 月 23 日　　独立研究 · 非院校官方出版物</p>'
 const index=sheet('导读','报告目录')
 let ids=[]
 function banner(n,title,lead){return '<div class="banner"><span>'+n+'</span><h1>'+title+'</h1><p>'+lead+'</p></div>'}
@@ -35,6 +36,7 @@ for(const ch of c){
  if(ch.id==='04'){
    // Keep the software admissions and quartile tables together on a page.
    for(const t of tmp.querySelectorAll('table')){
+     if(t.querySelector('th')?.textContent==='方向 · 专业代码与授予学位')t.classList.add('softDegrees')
      if(['入学年','软院电子信息','2026 普通统考'].includes(t.querySelector('th')?.textContent))t.classList.add('softwareStats')
    }
  }
@@ -43,6 +45,7 @@ for(const ch of c){
     if(ch.id==='10' && items[j].matches('h2') && /^(Python 入门|上坡定速巡航|七个 GitHub|进阶选读|Top 10 各自|已会编程)/.test(items[j].textContent)){
       box=sheet(ch.id,ch.title)
       box.classList.add('studySheet')
+      if(items[j].textContent.startsWith('Top 10 各自'))box.classList.add('studyRoutes')
     }
     if(items[j]===ranking)box=sheet(ch.id,ch.title)
     if(ch.longTerm && items[j].matches('h2,h3') && [ch.longTerm.title,'大模型能写程序，还要练什么？','一页结论'].includes(items[j].textContent)){
@@ -100,7 +103,7 @@ for(let i=0;i<d.length;i+=2){
  for(let p of d.slice(i,i+2)){
  let n=d.indexOf(p)+1
  let z=document.createElement('div');z.className='entry'
- z.innerHTML='<div class="label">'+String(n).padStart(2,'0')+'　'+p.school+' · '+p.dept+'　 /　 '+p.field+'</div><h2>'+p.name+'</h2><div class="attrs">'+p.code+'　  '+p.city+'　 /　'+(p.public||('英'+(p.en===1?'一':'二')+'数'+(p.math===1?'一':'二')))+'　 /　'+p.exam+' '+p.subject+'</div><div class="numbers">'+[['2027 · '+(p.countScope||p.scope),p.quota!=null?p.quota+' 人':'待核'],['学制',p.years?p.years+' 年':'待核'],['全程学费',p.fee!=null?p.fee+' 万元':'待核']].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')+'</div><p><b>复试</b>　'+p.retest+'</p><p>'+p.notes+'</p><div class="links">'+links(p.links)+'</div>'
+ z.innerHTML='<div class="label">'+String(n).padStart(2,'0')+'　'+p.school+' · '+p.dept+'　 /　 '+p.field+'</div><h2>'+p.name+'</h2><div class="attrs">'+p.code+' · '+p.degree+'　 '+p.city+'　 /　'+(p.public||('英'+(p.en===1?'一':'二')+'数'+(p.math===1?'一':'二')))+'　 /　'+p.exam+' '+p.subject+'</div><div class="numbers">'+[['2027 · '+(p.countScope||p.scope),p.quota!=null?p.quota+' 人':'待核'],['学制',p.years?p.years+' 年':'待核'],['全程学费',p.fee!=null?p.fee+' 万元':'待核']].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')+'</div><p><b>复试</b>　'+p.retest+'</p><p>'+p.notes+'</p><div class="links">'+links(p.links)+'</div>'
  box.appendChild(z)
  if(z.lastElementChild.getBoundingClientRect().bottom+15>z.getBoundingClientRect().bottom)z.classList.add('compact')
  if(z.scrollHeight>z.clientHeight+1)throw Error('项目卡超长 '+p.id)

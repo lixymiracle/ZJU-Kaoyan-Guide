@@ -1,3 +1,4 @@
+import {degree} from '../src/degrees.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read=f=>fs.readFileSync(f,'utf8')
@@ -171,7 +172,15 @@ const picks=data('recommendations')
 const topIds=picks.items.map(item=>item.id)
 const rankedNames=[...picks.items,...picks.extra]
 assert.equal(picks.criteria.reduce((sum,[,weight])=>sum+weight,0),100)
-assert.deepEqual(topIds,['m-ustc-iat','m-sjtu-m','m-ustc-ist','c-zju-se','c-pku-ss-se','m-zju-c','m-zju-me','c-pku-ss-fin','m-nju','c-zju-ic-02'])
+assert.deepEqual(topIds,['m-ustc-iat','m-sjtu-m','m-ustc-ist','c-zju-se','c-pku-ss-se','m-zju-c','c-pku-ss-ic','m-zju-me','m-nju','c-zju-ic-02'])
+const expectedCodes=['085400','085500','085400','085400','085400','085400','085400','085500','085406','085400']
+assert.deepEqual(topIds.map(id=>programs.find(p=>p.id===id).code),expectedCodes)
+assert.ok(read(base+'programs.csv').includes('"专业代码","授予学位"'))
+for(const p of programs){
+ const award=degree(p)
+ assert.ok(read(base+'programs.csv').includes('"'+p.code+'","'+award+'","'+p.exam+'"'),p.id)
+ if(p.id.startsWith('c-pku-ss-'))assert.deepEqual([p.code,award],['085400','电子信息硕士'])
+}
 const technical=data('long-term')
 const techIds=technical.map(t=>t.id)
 assert.deepEqual(techIds,['m-ustc-ist','m-zju-c','m-ustc-iat','c-zju-se','m-sjtu-m'])
@@ -180,7 +189,7 @@ assert.equal(new Set(rankedNames.map(item=>item.id)).size,rankedNames.length)
 assert.ok(rankedNames.every(item=>ids.has(item.id)&&item.short))
 assert.ok(picks.items.every(item=>item.reason&&item.name&&item.school))
 const cityFor=id=>rankedNames.find(p=>p.id===id).campusCity||programs.find(p=>p.id===id).city
-assert.deepEqual(topIds.map(cityFor),['合肥','上海','合肥','宁波','北京','杭州','杭州','北京','苏州','杭州'])
+assert.deepEqual(topIds.map(cityFor),['合肥','上海','合肥','宁波','北京','杭州','北京','杭州','苏州','杭州'])
 assert.equal(picks.goals.length,8)
 for(const goal of picks.goals){
  assert.equal(goal.ids.length,3)
@@ -205,6 +214,11 @@ const rankingTexts=editions.map((html,i)=>{
  assert.ok(html.indexOf('class="opening"')>=0&&html.indexOf('class="opening"')<start&&start<middle&&middle<end)
  assert.deepEqual(Array.from(html.slice(start,middle).matchAll(/data-pick="([^"]+)"/g),m=>m[1]),topIds)
  assert.equal((html.slice(middle,end).match(/<tbody/g)||[]).length,8)
+ for(const [j,id] of topIds.entries()){
+   const row=html.split('data-pick="'+id+'"')[1].split('</tr>')[0]
+   const code=expectedCodes[j],award=code==='085500'?'机械硕士':'电子信息硕士'
+   assert.ok(row.includes(code)&&row.includes(award),id+' admissions code and degree')
+ }
  const cities=Array.from(html.slice(start,end).matchAll(/class="schoolCity">([^<]+)</g),m=>m[1])
  assert.deepEqual(cities,[...topIds,...picks.goals.flatMap(g=>g.ids)].map(cityFor))
  assert.ok(!html.slice(start,end).includes('<button'))
@@ -216,9 +230,10 @@ const soft=programs.filter(p=>p.id.startsWith('c-pku-ss-'))
 assert.deepEqual(soft.map(p=>[p.exam,p.math,p.quota]),[['408',1,81],['408',1,135],['803',1,50],['831',2,62]])
 assert.equal(picks.items[3].id,'c-zju-se')
 assert.equal(picks.items[4].paired,soft[1].id)
-assert.equal(picks.items[7].id,'c-pku-ss-fin')
+assert.equal(picks.items[6].id,'c-pku-ss-ic')
+assert.equal(picks.items[7].id,'m-zju-me')
 assert.equal(picks.items[9].id,'c-zju-ic-02')
-assert.ok(picks.extra.some(e=>e.id==='c-pku-ss-ic'))
+assert.ok(picks.extra.some(e=>e.id==='c-pku-ss-fin'))
 assert.equal(soft[0].quota+soft[1].quota,216)
 assert.equal(gradeProgram(soft[3],scored.find(r=>r.id===soft[3].id)).level,5)
 const report=read(base+'guide.md')
@@ -322,6 +337,10 @@ for(const h of editions){
  for(const fact of ['103 人','878','351','373','276','134','6%','12.25%','8.6 分','18.8 分','机考缺考','C++'])assert.ok(topic.includes(fact),fact)
  assert.ok(h.includes('id="rating-c-pku-ss-ic"'))
 }
+const ic=distReport.groups[6]
+assert.deepEqual(ic.rows.map(r=>r.line),[360,350,378])
+assert.equal(ic.target,null)
+assert.ok(ic.rows.every(r=>r.admit.n==null&&r.admit.med==null))
 assert.equal(distReport.mixed[1].admit.n,327)
 assert.equal(distReport.mixed[1].admit.med,376)
 assert.equal(history.get('m-zju-me-2026').line,null)
@@ -342,9 +361,10 @@ for(const h of editions){
 console.log('16 个编号章节、长期技术 Top 5 专题、默认折叠专题、Top 10 三年记录和 '+fullGroups+' 组完整入围或录取分布校验通过')
 
 const study=data('python')
+const routeIds=[...topIds,'c-pku-ss-fin']
 assert.equal(study.projects.length,7)
 assert.equal(study.exercises.length,4)
-assert.deepEqual(Object.keys(study.routes).sort(),[...topIds].sort())
+assert.deepEqual(Object.keys(study.routes).sort(),[...routeIds].sort())
 const keys=study.projects.map(x=>x.key)
 assert.equal(new Set(keys).size,keys.length)
 for(const [number,steps,task] of Object.values(study.routes)){
@@ -366,7 +386,7 @@ for(const file of lessons){
 assert.doesNotMatch(report,/\{\{python-study\}\}/)
 const fieldKeys=['all','basics','mechanical','control','computing','finance','ic']
 assert.deepEqual(study.fields.map(f=>f.key),fieldKeys)
-assert.deepEqual(study.fields.flatMap(f=>f.routes||[]).sort(),[...topIds].sort())
+assert.deepEqual(study.fields.flatMap(f=>f.routes||[]).sort(),[...routeIds].sort())
 for(const f of study.fields.slice(1)){
  assert.ok(f.name&&f.tip&&f.third&&f.fourth)
  assert.ok(f.projects.length&&f.projects.every(k=>keys.includes(k)),f.key)
@@ -390,9 +410,9 @@ for(const [i,html] of editions.entries()){
  }
  assert.match(part,/<details class="pyFold" id="py-fold">/)
  assert.deepEqual(Array.from(part.matchAll(/data-field="([^"]+)"/g),m=>m[1]),fieldKeys)
- assert.deepEqual(Array.from(part.matchAll(/id="py-route-([^"]+)"/g),m=>m[1]),topIds)
+ assert.deepEqual(Array.from(part.matchAll(/id="py-route-([^"]+)"/g),m=>m[1]),routeIds)
  assert.deepEqual(Array.from(part.matchAll(/data-project-key="([^"]+)"/g),m=>m[1]),keys)
- assert.deepEqual(Array.from(part.matchAll(/data-route-id="([^"]+)"/g),m=>m[1]),topIds)
+ assert.deepEqual(Array.from(part.matchAll(/data-route-id="([^"]+)"/g),m=>m[1]),routeIds)
  assert.deepEqual([...new Set(Array.from(part.matchAll(/download="([^"]+)"/g),m=>m[1]))],lessons)
  assert.ok(part.includes(fs.readFileSync('src/cruise.png').toString('base64')))
  for(const p of study.projects){
@@ -404,7 +424,7 @@ for(const [i,html] of editions.entries()){
  }
  for(const [,,task] of Object.values(study.routes))assert.ok(part.includes(task))
 }
-console.log('Python 试学 · 独立导航、6 个筛选方向、7 个 GitHub 项目、4 份原创练习、10 条学习路线和离线下载校验通过')
+console.log('Python 试学 · 独立导航、6 个筛选方向、7 个 GitHub 项目、4 份原创练习、10 条主榜路线、金融科技补充路线和离线下载校验通过')
 
 const coach=data('coach')
 const skillZip=coach.name+'.zip'

@@ -8,10 +8,10 @@ const download=(label,file)=>link(label,site+'downloads/'+file)
 const projects=new Map(study.projects.map(p=>[p.key,p]))
 
 export function pythonStudy(picks){
- const routes=picks.items.map(({id,short},i)=>{
+ const routes=[...picks.items,...picks.extra.filter(t=>study.routes[t.id])].map(({id,short},i)=>{
    const [num,keys,task]=study.routes[id]
    const steps=keys.map(k=>projects.get(k)).map(p=>link(p.short,p.example))
-   return '| '+(i+1)+' · '+short+' | 练习 '+num+' → '+steps.join(' → ')+' | '+task+' |'
+   return '| '+(i<picks.items.length?i+1:'补')+' · '+short+' | 练习 '+num+' → '+steps.join(' → ')+' | '+task+' |'
  })
  return [
   '## '+study.title,'',study.intro,'',

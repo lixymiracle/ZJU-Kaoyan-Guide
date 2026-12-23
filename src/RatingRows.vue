@@ -1,4 +1,5 @@
 <script setup>
+import {degree} from './degrees'
 import {ChevronDown} from 'lucide-vue-next'
 import {dimensions} from './ratings'
 import {exam,scopeLabel,plan,year} from './base'
@@ -24,7 +25,7 @@ defineProps({rows:Array,extra:Boolean})
       <span class="ratingWhy">{{g.reason}}</span>
     </summary>
     <div class="ratingDetails">
-      <div class="ratingMeta">{{g.p.school}} · {{g.p.dept}}　{{g.p.code}} {{g.p.name}}<br>{{g.p.public||exam(g.p)}}{{g.p.public?' · '+g.p.exam:''}} {{g.p.subject}}</div>
+      <div class="ratingMeta">{{g.p.school}} · {{g.p.dept}}　{{g.p.code}} · {{degree(g.p)}} · {{g.p.name}}<br>{{g.p.public||exam(g.p)}}{{g.p.public?' · '+g.p.exam:''}} {{g.p.subject}}</div>
       <dl v-if="g.paper">
         <template v-for="(k,i) in ['paper','entry','interview','gap']">
           <dt>{{dimensions[i]}}</dt><dd>{{g[k]}}</dd>

@@ -1,4 +1,5 @@
 <script setup>
+import {degree} from './degrees'
 import {programs} from './base'
 
 const choices = programs.filter(p => p.industry)
@@ -21,7 +22,7 @@ const schools = new Set(choices.map(p => p.school))
         <tr v-for="(p,i) in choices" :key="p.id" :class="{newSchool:i > 0 && p.school !== choices[i-1].school}">
           <th scope="row">
             <a :href="'#/project/'+p.id">{{p.school}} · {{p.name}}</a>
-            <small>{{p.code}} · {{p.dept}}</small>
+            <small>{{p.code}} · {{degree(p)}} · {{p.dept}}</small>
           </th>
           <td>
             <span class="industryField" aria-hidden="true">初试</span>

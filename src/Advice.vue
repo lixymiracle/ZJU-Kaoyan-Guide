@@ -1,6 +1,7 @@
 <script setup>
 import {ref,onMounted,onUnmounted,nextTick} from 'vue'
 import {ArrowUpRight,BookOpen,Printer,FileDown,ChevronDown} from 'lucide-vue-next'
+import {degree} from './degrees'
 import {byId,year,years,blank,jobs,chapters} from './base'
 import placement from '../data/placement.json'
 import TopHistory from './TopHistory.vue'
@@ -79,14 +80,14 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
   </div>
 </aside>
 <article class="letter" id="note-start">
-<div class="dateline"><span>2028 年入学 · 统考</span><i></i><time datetime="2026-12-22">2026 年 12 月 22 日更新</time>
+<div class="dateline"><span>2028 年入学 · 统考</span><i></i><time datetime="2026-12-23">2026 年 12 月 23 日更新</time>
 <details ref="list" class="shortList"><summary>目录 <ChevronDown :size="14"/></summary>
 <div><a v-for="[k,name] in sections" :href="'#/home/'+k" @click="showPart(k)">{{sectionLabel(k)}}　{{name}}</a><button @click="list.open=false;printNote()">打印这篇建议</button></div></details></div>
 <h1>给浙大车辆同学的考研建议</h1>
 <div class="opening">
 <p><strong>我建议你先试试控制方向，再拿上交机械做比较。</strong>愿意反复调试巡航控制器，先看中科大两院控制和浙大控制。更喜欢改机构、画图纸，先看上交机械 01。这些项目都能用上车辆本科基础，也都能避开传热学。</p>
 <p><strong>想保留银行总行和央企总部的机会，先看岗位要求。</strong>想开发车载软件或银行系统，先比较<a href="#/home/zjusoft">浙大软院软件工程</a>和北大软微软件与 AI。喜欢分析企业、评估风险再看金融科技。央企技术管理有时看重本硕专业的关联。</p>
-<p><strong>想做车规芯片，先分清要用芯片还是设计芯片。</strong>车载控制器开发可以从车辆和控制切入。要设计数字电路，得在找实习前拿出自己写过、验证过的硬件模块。</p>
+<p><strong>想做车规芯片，先分清要用芯片还是设计芯片。</strong>车载控制器开发可以从车辆和控制切入。想设计或验证数字电路，先看<a href="#/home/pkusoft">第 7 名北大软微 03 集成电路工程</a>。找实习前要能独立实现一个硬件模块，并讲清验证过程。</p>
 </div>
 
 <p class="sourceLine"><strong>目标是 2028 年入学，预计 2027 年底初试。</strong><a href="https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202609/t20260924_1451846.html" target="_blank" rel="noopener">2027 年研考初试</a>已于 2026 年 12 月 19–20 日举行。近三年成绩取 2024–2026 年入学的考生。2027 年的计划可用来初选，2028 年的名额和考试日期以当届公告为准。</p>
@@ -106,7 +107,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 
 <section id="note-mechanical">
 <h2><span>10</span>机械与智能制造，怎么选学校和课题？</h2>
-<p><strong>先比较第 2 名上交机械 01 和第 7 名浙大机械 00。</strong>如果你喜欢机构与传动设计，想做机器人关节、精密平台和自动化设备，这两个方向都能用上本科课程设计。先各做一份 813 和 832 的限时题，比较画图与计算丢分。</p>
+<p><strong>先比较第 2 名上交机械 01 和第 8 名浙大机械 00。</strong>如果你喜欢机构与传动设计，想做机器人关节、精密平台和自动化设备，这两个方向都能用上本科课程设计。先各做一份 813 和 832 的限时题，比较画图与计算丢分。</p>
 <h3>上交机械 01，能否接受临港班？</h3>
 <p><strong>只看总名额，我不会把上交当保底。</strong>2026 年报考上交机械 01 的普通考生中，{{total}} 人进入复试，最终 {{dest.all[0]}} 人留在 01。如果不能接受临港班，你真正关心的是其中的 {{dest.main[0]}} 人。</p>
 <figure class="placementFig">
@@ -131,7 +132,7 @@ onUnmounted(()=>window.removeEventListener('scroll',follow))
 <figcaption>Top 10 里的四个控制项目，哪两项可以同卷备考？</figcaption>
 <table>
 <thead><tr><th>报考项目</th><th v-for="y in years">{{y}}<small>复试线</small></th><th>2026<small>人数¹</small></th></tr></thead>
-<tbody><tr v-for="{p,label} in controls"><th><a :href="'#/project/'+p.id">{{label}}</a><small>{{p.exam}} · 英{{p.en===1?'一':'二'}}数{{p.math===1?'一':'二'}}</small></th><td v-for="y in years">{{blank(year(p,y).line)}}</td><td>{{blank(year(p,2026).count)}}</td></tr></tbody>
+<tbody><tr v-for="{p,label} in controls"><th><a :href="'#/project/'+p.id">{{label}}</a><small>{{p.code}} · {{degree(p)}}</small><small>{{p.exam}} · 英{{p.en===1?'一':'二'}}数{{p.math===1?'一':'二'}}</small></th><td v-for="y in years">{{blank(year(p,y).line)}}</td><td>{{blank(year(p,2026).count)}}</td></tr></tbody>
 </table>
 <p class="sourceLine">¹ 按入学年统计。人数以拟录公示为主。先研院为建议录取，浙大为第三方一志愿统计，专项剔除情况未核实。横线表示拟录人数待核。南大 2024、2025 年为原学院。</p>
 </figure>

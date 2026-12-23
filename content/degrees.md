@@ -1,0 +1,7 @@
+**按招生专业报名，按学位类别读表。** 综合榜 10 项均为全日制专硕。按[教育部目录说明第五、六条](https://fx.xwapp.moe.gov.cn/article/202403/65f02c856eab5a4329c5d106.html)，专业学位按类别名称授予。学硕如可授工学或理学，具体门类由学校确定，项目库在未确认时标为待核。
+
+- **北大软微**　[招生目录](https://admission.pku.edu.cn/zsxx/sszs/zyml/2027/yx/zsml_ss_yx_00017.pdf)列 085400 电子信息。03 是集成电路工程方向，803 是初试科目，085403 是[领域代码](https://ic.zju.edu.cn/_upload/article/files/95/3d/e3d87233489ab98edccd07bfa84d/de70521f-efd0-49c2-95cc-717d1051da4f.pdf#page=1)。[学院培养方案](https://ss.pku.edu.cn/jxxm/pytx/1ae5c3f47c4642f482661763b183a1a3.htm)明确授予北京大学电子信息硕士学位。01、02 和 04 也属于同一学位类别。
+- **控制与软件**　[中科大先研院](https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/218/085400?ksfs=21)、[信息学院](https://xspt.ustc.edu.cn/zsml/sszsml/zsmlYjfx/2027/210/085400?ksfs=21)与[浙大](https://yjsy.zju.edu.cn/open/zsss/ZsssTksList?zsnf=2027)控制专硕按 085400 招生，[南大控制工程](https://yzb.nju.edu.cn/_upload/article/files/ca/9c/e07f9a8d44fdbde04eee166daf24/3459d4b1-0014-49b8-8ef6-f0ceef74b9d1.pdf#page=60)按 085406 招生，均属 0854 电子信息。[浙大软院 02（目录转录）](https://kaoyan.100xuexi.com/webspecf/enroldetail.aspx?id=245545)按软件工程领域培养及授位，[浙大集电 02](https://ic.zju.edu.cn/2026/0615/c54023a3178987/page.htm)属集成电路工程领域。
+- **机械**　[上交机械 01](https://yzb.sjtu.edu.cn/post/3772)与[浙大机械 00](https://yjsy.zju.edu.cn/open/zsss/ZsssTksList?zsnf=2027)均为 085500 机械，授机械硕士学位。[上交机械学院](https://me.sjtu.edu.cn/YanJS/Snamecodesearch.html)将机械专硕和机械工程学硕分列。
+
+表中采用 2027 年招生口径，2028 年报考前请复查新目录。证书是否附注领域以学校规定为准。报考公务员或国企时，另核毕业专业、岗位专业目录和招录单位要求。

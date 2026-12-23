@@ -14,6 +14,7 @@ const feature=chapters[0].longTerm
         <a :href="'#/project/'+item.id">{{item.school}}</a>
         <span>{{item.name}}</span>
         <small>{{item.city}}　·　综合第 {{item.rank}} 名</small>
+        <small>{{item.code}} · {{item.degree}}</small>
       </div>
       <div class="techChoice">
         <strong>{{item.focus}}</strong>

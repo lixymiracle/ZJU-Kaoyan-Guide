@@ -1,4 +1,5 @@
 <script setup>
+import {degree} from './degrees'
 import {ref,computed,onMounted,onUnmounted,watch,nextTick} from 'vue'
 import {ArrowRight,ArrowUpRight,ArrowLeft,Search,BookOpen,Bookmark,Menu,ArrowUp,Sun,Moon,Download,School,ChartNoAxesCombined,FileText,Plus,Check,X,SlidersHorizontal,GitCompareArrows,Info,FileSpreadsheet,Copy} from 'lucide-vue-next'
 import {programs,fields,year,years,exam,fee,plan,blank,chapters,files,match,schoolNames,byId,label,save,get,num,title,scopeLabel,initial} from './base'
@@ -41,7 +42,7 @@ const choices=computed(()=>programs.filter(p=>match(p,q.value)&&(!bookOnly.value
  return v===p[k]
 })).sort((a,b)=>sort.value==='按参考人数降序'?(b.quota??-1)-(a.quota??-1):sort.value==='按学费升序'?(a.fee??999)-(b.fee??999):sort.value==='按 2026 复试线降序'?(year(b,2026).line??0)-(year(a,2026).line??0):0))
 const pairs=[['学校与学院',p=>schoolNames[p.school]+' · '+p.dept],['培养地',p=>p.city],['招生代码',p=>p.code],['初试组合',exam],['专业课',p=>p.subject],['2027 统考参考',p=>p.quota==null?'方向人数待核':plan(p)+' · '+scopeLabel(p)],['2026 复试线',p=>blank(year(p,2026).line)],['2025 复试线',p=>blank(year(p,2025).line)],['2024 复试线',p=>blank(year(p,2024).line)],['2026 录取统计人数',p=>blank(year(p,2026).count)],['2026 初试中位',p=>blank(year(p,2026).median)],['全程学费',fee],['学制',p=>p.years?p.years+' 年':'待核'],['复试重点',p=>p.retest],['报考提示',p=>p.notes],['从车辆本科起步',p=>p.bridge||rating(p).gap||rating(p).reason]]
-const compared=[pairs[0],['综合难度',ratingText],...dimensions.map((d,i)=>[i===0||i===2?d+'难度':d,p=>{const n=rating(p).values[i];return n==null?'待核':n+' / 5'}]),['评级依据',p=>rating(p).reason],...pairs.slice(1)]
+const compared=[pairs[0],['综合难度',ratingText],...dimensions.map((d,i)=>[i===0||i===2?d+'难度':d,p=>{const n=rating(p).values[i];return n==null?'待核':n+' / 5'}]),['评级依据',p=>rating(p).reason],...pairs.slice(1,3),['授予学位',degree],...pairs.slice(3)]
 const charted=computed(()=>track.value.map(byId).filter(Boolean))
 const trackable=programs.filter(p=>p.history.some(x=>x.line||x.count))
 const recentDefaults=['m-ustc-iat','m-sjtu-m','m-ustc-ist','m-zju-c','m-nju']
@@ -118,7 +119,7 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 
 
 <div v-if="route==='library'" class="wrap inner">
-<div class="headline"><div><h1>院校库</h1><p>共 {{programs.length}} 个项目，含 {{schoolCount(true)}} 所行业备选高校。可选 2–5 项对比。名额按 2027 年计划或推免差额列出，同一专业共享的计划不能重复相加。</p></div>
+<div class="headline"><div><h1>院校库</h1><p>共 {{programs.length}} 个项目，含 {{schoolCount(true)}} 所行业备选高校。可选 2–5 项对比。名额按 2027 年计划或推免差额列出，共享计划只计一次。学位按类别列示，部分学硕的授位门类需向学校确认。</p></div>
 <button class="btn" :class="{chosen:bookOnly}" @click="bookOnly=!bookOnly"><Bookmark :fill="bookOnly?'currentColor':'none'"/>我的收藏 {{fav.length}}</button></div>
 <div class="card filterBox">
 <div class="filterTop"><label class="input"><Search/><input type="search" v-model="q" placeholder="搜学校、项目、专业代码或初试科目"></label>
@@ -129,7 +130,7 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 <div class="cards">
 <div v-for="p in choices" :key="p.id" class="card program">
 <div class="row"><b class="tag">{{p.school}} · {{p.field}}{{p.industry?' · 行业备选':''}}</b><button class="icon" @click="toggle(p,'fav')" :aria-label="'收藏'+title(p)" :class="{sel:fav.includes(p.id)}"><Bookmark :fill="fav.includes(p.id)?'currentColor':'none'"/></button></div>
-<a :href="'#/project/'+p.id"><h3>{{p.name}} <ArrowUpRight/></h3><p>{{p.dept}} · {{p.city}}</p></a>
+<a :href="'#/project/'+p.id"><h3>{{p.name}} <ArrowUpRight/></h3><p>{{p.dept}} · {{p.city}}<br/>{{p.code}} · {{degree(p)}}</p></a>
 <div class="pair"><div><small>2027 {{scopeLabel(p)}}</small><b>{{plan(p)}}</b></div><div><small>2026 复试线</small><b>{{year(p,2026).line?year(p,2026).line+' 分':'待核'}}</b></div></div>
 <div class="row bottom"><span>{{exam(p)}}</span><button class="add" :class="{chosen:basket.includes(p.id)}" @click="toggle(p)"><Check v-if="basket.includes(p.id)"/><Plus v-else/>{{basket.includes(p.id)?'已加入':'加入对比'}}</button></div></div>
 </div>
@@ -138,7 +139,7 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 
 <div v-if="route==='project'&&project" class="wrap inner">
 <a class="back" href="#/library"><ArrowLeft/>返回院校库</a>
-<div class="headline"><div><span class="tag">{{schoolNames[project.school]}} · {{project.dept}}</span><h1>{{project.name}}</h1><p>{{project.code}} &nbsp; / &nbsp; {{project.city}} &nbsp; / &nbsp; {{project.field}}</p></div>
+<div class="headline"><div><span class="tag">{{schoolNames[project.school]}} · {{project.dept}}</span><h1>{{project.name}}</h1><p>{{project.code}} · {{degree(project)}} &nbsp; / &nbsp; {{project.city}} &nbsp; / &nbsp; {{project.field}}</p></div>
 <button class="btn" :class="{chosen:basket.includes(project.id)}" @click="toggle(project)"><GitCompareArrows/>{{basket.includes(project.id)?'移出对比':'加入对比'}}</button></div>
 <div class="card pdata"><h2>2027 入学参考</h2>
 <div class="dgrid"><div v-for="[k,fn] in [pairs[5],pairs[3],pairs[4],pairs[11],pairs[12]]"><small>{{k}}</small><b>{{fn(project)}}</b></div></div>
@@ -198,7 +199,7 @@ watch(night,style);watch(searching,v=>{document.body.style.overflow=v?'hidden':'
 </div>
 
 <div class="wrap inner" v-if="route==='files'">
-<div class="headline"><div><h1>资料下载</h1><p>报告与数据更新于 2026 年 12 月 22 日。各表的统计范围以表内注释为准。</p></div></div>
+<div class="headline"><div><h1>资料下载</h1><p>报告与数据更新于 2026 年 12 月 23 日。各表的统计范围以表内注释为准。</p></div></div>
 <div class="fileList"><a v-for="[n,d,f] in files" class="card" :href="'./downloads/'+f" download><span class="soft"><FileSpreadsheet v-if="/csv|xlsx/.test(f)"/><FileText v-else/></span><div><h3>{{n}}</h3><p>{{d}} · {{f.split('.')[1].toUpperCase()}}</p></div><Download/></a></div>
 <div class="sectionTitle"><h2>数据与出处</h2><button class="link" @click="detail=true">统计口径 <Info/></button></div>
 <details class="card pdata"><summary>院校来源索引 · {{sources.length}} 个页面</summary><div class="micro"><a v-for="src in sources" target="_blank" rel="noopener" :href="src.url">{{src.name}} <ArrowUpRight/></a></div></details>

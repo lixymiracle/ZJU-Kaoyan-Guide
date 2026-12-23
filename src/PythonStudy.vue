@@ -16,9 +16,9 @@ const num=n=>String(n).padStart(2,'0')
 const fileURL=file=>props.downloads?.[file]||'./downloads/'+file
 const exerciseById=Object.fromEntries(study.exercises.map(e=>[e.file.slice(0,2),e]))
 const projectByKey=Object.fromEntries(study.projects.map(p=>[p.key,p]))
-const ranked=picks.items.map((item,i)=>{
+const ranked=[...picks.items,...picks.extra.filter(t=>study.routes[t.id])].map((item,i)=>{
  const [exercise,keys,task]=study.routes[item.id]
- return {item,rank:num(i+1),exercise,steps:keys.map(k=>projectByKey[k]),task}
+ return {item,rank:i<picks.items.length?num(i+1):'补',exercise,steps:keys.map(k=>projectByKey[k]),task}
 })
 const field=ref(study.fields[0])
 const target=ref('')
@@ -198,7 +198,7 @@ onUnmounted(()=>{
     <li v-for="{item,rank,exercise,steps,task} in routes" :key="item.id" :id="'py-route-'+item.id" :data-route-id="item.id" :class="{'is-target':target===item.id}" tabindex="-1">
      <span>{{rank}}</span>
      <div>
-      <a :href="portable?'#pick-'+item.id:'#/home/top10/'+item.id" :title="'返回第 '+rank+' 名的推荐理由'">{{item.short}}</a>
+      <a :href="rank==='补'?(portable?'#note-pkusoft':'#/home/pkusoft'):portable?'#pick-'+item.id:'#/home/top10/'+item.id" :title="rank==='补'?'查看北大软微四个方向':'返回第 '+rank+' 名的推荐理由'">{{item.short}}</a>
       <small><a :href="fileURL(exerciseById[exercise].file)" :download="exerciseById[exercise].file" :aria-label="'下载练习 '+exercise+' '+exerciseById[exercise].name">练习 {{exercise}} · {{exerciseById[exercise].name}} ↓</a><br><template v-for="(step,i) in steps" :key="step.key"><template v-if="i"> → </template><a :href="step.example" target="_blank" rel="noopener">{{step.short}}</a></template></small>
      </div>
      <div>{{task}}</div>

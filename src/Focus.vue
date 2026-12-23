@@ -24,6 +24,7 @@ const projects={
   </template>
   <h2 v-else><span>0{{4+i}}</span>{{t.title}}</h2>
   <div class="focusTopic" v-html="t.html"></div>
+  <p v-if="t.key==='soft'" class="sourceLine topicLinks"><a href="#/python/route/c-pku-ss-ic">03 试做数字计数器 →</a><a href="#/python/route/c-pku-ss-fin">04 试做二手车估价 →</a></p>
   <p class="sourceLine topicLinks"><a v-for="[id,label] in projects[t.key]" :key="id" :href="'#/project/'+id">{{label}} ↗</a></p>
 </section>
 </template>
@@ -53,6 +54,7 @@ const projects={
 .letter .focusTopic table:first-of-type th:first-child{width:25%}
 .letter .focusTopic table:first-of-type th:nth-child(2){width:15%}
 .letter :is(#note-risks,#note-computing) table:first-of-type th:nth-child(2){width:35%}
+.letter #note-soft .focusTopic td:first-child strong{display:block}
 .letter #note-soft .focusTopic table th:nth-child(3){width:21%}
 .letter #note-chips table:last-of-type th:first-child{width:30%}
 .letter .focusTopic .sourceLine a,.letter .topicLinks a{display:inline-block;margin:2px 16px 2px 0}

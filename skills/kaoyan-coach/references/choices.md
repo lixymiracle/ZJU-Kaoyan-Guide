@@ -6,18 +6,20 @@
 
 下列顺序沿用指南，按 2027 年目录整理的科目只作试学索引。缩写“英一数一”指英语一和数学一，政治未单列。2028 年入学是否沿用须另核。点击方向可看编程练习与任务。
 
-| 序号 | 院校与方向 | 公共课 | 历史专业课 | 先验证的一个问题 |
-|---|---|---|---|---|
-| 1 | [中科大先研院控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-ustc-iat) | 英一数一 | 845 自动控制理论 | 愿不愿意去实践基地，能否讲清工程验证？ |
-| 2 | [上交机械 01](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-sjtu-m) | 英一数一 | 813 机械设计原理与基础 | 校本部和临港班是否都接受？另核 02 联培。 |
-| 3 | [中科大信息学院控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-ustc-ist) | 英一数一 | 845 自动控制理论 | 数学和 C 语言上机能否成为优势？ |
-| 4 | [浙大软件学院 02 软件工程](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-zju-se) | 英一数一 | 408 计算机学科专业基础 | 能否接受宁波培养，能否独立用 C++ 复写车辆日志查询？ |
-| 5 | [北大软微软件工程／人工智能](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-pku-ss-se) | 英一数一 | 408 计算机学科专业基础 | 四科是否有足够完整复习时间？ |
-| 6 | [浙大控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-zju-c) | 英一数一 | 845 自动控制原理 | 限时题能否完成建模、计算和检验？ |
-| 7 | [浙大机械 00](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-zju-me) | 英一数一 | 832 机械设计基础 | 对机构、传动和设计校核哪项最熟？ |
-| 8 | [北大软微金融科技](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-pku-ss-fin) | 英一数二 | 831 经济学综合 | 除了数据分析，愿不愿系统学经济学？ |
-| 9 | [南大苏州控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-nju) | 英二数二 | 865 自动控制原理 | 公共课组合和培养地点能否接受？ |
-| 10 | [浙大集电先进制造](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-zju-ic-02) | 英一数一 | 842 信号系统与数字电路 | 能否独立做信号系统和时序逻辑题？ |
+| 序号 | 院校与方向 | 招生代码与授予学位 | 公共课 | 历史专业课 | 先验证的一个问题 |
+|---|---|---|---|---|---|
+| 1 | [中科大先研院控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-ustc-iat) | 085400 电子信息硕士 | 英一数一 | 845 自动控制理论 | 愿不愿意去实践基地，能否讲清工程验证？ |
+| 2 | [上交机械 01](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-sjtu-m) | 085500 机械硕士 | 英一数一 | 813 机械设计原理与基础 | 校本部和临港班是否都接受？另核 02 联培。 |
+| 3 | [中科大信息学院控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-ustc-ist) | 085400 电子信息硕士 | 英一数一 | 845 自动控制理论 | 数学和 C 语言上机能否成为优势？ |
+| 4 | [浙大软件学院 02 软件工程](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-zju-se) | 085400 电子信息硕士 | 英一数一 | 408 计算机学科专业基础 | 能否接受宁波培养，能否独立用 C++ 复写车辆日志查询？ |
+| 5 | [北大软微软件工程／人工智能](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-pku-ss-se) | 085400 电子信息硕士 | 英一数一 | 408 计算机学科专业基础 | 四科是否有足够完整复习时间？ |
+| 6 | [浙大控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-zju-c) | 085400 电子信息硕士 | 英一数一 | 845 自动控制原理 | 限时题能否完成建模、计算和检验？ |
+| 7 | [北大软微 03 集成电路工程](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-pku-ss-ic) | 085400 电子信息硕士 | 英一数一 | 803 电子信息基础 | 能否画出计数器波形，解释复位和溢出？ |
+| 8 | [浙大机械 00](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-zju-me) | 085500 机械硕士 | 英一数一 | 832 机械设计基础 | 对机构、传动和设计校核哪项最熟？ |
+| 9 | [南大苏州控制](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/m-nju) | 085406 电子信息硕士 | 英二数二 | 865 自动控制原理 | 公共课组合和培养地点能否接受？ |
+| 10 | [浙大集电先进制造](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-zju-ic-02) | 085400 电子信息硕士 | 英一数一 | 842 信号系统与数字电路 | 能否独立做信号系统和时序逻辑题？ |
+
+金融业务与研究可补看[北大软微金融科技](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/python/route/c-pku-ss-fin)，085400 电子信息硕士，英一数二，831 经济学综合。
 
 同校同年度要核对命题单位和大纲。特别注意浙大 845 与中科大 845，以及北大软微 803 与复旦 803。代码相同不能推断共卷。换校时把已学可复用章节、新补内容、英语数学组合和复试上机分别列出。
 

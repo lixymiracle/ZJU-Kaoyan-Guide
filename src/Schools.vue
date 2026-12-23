@@ -1,4 +1,5 @@
 <script setup>
+import {degree} from './degrees'
 import {byId,programs,plan,scopeLabel,exam} from './base'
 
 const fields = ['车辆、机械与热工', '控制与机器人', '电气、电子与计算机']
@@ -7,7 +8,7 @@ const fields = ['车辆、机械与热工', '控制与机器人', '电气、电�
 function option(id, label, shared = false) {
   const p = byId(id)
   const prefix = (shared || p.scope === '合计' ? '共' : '') + (p.scope === '差额估算' ? '约' : '')
-  return {id, label, exam: id==='m-sjtu-m'?'813 / 801':p.exam, count: p.quota == null ? '待核' : prefix + p.quota + ' 人'}
+  return {id, label, code:p.code, degree:degree(p), exam: id==='m-sjtu-m'?'813 / 801':p.exam, count: p.quota == null ? '待核' : prefix + p.quota + ' 人'}
 }
 const rows = [
   {
@@ -161,8 +162,8 @@ const rest = rows.filter(r=>!r.affiliation).map(r=>({
   <table class="ieeChoices" aria-label="北京电工所两个专业的统考对照">
     <thead><tr><th>电工所</th><th>公共课</th><th>专业课</th><th>2027 预计</th></tr></thead>
     <tbody>
-      <tr><th><a href="#/project/m-cas-iee">电气工程</a><small>085801 · 专硕</small></th><td>英二数二</td><td>837</td><td>全领域 4 人</td></tr>
-      <tr><th><a href="#/project/m-cas-iee-ac">电力电子与电力传动</a><small>080804 · 学硕</small></th><td>英一数一</td><td>837</td><td>四方向共 2 人</td></tr>
+      <tr><th><a href="#/project/m-cas-iee">电气工程</a><small>085801 · 专硕<br/>{{degree(byId('m-cas-iee'))}}</small></th><td>英二数二</td><td>837</td><td>全领域 4 人</td></tr>
+      <tr><th><a href="#/project/m-cas-iee-ac">电力电子与电力传动</a><small>080804 · 学硕<br/>{{degree(byId('m-cas-iee-ac'))}}</small></th><td>英一数一</td><td>837</td><td>四方向共 2 人</td></tr>
     </tbody>
   </table>
   <p>学硕 02 研究电气驱动与电动汽车，03 研究车用能源系统及控制。专硕也有机会做汽车课题，先确认导师是否接收统考生。两项都按<strong>五星冲刺</strong>准备，名额少，电路分析也要另外补。</p>
@@ -184,7 +185,7 @@ const rest = rows.filter(r=>!r.affiliation).map(r=>({
             <div v-if="group.length">
               <div v-for="item in group" :key="item.id" class="schoolOption">
                 <a :href="'#/project/'+item.id">{{item.label}}</a>
-                <small>{{item.exam}} · {{item.count}}</small>
+                <small>{{item.code}} · {{item.degree}}<br/>{{item.exam}} · {{item.count}}</small>
               </div>
             </div>
             <span v-else>—</span>
@@ -204,7 +205,7 @@ const rest = rows.filter(r=>!r.affiliation).map(r=>({
       <summary>{{group.school}}　另有 {{group.items.length}} 项</summary>
       <div v-for="p in group.items" class="otherChoice" :key="p.id">
         <a :href="'#/project/'+p.id">{{p.dept}} · {{p.name}}</a>
-        <small>{{p.code}}　{{exam(p)}} {{p.subject}}　{{scopeLabel(p)}} {{plan(p)}}</small>
+        <small>{{p.code}} · {{degree(p)}}　{{exam(p)}} {{p.subject}}　{{scopeLabel(p)}} {{plan(p)}}</small>
       </div>
     </details>
   </div>
@@ -254,9 +255,9 @@ const rest = rows.filter(r=>!r.affiliation).map(r=>({
   #note-schools .schoolField{display:block;color:var(--muted);font-size:13px}
   #note-schools .schoolMatrix td:last-child{display:block;margin-top:8px}
   #note-schools .schoolOption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 7px}
-  #note-schools .schoolOption small{white-space:nowrap}
+  #note-schools .schoolOption small{min-width:0;white-space:normal;overflow-wrap:anywhere}
 }
-@media screen and (max-width:418px){
+@media screen and (max-width:540px){
   #note-schools .schoolOption{display:block}
   #note-schools .schoolOption+.schoolOption{margin-top:4px}
 }

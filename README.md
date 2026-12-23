@@ -6,6 +6,8 @@
 
 [院校与专业 Top 10](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/top10)　·　[大模型时代如何选专业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/llm)　·　[八类择校目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/goals)　·　[难度评级](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/difficulty)　·　[浙大软院](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/zjusoft)　·　[北大软微](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/pkusoft)　·　[跨考芯片与就业](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/chips)　·　[三年分数与目标](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/scores)　·　[报考风险](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/risks)　·　[院校库](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/library)　·　[查看历年招录](site/public/downloads/history.csv)
 
+综合榜第 7 名为[北大软微 03 集成电路工程](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/project/c-pku-ss-ic)，第 8 名为浙大机械。表内六位代码按 2027 年招生专业列示，授予学位按类别标注。另保留金融科技试学。
+
 ## 开始阅读
 
 - 网页目录或文末的“保存转发版网页”可下载单文件，也可以在本地构建后直接转发 `preview/advice.html`。轻量版保留首页文章、140 项难度评级和依据、分数排位图、控制项目对照、专业课时间、就业与备考建议，内含 Top 10 历年成绩和上交控制分方向统计两份 CSV、4 份 Python 练习和练习包。其他章节和附件在完整版。禁用脚本时仍可阅读正文和 400 分的默认对照。
@@ -52,11 +54,11 @@
 
 首页第 06 节逐项展开 2024–2026 年的入围与录取人数、初试分布和出处。图中可切换年份、名单以及 380 至 420 分五档模拟分数。只有能还原全组匿名频数的样本才显示排位。另可下载 [三年分数 CSV](site/public/downloads/top10-history.csv)。北大软微的专业合计数单独列出，未拆给各方向。
 
-第 07 节用八个例子解释报考风险，原有的[上交控制专题](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/sjtu)默认折叠。第 10 至 12 节分别对比机械与智能制造、控制与自动化、计算机与电子信息。
+第 07 节用九个例子解释报考风险，原有的[上交控制专题](https://lixymiracle.github.io/ZJU-Kaoyan-Guide/#/home/sjtu)默认折叠。第 10 至 12 节分别对比机械与智能制造、控制与自动化、计算机与电子信息。
 
 ## 数据怎么读
 
-资料整理至 2026 年 12 月 22 日。140 个项目含 7 所重点高校、6 所行业备选高校及中国科学院北京、上海和深圳的 12 家院所。中科院按一组展示。专业分类方便检索，具体专业名、授予学位、学费和培养地点应逐项核对。
+资料整理至 2026 年 12 月 23 日。140 个项目含 7 所重点高校、6 所行业备选高校及中国科学院北京、上海和深圳的 12 家院所。中科院按一组展示。专业分类方便检索，具体专业名、授予学位、学费和培养地点应逐项核对。
 
 - 2024 至 2026 为入学年。现有 110 条逐年记录，18 个项目有连续三年复试线。上交控制专硕各方向共用组线，不能按不同的单独划线理解。北大软微历年组线据第三方转录，408 分组有变化。人数按每条说明区分拟录取、建议录取和其他公示样本。未知保留为空。
 - 2027 参考数据区分统考计划、多方向合计、差额估算和待核。共享录取池不能重复相加。报考时需查 2028 年入学目录和院系说明。
@@ -105,6 +107,7 @@ GitHub Pages 使用 GitHub Actions 构建。每次推送到 `main`，工作流�
 | --- | --- |
 | `content/01.md` 至 `10.md`、`data/chapters.json` | 十章正文、章节顺序及导语 |
 | `data/programs.json` | 以稳定的 id 区分培养项目。history 按入学年记录分数、人数、说明和出处 |
+| `src/degrees.js`、`content/degrees.md` | 学位类别映射、跨门类学位的保留说明及综合榜招生依据 |
 | `data/recommendations.json`、`src/TopTen.vue` | 综合推荐、学校所在城市、八类目标与排序依据 |
 | `data/difficulty.json`、`src/grade.js`、`src/ratings.js` | 各项判断、分档条件和出处关联，独立于招生事实 |
 | `src/Difficulty.vue`、`src/RatingRows.vue` | 首页评级说明和可展开的项目行，禁用脚本可阅读 |
